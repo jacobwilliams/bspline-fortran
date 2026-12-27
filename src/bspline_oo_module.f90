@@ -78,7 +78,13 @@
         contains
         private
         generic,public :: initialize => initialize_1d_auto_knots,initialize_1d_specify_knots,&
-                                        initialize_1d_auto_knots_multi,initialize_1d_specify_knots_multi
+                                        initialize_1d_auto_knots_multi,initialize_1d_specify_knots_multi,&
+                                        initialize_1d_bcs,initialize_1d_bcs_knots,&
+                                        initialize_1d_bcs_multi,initialize_1d_bcs_knots_multi
+        procedure :: initialize_1d_bcs
+        procedure :: initialize_1d_bcs_knots
+        procedure :: initialize_1d_bcs_multi
+        procedure :: initialize_1d_bcs_knots_multi
         procedure :: initialize_1d_auto_knots_multi
         procedure :: initialize_1d_specify_knots_multi
         procedure :: initialize_1d_auto_knots
@@ -365,7 +371,9 @@
         !! Constructor for [[bspline_1d(type)]]
         procedure :: bspline_1d_constructor_empty,&
                      bspline_1d_constructor_auto_knots,&
-                     bspline_1d_constructor_specify_knots
+                     bspline_1d_constructor_specify_knots,&
+                     bspline_1d_constructor_bcs,&
+                     bspline_1d_constructor_bcs_knots
     end interface
     interface bspline_2d
         !! Constructor for [[bspline_2d(type)]]
@@ -997,7 +1005,9 @@
     logical,intent(in),optional      :: extrap !! if true, then extrapolation is allowed
                                                !! (default is false)
 
-    call initialize_1d_auto_knots(me,x,fcn,kx,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_1d_auto_knots(me,x,fcn,kx,iflag,extrap)
 
     end function bspline_1d_constructor_auto_knots
 !*****************************************************************************************
@@ -1024,7 +1034,9 @@
     logical,intent(in),optional      :: extrap !! if true, then extrapolation is allowed
                                                !! (default is false)
 
-    call initialize_1d_specify_knots(me,x,fcn,kx,tx,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_1d_specify_knots(me,x,fcn,kx,tx,iflag,extrap)
 
     end function bspline_1d_constructor_specify_knots
 !*****************************************************************************************
@@ -1049,6 +1061,7 @@
     logical,intent(in),optional      :: extrap !! if true, then extrapolation is allowed
                                                !! (default is false)
 
+    integer(ip),dimension(1) :: ka  !! orders used to allocate the arrays
     integer(ip) :: iknot
     integer(ip) :: nx
 
@@ -1059,9 +1072,10 @@
     me%nx = nx
     me%kx = kx
 
-    allocate(me%tx(nx+kx))
+    ka = allocation_order([kx],[nx])  ! (the orders are checked in db1ink)
+    allocate(me%tx(nx+ka(1)))
     allocate(me%bcoef(nx,1_ip))
-    allocate(me%work_val_1(3_ip*kx))
+    allocate(me%work_val_1(3_ip*ka(1)))
 
     iknot = 0_ip         !knot sequence chosen by db1ink
 
@@ -1424,7 +1438,9 @@
     logical,intent(in),optional      :: extrap  !! if true, then extrapolation is allowed
                                                 !! (default is false)
 
-    call initialize_2d_auto_knots(me,x,y,fcn,kx,ky,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_2d_auto_knots(me,x,y,fcn,kx,ky,iflag,extrap)
 
     end function bspline_2d_constructor_auto_knots
 !*****************************************************************************************
@@ -1459,7 +1475,9 @@
     logical,intent(in),optional      :: extrap  !! if true, then extrapolation is allowed
                                                 !! (default is false)
 
-    call initialize_2d_specify_knots(me,x,y,fcn,kx,ky,tx,ty,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_2d_specify_knots(me,x,y,fcn,kx,ky,tx,ty,iflag,extrap)
 
     end function bspline_2d_constructor_specify_knots
 !*****************************************************************************************
@@ -1489,6 +1507,7 @@
     logical,intent(in),optional        :: extrap !! if true, then extrapolation is allowed
                                                  !! (default is false)
 
+    integer(ip),dimension(2) :: ka  !! orders used to allocate the arrays
     integer(ip) :: iknot
     integer(ip) :: nx,ny
 
@@ -1503,11 +1522,12 @@
     me%kx = kx
     me%ky = ky
 
-    allocate(me%tx(nx+kx))
-    allocate(me%ty(ny+ky))
+    ka = allocation_order([kx,ky],[nx,ny])  ! (the orders are checked in db2ink)
+    allocate(me%tx(nx+ka(1)))
+    allocate(me%ty(ny+ka(2)))
     allocate(me%bcoef(nx,ny,1_ip))
-    allocate(me%work_val_1(ky))
-    allocate(me%work_val_2(3_ip*max(kx,ky)))
+    allocate(me%work_val_1(ka(2)))
+    allocate(me%work_val_2(3_ip*max(ka(1),ka(2))))
 
     iknot = 0_ip         !knot sequence chosen by db2ink
 
@@ -1678,7 +1698,9 @@
     logical,intent(in),optional       :: extrap !! if true, then extrapolation is allowed
                                                 !! (default is false)
 
-    call initialize_3d_auto_knots(me,x,y,z,fcn,kx,ky,kz,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_3d_auto_knots(me,x,y,z,fcn,kx,ky,kz,iflag,extrap)
 
     end function bspline_3d_constructor_auto_knots
 !*****************************************************************************************
@@ -1720,7 +1742,9 @@
     logical,intent(in),optional :: extrap       !! if true, then extrapolation is allowed
                                                 !! (default is false)
 
-    call initialize_3d_specify_knots(me,x,y,z,fcn,kx,ky,kz,tx,ty,tz,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_3d_specify_knots(me,x,y,z,fcn,kx,ky,kz,tx,ty,tz,iflag,extrap)
 
     end function bspline_3d_constructor_specify_knots
 !*****************************************************************************************
@@ -1754,6 +1778,7 @@
     logical,intent(in),optional :: extrap       !! if true, then extrapolation is allowed
                                                 !! (default is false)
 
+    integer(ip),dimension(3) :: ka  !! orders used to allocate the arrays
     integer(ip) :: iknot
     integer(ip) :: nx,ny,nz
 
@@ -1771,13 +1796,14 @@
     me%ky = ky
     me%kz = kz
 
-    allocate(me%tx(nx+kx))
-    allocate(me%ty(ny+ky))
-    allocate(me%tz(nz+kz))
+    ka = allocation_order([kx,ky,kz],[nx,ny,nz])  ! (the orders are checked in db3ink)
+    allocate(me%tx(nx+ka(1)))
+    allocate(me%ty(ny+ka(2)))
+    allocate(me%tz(nz+ka(3)))
     allocate(me%bcoef(nx,ny,nz,1_ip))
-    allocate(me%work_val_1(ky,kz))
-    allocate(me%work_val_2(kz))
-    allocate(me%work_val_3(3_ip*max(kx,ky,kz)))
+    allocate(me%work_val_1(ka(2),ka(3)))
+    allocate(me%work_val_2(ka(3)))
+    allocate(me%work_val_3(3_ip*max(ka(1),ka(2),ka(3))))
 
     iknot = 0_ip         !knot sequence chosen by db3ink
 
@@ -1979,7 +2005,9 @@
     logical,intent(in),optional      :: extrap    !! if true, then extrapolation is allowed
                                                   !! (default is false)
 
-    call initialize_4d_auto_knots(me,x,y,z,q,fcn,kx,ky,kz,kq,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_4d_auto_knots(me,x,y,z,q,fcn,kx,ky,kz,kq,iflag,extrap)
 
     end function bspline_4d_constructor_auto_knots
 !*****************************************************************************************
@@ -2029,7 +2057,9 @@
     logical,intent(in),optional      :: extrap        !! if true, then extrapolation is allowed
                                                       !! (default is false)
 
-    call initialize_4d_specify_knots(me,x,y,z,q,fcn,kx,ky,kz,kq,tx,ty,tz,tq,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_4d_specify_knots(me,x,y,z,q,fcn,kx,ky,kz,kq,tx,ty,tz,tq,iflag,extrap)
 
     end function bspline_4d_constructor_specify_knots
 !*****************************************************************************************
@@ -2067,6 +2097,7 @@
     logical,intent(in),optional  :: extrap            !! if true, then extrapolation is allowed
                                                       !! (default is false)
 
+    integer(ip),dimension(4) :: ka  !! orders used to allocate the arrays
     integer(ip) :: iknot
     integer(ip) :: nx,ny,nz,nq
 
@@ -2087,15 +2118,16 @@
     me%kz = kz
     me%kq = kq
 
-    allocate(me%tx(nx+kx))
-    allocate(me%ty(ny+ky))
-    allocate(me%tz(nz+kz))
-    allocate(me%tq(nq+kq))
+    ka = allocation_order([kx,ky,kz,kq],[nx,ny,nz,nq])  ! (the orders are checked in db4ink)
+    allocate(me%tx(nx+ka(1)))
+    allocate(me%ty(ny+ka(2)))
+    allocate(me%tz(nz+ka(3)))
+    allocate(me%tq(nq+ka(4)))
     allocate(me%bcoef(nx,ny,nz,nq,1_ip))
-    allocate(me%work_val_1(ky,kz,kq))
-    allocate(me%work_val_2(kz,kq))
-    allocate(me%work_val_3(kq))
-    allocate(me%work_val_4(3_ip*max(kx,ky,kz,kq)))
+    allocate(me%work_val_1(ka(2),ka(3),ka(4)))
+    allocate(me%work_val_2(ka(3),ka(4)))
+    allocate(me%work_val_3(ka(4)))
+    allocate(me%work_val_4(3_ip*max(ka(1),ka(2),ka(3),ka(4))))
 
     iknot = 0_ip         !knot sequence chosen by db4ink
 
@@ -2318,7 +2350,9 @@
     logical,intent(in),optional      :: extrap        !! if true, then extrapolation is allowed
                                                       !! (default is false)
 
-    call initialize_5d_auto_knots(me,x,y,z,q,r,fcn,kx,ky,kz,kq,kr,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_5d_auto_knots(me,x,y,z,q,r,fcn,kx,ky,kz,kq,kr,iflag,extrap)
 
     end function bspline_5d_constructor_auto_knots
 !*****************************************************************************************
@@ -2376,7 +2410,9 @@
     logical,intent(in),optional      :: extrap        !! if true, then extrapolation is allowed
                                                       !! (default is false)
 
-    call initialize_5d_specify_knots(me,x,y,z,q,r,fcn,kx,ky,kz,kq,kr,tx,ty,tz,tq,tr,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_5d_specify_knots(me,x,y,z,q,r,fcn,kx,ky,kz,kq,kr,tx,ty,tz,tq,tr,iflag,extrap)
 
     end function bspline_5d_constructor_specify_knots
 !*****************************************************************************************
@@ -2418,6 +2454,7 @@
     logical,intent(in),optional  :: extrap            !! if true, then extrapolation is allowed
                                                       !! (default is false)
 
+    integer(ip),dimension(5) :: ka  !! orders used to allocate the arrays
     integer(ip) :: iknot
     integer(ip) :: nx,ny,nz,nq,nr
 
@@ -2441,17 +2478,18 @@
     me%kq = kq
     me%kr = kr
 
-    allocate(me%tx(nx+kx))
-    allocate(me%ty(ny+ky))
-    allocate(me%tz(nz+kz))
-    allocate(me%tq(nq+kq))
-    allocate(me%tr(nr+kr))
+    ka = allocation_order([kx,ky,kz,kq,kr],[nx,ny,nz,nq,nr])  ! (the orders are checked in db5ink)
+    allocate(me%tx(nx+ka(1)))
+    allocate(me%ty(ny+ka(2)))
+    allocate(me%tz(nz+ka(3)))
+    allocate(me%tq(nq+ka(4)))
+    allocate(me%tr(nr+ka(5)))
     allocate(me%bcoef(nx,ny,nz,nq,nr,1_ip))
-    allocate(me%work_val_1(ky,kz,kq,kr))
-    allocate(me%work_val_2(kz,kq,kr))
-    allocate(me%work_val_3(kq,kr))
-    allocate(me%work_val_4(kr))
-    allocate(me%work_val_5(3_ip*max(kx,ky,kz,kq,kr)))
+    allocate(me%work_val_1(ka(2),ka(3),ka(4),ka(5)))
+    allocate(me%work_val_2(ka(3),ka(4),ka(5)))
+    allocate(me%work_val_3(ka(4),ka(5)))
+    allocate(me%work_val_4(ka(5)))
+    allocate(me%work_val_5(3_ip*max(ka(1),ka(2),ka(3),ka(4),ka(5))))
 
     iknot = 0_ip         !knot sequence chosen by db5ink
 
@@ -2696,7 +2734,9 @@
     logical,intent(in),optional      :: extrap        !! if true, then extrapolation is allowed
                                                       !! (default is false)
 
-    call initialize_6d_auto_knots(me,x,y,z,q,r,s,fcn,kx,ky,kz,kq,kr,ks,me%iflag,extrap)
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_6d_auto_knots(me,x,y,z,q,r,s,fcn,kx,ky,kz,kq,kr,ks,iflag,extrap)
 
     end function bspline_6d_constructor_auto_knots
 !*****************************************************************************************
@@ -2761,9 +2801,11 @@
     logical,intent(in),optional      :: extrap        !! if true, then extrapolation is allowed
                                                       !! (default is false)
 
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
     call initialize_6d_specify_knots(me,x,y,z,q,r,s,fcn,&
                                         kx,ky,kz,kq,kr,ks,&
-                                        tx,ty,tz,tq,tr,ts,me%iflag,extrap)
+                                        tx,ty,tz,tq,tr,ts,iflag,extrap)
 
     end function bspline_6d_constructor_specify_knots
 !*****************************************************************************************
@@ -2810,6 +2852,7 @@
     logical,intent(in),optional  :: extrap            !! if true, then extrapolation is allowed
                                                       !! (default is false)
 
+    integer(ip),dimension(6) :: ka  !! orders used to allocate the arrays
     integer(ip) :: iknot
     integer(ip) :: nx,ny,nz,nq,nr,ns
 
@@ -2836,19 +2879,20 @@
     me%kr = kr
     me%ks = ks
 
-    allocate(me%tx(nx+kx))
-    allocate(me%ty(ny+ky))
-    allocate(me%tz(nz+kz))
-    allocate(me%tq(nq+kq))
-    allocate(me%tr(nr+kr))
-    allocate(me%ts(ns+ks))
+    ka = allocation_order([kx,ky,kz,kq,kr,ks],[nx,ny,nz,nq,nr,ns])  ! (the orders are checked in db6ink)
+    allocate(me%tx(nx+ka(1)))
+    allocate(me%ty(ny+ka(2)))
+    allocate(me%tz(nz+ka(3)))
+    allocate(me%tq(nq+ka(4)))
+    allocate(me%tr(nr+ka(5)))
+    allocate(me%ts(ns+ka(6)))
     allocate(me%bcoef(nx,ny,nz,nq,nr,ns,1_ip))
-    allocate(me%work_val_1(ky,kz,kq,kr,ks))
-    allocate(me%work_val_2(kz,kq,kr,ks))
-    allocate(me%work_val_3(kq,kr,ks))
-    allocate(me%work_val_4(kr,ks))
-    allocate(me%work_val_5(ks))
-    allocate(me%work_val_6(3_ip*max(kx,ky,kz,kq,kr,ks)))
+    allocate(me%work_val_1(ka(2),ka(3),ka(4),ka(5),ka(6)))
+    allocate(me%work_val_2(ka(3),ka(4),ka(5),ka(6)))
+    allocate(me%work_val_3(ka(4),ka(5),ka(6)))
+    allocate(me%work_val_4(ka(5),ka(6)))
+    allocate(me%work_val_5(ka(6)))
+    allocate(me%work_val_6(3_ip*max(ka(1),ka(2),ka(3),ka(4),ka(5),ka(6))))
 
     iknot = 0_ip         !knot sequence chosen by db6ink
 
@@ -3089,37 +3133,37 @@
     iflag = 0_ip
 
     if (present(nx) .and. present(kx) .and. present(tx)) then
-        if (size(tx,kind=ip)/=(nx+kx)) then
+        if (size(tx,kind=ip)-nx/=kx) then  ! (nx+kx could overflow)
             iflag = 501_ip  ! tx is not the correct size (nx+kx)
         end if
     end if
 
     if (present(ny) .and. present(ky) .and. present(ty)) then
-        if (size(ty,kind=ip)/=(ny+ky)) then
+        if (size(ty,kind=ip)-ny/=ky) then  ! (ny+ky could overflow)
             iflag = 502_ip  ! ty is not the correct size (ny+ky)
         end if
     end if
 
     if (present(nz) .and. present(kz) .and. present(tz)) then
-        if (size(tz,kind=ip)/=(nz+kz)) then
+        if (size(tz,kind=ip)-nz/=kz) then  ! (nz+kz could overflow)
             iflag = 503_ip  ! tz is not the correct size (nz+kz)
         end if
     end if
 
     if (present(nq) .and. present(kq) .and. present(tq)) then
-        if (size(tq,kind=ip)/=(nq+kq)) then
+        if (size(tq,kind=ip)-nq/=kq) then  ! (nq+kq could overflow)
             iflag = 504_ip  ! tq is not the correct size (nq+kq)
         end if
     end if
 
     if (present(nr) .and. present(kr) .and. present(tr)) then
-        if (size(tr,kind=ip)/=(nr+kr)) then
+        if (size(tr,kind=ip)-nr/=kr) then  ! (nr+kr could overflow)
             iflag = 505_ip  ! tr is not the correct size (nr+kr)
         end if
     end if
 
     if (present(ns) .and. present(ks) .and. present(ts)) then
-        if (size(ts,kind=ip)/=(ns+ks)) then
+        if (size(ts,kind=ip)-ns/=ks) then  ! (ns+ks could overflow)
             iflag = 506_ip  ! ts is not the correct size (ns+ks)
         end if
     end if
@@ -4003,6 +4047,7 @@
     logical,intent(in),optional :: extrap  !! if true, then extrapolation is allowed
                                            !! (default is false)
 
+    integer(ip),dimension(1) :: ka  !! orders used to allocate the arrays
     integer(ip),dimension(1) :: n  !! number of points in each direction
     integer(ip) :: nf  !! number of outputs
 
@@ -4013,9 +4058,10 @@
 
     me%nx = n(1)
     me%kx = kx
-    allocate(me%tx(n(1)+kx))
+    ka = allocation_order([kx],n)  ! (the orders are checked in db1ink)
+    allocate(me%tx(n(1)+ka(1)))
     allocate(me%bcoef(n(1),nf))
-    allocate(me%work_val_1(3_ip*kx))
+    allocate(me%work_val_1(3_ip*ka(1)))
 
     call db1ink(x,n(1),fcn,kx,0_ip,me%tx,me%bcoef,iflag)
 
@@ -4083,6 +4129,276 @@
     me%iflag = iflag
 
     end subroutine initialize_1d_specify_knots_multi
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Initialize a [[bspline_1d]] type (user-specified derivatives at the ends).
+!  This is a wrapper for [[db1ink_alt_bcs]].
+!
+!  The `ibcl(i)`-th derivative at `x(1)` is `fbcl(i)`, and the `ibcr(i)`-th
+!  derivative at `x(nx)` is `fbcr(i)`. The number of conditions can be different
+!  at the two ends, including none, and at most `(kx-1)/2` are allowed at each end.
+!  The spline has `nx+size(ibcl)+size(ibcr)` coefficients.
+
+    pure subroutine initialize_1d_bcs(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:),intent(in)    :: fcn    !! `(nx)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl   !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr   !! derivative values at `x(nx)` (same size as `ibcr`)
+    integer(ip),intent(in)              :: kntopt !! knot selection parameter (1 or 2, see [[db1ink_alt_bcs]])
+    integer(ip),intent(out)             :: iflag  !! status flag (see [[db1ink_alt_bcs]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    call allocate_1d_bcs(me,x,kx,ibcl,ibcr,1_ip)
+    call db1ink(x,size(x,kind=ip),fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,me%tx,me%bcoef(:,1),iflag)
+    call finish_1d_bcs(me,1_ip,iflag,extrap)
+
+    end subroutine initialize_1d_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Initialize a [[bspline_1d]] type (user-specified derivatives at the ends,
+!  and user-specified end knots). This is a wrapper for [[db1ink_alt_2_bcs]].
+
+    pure subroutine initialize_1d_bcs_knots(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:),intent(in)    :: fcn    !! `(nx)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl   !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr   !! derivative values at `x(nx)` (same size as `ibcr`)
+    real(wp),dimension(:),intent(in)    :: tleft  !! the first `kx-1` knots (to the left of `x(1)`),
+                                                  !! in increasing order
+    real(wp),dimension(:),intent(in)    :: tright !! the last `kx-1` knots (to the right of `x(nx)`),
+                                                  !! in increasing order
+    integer(ip),intent(out)             :: iflag  !! status flag (see [[db1ink_alt_2_bcs]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    call allocate_1d_bcs(me,x,kx,ibcl,ibcr,1_ip)
+    call db1ink(x,size(x,kind=ip),fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,me%tx,me%bcoef(:,1),iflag)
+    call finish_1d_bcs(me,1_ip,iflag,extrap)
+
+    end subroutine initialize_1d_bcs_knots
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Initialize a [[bspline_1d]] type with multiple outputs (user-specified
+!  derivatives at the ends). This is a wrapper for [[db1ink_alt_bcs_multi]].
+!  The derivative orders are the same for all of the outputs, but the values
+!  are separate: the last dimension of `fcn`, `fbcl`, and `fbcr` is the output index.
+
+    pure subroutine initialize_1d_bcs_multi(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:,:),intent(in)  :: fcn    !! `(nx,nf)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:,:),intent(in)  :: fbcl   !! `(nl,nf)` derivative values at `x(1)`
+    real(wp),dimension(:,:),intent(in)  :: fbcr   !! `(nr,nf)` derivative values at `x(nx)`
+    integer(ip),intent(in)              :: kntopt !! knot selection parameter (1 or 2, see [[db1ink_alt_bcs]])
+    integer(ip),intent(out)             :: iflag  !! status flag (see [[db1ink_alt_bcs_multi]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    integer(ip) :: nf  !! number of outputs
+
+    nf = size(fcn,2,kind=ip)
+    call allocate_1d_bcs(me,x,kx,ibcl,ibcr,nf)
+    call db1ink(x,size(x,kind=ip),fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,me%tx,me%bcoef,iflag)
+    call finish_1d_bcs(me,nf,iflag,extrap)
+
+    end subroutine initialize_1d_bcs_multi
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Initialize a [[bspline_1d]] type with multiple outputs (user-specified
+!  derivatives at the ends, and user-specified end knots).
+!  This is a wrapper for [[db1ink_alt_2_bcs_multi]].
+
+    pure subroutine initialize_1d_bcs_knots_multi(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:,:),intent(in)  :: fcn    !! `(nx,nf)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:,:),intent(in)  :: fbcl   !! `(nl,nf)` derivative values at `x(1)`
+    real(wp),dimension(:,:),intent(in)  :: fbcr   !! `(nr,nf)` derivative values at `x(nx)`
+    real(wp),dimension(:),intent(in)    :: tleft  !! the first `kx-1` knots (to the left of `x(1)`),
+                                                  !! in increasing order
+    real(wp),dimension(:),intent(in)    :: tright !! the last `kx-1` knots (to the right of `x(nx)`),
+                                                  !! in increasing order
+    integer(ip),intent(out)             :: iflag  !! status flag (see [[db1ink_alt_2_bcs_multi]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    integer(ip) :: nf  !! number of outputs
+
+    nf = size(fcn,2,kind=ip)
+    call allocate_1d_bcs(me,x,kx,ibcl,ibcr,nf)
+    call db1ink(x,size(x,kind=ip),fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,me%tx,me%bcoef,iflag)
+    call finish_1d_bcs(me,nf,iflag,extrap)
+
+    end subroutine initialize_1d_bcs_knots_multi
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  The spline order to use for allocating the arrays, before the inputs are
+!  checked in the `db*ink` routines. It is `k` if `k` is valid. An invalid value
+!  is limited to `0` to `n`, so that the array sizes can't overflow (the `db*ink`
+!  routine then returns the error).
+
+    pure elemental function allocation_order(k,n) result(ka)
+
+    implicit none
+
+    integer(ip),intent(in) :: k   !! spline order
+    integer(ip),intent(in) :: n   !! number of coefficients
+    integer(ip)            :: ka  !! `k` limited to the range `0` to `n`
+
+    ka = max(0_ip, min(k,n))
+
+    end function allocation_order
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Destroy a [[bspline_1d]] and allocate its arrays for a spline with
+!  derivative boundary conditions, which has `nx+size(ibcl)+size(ibcr)`
+!  coefficients. Used by [[initialize_1d_bcs]] and the related routines.
+
+    pure subroutine allocate_1d_bcs(me,x,kx,ibcl,ibcr,nf)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x     !! `(nx)` array of \(x\) abcissae
+    integer(ip),intent(in)              :: kx    !! The order of spline pieces in \(x\)
+    integer(ip),dimension(:),intent(in) :: ibcl  !! derivative orders at `x(1)`
+    integer(ip),dimension(:),intent(in) :: ibcr  !! derivative orders at `x(nx)`
+    integer(ip),intent(in)              :: nf    !! number of outputs
+
+    integer(ip) :: n   !! number of coefficients
+    integer(ip) :: ka  !! order used to allocate the arrays
+
+    call me%destroy()
+
+    n = size(x,kind=ip) + size(ibcl,kind=ip) + size(ibcr,kind=ip)
+    me%nx = n
+    me%kx = kx
+    ka = allocation_order(kx,n)  ! (the order is checked in db1ink)
+    allocate(me%tx(n+ka))
+    allocate(me%bcoef(n,nf))
+    allocate(me%work_val_1(3_ip*ka))
+
+    end subroutine allocate_1d_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Set the state of a [[bspline_1d]] after it is initialized with
+!  derivative boundary conditions (see [[allocate_1d_bcs]]).
+
+    pure subroutine finish_1d_bcs(me,nf,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout) :: me
+    integer(ip),intent(in)          :: nf     !! number of outputs
+    integer(ip),intent(in)          :: iflag  !! status flag from the initialization
+    logical,intent(in),optional     :: extrap !! if true, then extrapolation is allowed
+
+    if (iflag==0_ip) then
+        me%nf = nf
+        call me%set_extrap_flag(extrap)
+    end if
+    me%initialized = iflag==0_ip
+    me%iflag = iflag
+
+    end subroutine finish_1d_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Constructor for a [[bspline_1d]] type (user-specified derivatives at the ends).
+!  This is a wrapper for [[initialize_1d_bcs]].
+
+    pure function bspline_1d_constructor_bcs(x,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,extrap) result(me)
+
+    implicit none
+
+    type(bspline_1d)                    :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:),intent(in)    :: fcn    !! `(nx)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl   !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr   !! derivative values at `x(nx)` (same size as `ibcr`)
+    integer(ip),intent(in)              :: kntopt !! knot selection parameter (1 or 2, see [[db1ink_alt_bcs]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_1d_bcs(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,iflag,extrap)
+
+    end function bspline_1d_constructor_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Constructor for a [[bspline_1d]] type (user-specified derivatives at the ends,
+!  and user-specified end knots). This is a wrapper for [[initialize_1d_bcs_knots]].
+
+    pure function bspline_1d_constructor_bcs_knots(x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,extrap) result(me)
+
+    implicit none
+
+    type(bspline_1d)                    :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:),intent(in)    :: fcn    !! `(nx)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl   !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr   !! derivative values at `x(nx)` (same size as `ibcr`)
+    real(wp),dimension(:),intent(in)    :: tleft  !! the first `kx-1` knots (to the left of `x(1)`)
+    real(wp),dimension(:),intent(in)    :: tright !! the last `kx-1` knots (to the right of `x(nx)`)
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    integer(ip) :: iflag  !! status flag (also saved in `me`)
+
+    call initialize_1d_bcs_knots(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,iflag,extrap)
+
+    end function bspline_1d_constructor_bcs_knots
 !*****************************************************************************************
 
 !*****************************************************************************************
@@ -4198,6 +4514,7 @@
     logical,intent(in),optional :: extrap  !! if true, then extrapolation is allowed
                                            !! (default is false)
 
+    integer(ip),dimension(2) :: ka  !! orders used to allocate the arrays
     integer(ip),dimension(2) :: n  !! number of points in each direction
     integer(ip) :: nf  !! number of outputs
 
@@ -4211,11 +4528,12 @@
     me%ny = n(2)
     me%kx = kx
     me%ky = ky
-    allocate(me%tx(n(1)+kx))
-    allocate(me%ty(n(2)+ky))
+    ka = allocation_order([kx,ky],n)  ! (the orders are checked in db2ink)
+    allocate(me%tx(n(1)+ka(1)))
+    allocate(me%ty(n(2)+ka(2)))
     allocate(me%bcoef(n(1),n(2),nf))
-    allocate(me%work_val_1(ky))
-    allocate(me%work_val_2(3_ip*max(kx,ky)))
+    allocate(me%work_val_1(ka(2)))
+    allocate(me%work_val_2(3_ip*max(ka(1),ka(2))))
 
     call db2ink(x,n(1),y,n(2),fcn,kx,ky,0_ip,me%tx,me%ty,me%bcoef,iflag)
 
@@ -4414,6 +4732,7 @@
     logical,intent(in),optional :: extrap  !! if true, then extrapolation is allowed
                                            !! (default is false)
 
+    integer(ip),dimension(3) :: ka  !! orders used to allocate the arrays
     integer(ip),dimension(3) :: n  !! number of points in each direction
     integer(ip) :: nf  !! number of outputs
 
@@ -4430,13 +4749,14 @@
     me%kx = kx
     me%ky = ky
     me%kz = kz
-    allocate(me%tx(n(1)+kx))
-    allocate(me%ty(n(2)+ky))
-    allocate(me%tz(n(3)+kz))
+    ka = allocation_order([kx,ky,kz],n)  ! (the orders are checked in db3ink)
+    allocate(me%tx(n(1)+ka(1)))
+    allocate(me%ty(n(2)+ka(2)))
+    allocate(me%tz(n(3)+ka(3)))
     allocate(me%bcoef(n(1),n(2),n(3),nf))
-    allocate(me%work_val_1(ky,kz))
-    allocate(me%work_val_2(kz))
-    allocate(me%work_val_3(3_ip*max(kx,ky,kz)))
+    allocate(me%work_val_1(ka(2),ka(3)))
+    allocate(me%work_val_2(ka(3)))
+    allocate(me%work_val_3(3_ip*max(ka(1),ka(2),ka(3))))
 
     call db3ink(x,n(1),y,n(2),z,n(3),fcn,kx,ky,kz,0_ip,me%tx,me%ty,me%tz,me%bcoef,iflag)
 
@@ -4650,6 +4970,7 @@
     logical,intent(in),optional :: extrap  !! if true, then extrapolation is allowed
                                            !! (default is false)
 
+    integer(ip),dimension(4) :: ka  !! orders used to allocate the arrays
     integer(ip),dimension(4) :: n  !! number of points in each direction
     integer(ip) :: nf  !! number of outputs
 
@@ -4669,15 +4990,16 @@
     me%ky = ky
     me%kz = kz
     me%kq = kq
-    allocate(me%tx(n(1)+kx))
-    allocate(me%ty(n(2)+ky))
-    allocate(me%tz(n(3)+kz))
-    allocate(me%tq(n(4)+kq))
+    ka = allocation_order([kx,ky,kz,kq],n)  ! (the orders are checked in db4ink)
+    allocate(me%tx(n(1)+ka(1)))
+    allocate(me%ty(n(2)+ka(2)))
+    allocate(me%tz(n(3)+ka(3)))
+    allocate(me%tq(n(4)+ka(4)))
     allocate(me%bcoef(n(1),n(2),n(3),n(4),nf))
-    allocate(me%work_val_1(ky,kz,kq))
-    allocate(me%work_val_2(kz,kq))
-    allocate(me%work_val_3(kq))
-    allocate(me%work_val_4(3_ip*max(kx,ky,kz,kq)))
+    allocate(me%work_val_1(ka(2),ka(3),ka(4)))
+    allocate(me%work_val_2(ka(3),ka(4)))
+    allocate(me%work_val_3(ka(4)))
+    allocate(me%work_val_4(3_ip*max(ka(1),ka(2),ka(3),ka(4))))
 
     call db4ink(x,n(1),y,n(2),z,n(3),q,n(4),fcn,kx,ky,kz,kq,0_ip,me%tx,me%ty,me%tz,me%tq,me%bcoef,iflag)
 
@@ -4906,6 +5228,7 @@
     logical,intent(in),optional :: extrap  !! if true, then extrapolation is allowed
                                            !! (default is false)
 
+    integer(ip),dimension(5) :: ka  !! orders used to allocate the arrays
     integer(ip),dimension(5) :: n  !! number of points in each direction
     integer(ip) :: nf  !! number of outputs
 
@@ -4928,17 +5251,18 @@
     me%kz = kz
     me%kq = kq
     me%kr = kr
-    allocate(me%tx(n(1)+kx))
-    allocate(me%ty(n(2)+ky))
-    allocate(me%tz(n(3)+kz))
-    allocate(me%tq(n(4)+kq))
-    allocate(me%tr(n(5)+kr))
+    ka = allocation_order([kx,ky,kz,kq,kr],n)  ! (the orders are checked in db5ink)
+    allocate(me%tx(n(1)+ka(1)))
+    allocate(me%ty(n(2)+ka(2)))
+    allocate(me%tz(n(3)+ka(3)))
+    allocate(me%tq(n(4)+ka(4)))
+    allocate(me%tr(n(5)+ka(5)))
     allocate(me%bcoef(n(1),n(2),n(3),n(4),n(5),nf))
-    allocate(me%work_val_1(ky,kz,kq,kr))
-    allocate(me%work_val_2(kz,kq,kr))
-    allocate(me%work_val_3(kq,kr))
-    allocate(me%work_val_4(kr))
-    allocate(me%work_val_5(3_ip*max(kx,ky,kz,kq,kr)))
+    allocate(me%work_val_1(ka(2),ka(3),ka(4),ka(5)))
+    allocate(me%work_val_2(ka(3),ka(4),ka(5)))
+    allocate(me%work_val_3(ka(4),ka(5)))
+    allocate(me%work_val_4(ka(5)))
+    allocate(me%work_val_5(3_ip*max(ka(1),ka(2),ka(3),ka(4),ka(5))))
 
     call db5ink(x,n(1),y,n(2),z,n(3),q,n(4),r,n(5),fcn,kx,ky,kz,kq,kr,0_ip,me%tx,me%ty,me%tz,me%tq,me%tr,me%bcoef,iflag)
 
@@ -5182,6 +5506,7 @@
     logical,intent(in),optional :: extrap  !! if true, then extrapolation is allowed
                                            !! (default is false)
 
+    integer(ip),dimension(6) :: ka  !! orders used to allocate the arrays
     integer(ip),dimension(6) :: n  !! number of points in each direction
     integer(ip) :: nf  !! number of outputs
 
@@ -5207,19 +5532,20 @@
     me%kq = kq
     me%kr = kr
     me%ks = ks
-    allocate(me%tx(n(1)+kx))
-    allocate(me%ty(n(2)+ky))
-    allocate(me%tz(n(3)+kz))
-    allocate(me%tq(n(4)+kq))
-    allocate(me%tr(n(5)+kr))
-    allocate(me%ts(n(6)+ks))
+    ka = allocation_order([kx,ky,kz,kq,kr,ks],n)  ! (the orders are checked in db6ink)
+    allocate(me%tx(n(1)+ka(1)))
+    allocate(me%ty(n(2)+ka(2)))
+    allocate(me%tz(n(3)+ka(3)))
+    allocate(me%tq(n(4)+ka(4)))
+    allocate(me%tr(n(5)+ka(5)))
+    allocate(me%ts(n(6)+ka(6)))
     allocate(me%bcoef(n(1),n(2),n(3),n(4),n(5),n(6),nf))
-    allocate(me%work_val_1(ky,kz,kq,kr,ks))
-    allocate(me%work_val_2(kz,kq,kr,ks))
-    allocate(me%work_val_3(kq,kr,ks))
-    allocate(me%work_val_4(kr,ks))
-    allocate(me%work_val_5(ks))
-    allocate(me%work_val_6(3_ip*max(kx,ky,kz,kq,kr,ks)))
+    allocate(me%work_val_1(ka(2),ka(3),ka(4),ka(5),ka(6)))
+    allocate(me%work_val_2(ka(3),ka(4),ka(5),ka(6)))
+    allocate(me%work_val_3(ka(4),ka(5),ka(6)))
+    allocate(me%work_val_4(ka(5),ka(6)))
+    allocate(me%work_val_5(ka(6)))
+    allocate(me%work_val_6(3_ip*max(ka(1),ka(2),ka(3),ka(4),ka(5),ka(6))))
 
     call db6ink(x,n(1),y,n(2),z,n(3),q,n(4),r,n(5),s,n(6),fcn,kx,ky,kz,kq,kr,ks,0_ip,me%tx,me%ty,me%tz,me%tq,me%tr,me%ts,me%bcoef,iflag)
 

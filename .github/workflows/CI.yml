@@ -65,8 +65,10 @@ jobs:
       run: |
         mkdir -p ${{ env.COV_DIR }}
         mv ./build/gfortran_*/*/* ${{ env.COV_DIR }}
-        lcov --capture --initial --base-directory . --directory ${{ env.COV_DIR }} --output-file ${{ env.COV_DIR }}/coverage.base
-        lcov --capture           --base-directory . --directory ${{ env.COV_DIR }} --output-file ${{ env.COV_DIR }}/coverage.capture
+        # exclude the dependencies: only this library is of interest, and lcov 2.x stops
+        # with an "inconsistent" error for compiler-generated functions in some of them
+        lcov --capture --initial --base-directory . --directory ${{ env.COV_DIR }} --exclude '*/build/dependencies/*' --output-file ${{ env.COV_DIR }}/coverage.base
+        lcov --capture           --base-directory . --directory ${{ env.COV_DIR }} --exclude '*/build/dependencies/*' --output-file ${{ env.COV_DIR }}/coverage.capture
         lcov --add-tracefile ${{ env.COV_DIR }}/coverage.base --add-tracefile ${{ env.COV_DIR }}/coverage.capture --output-file ${{ env.COV_DIR }}/coverage.info
       env:
         COV_DIR: build/coverage

@@ -18,6 +18,7 @@
 
     use bspline_module
     use bspline_kinds_module, only: wp, ip
+    use, intrinsic :: iso_fortran_env, only: real64
 
     implicit none
 
@@ -70,6 +71,21 @@
     end if
 
     end subroutine check
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  A tolerance that is suitable for double precision, increased if the real kind
+!  is less precise (`REAL32`).
+
+    pure function kind_tol(t) result(tol)
+
+    real(wp),intent(in) :: t  !! tolerance for double precision
+    real(wp) :: tol           !! tolerance for the real kind `wp`
+
+    tol = t * max(1.0_wp, real(epsilon(1.0_wp)/epsilon(1.0_real64),wp))
+
+    end function kind_tol
 !*****************************************************************************************
 
 !*****************************************************************************************
@@ -159,7 +175,7 @@
                 err = max(err, abs(f1-fm(j))/max(1.0_wp,abs(f1)))
             end do
         end do
-        call check('1d multi = separate splines (to rounding)', err<=1.0e-13_wp)
+        call check('1d multi = separate splines (to rounding)', err<=kind_tol(1.0e-13_wp))
         call check('1d multi: specified knots give the same values', same)
         call check('1d multi: subroutine interface gives the same values', err2==0.0_wp)
         call sm%get_coefficients(bcoef,iflag)
@@ -923,7 +939,7 @@
     end do
     call cpu_time(t2)
     write(*,'(A,F8.4,A,F8.4,A,F6.2,A)') '   1D: ', t1-t0, ' s vs ', t2-t1, ' s (', (t2-t1)/max(t1-t0,1.0e-9_wp), 'x)'
-    call check('timing 1d checksum', abs(sum1-sum2)<=1.0e-10_wp*abs(sum2))
+    call check('timing 1d checksum', abs(sum1-sum2)<=kind_tol(1.0e-10_wp)*abs(sum2))
 
     call cpu_time(t0)
     sum1 = 0.0_wp
@@ -941,7 +957,7 @@
     end do
     call cpu_time(t2)
     write(*,'(A,F8.4,A,F8.4,A,F6.2,A)') '   3D: ', t1-t0, ' s vs ', t2-t1, ' s (', (t2-t1)/max(t1-t0,1.0e-9_wp), 'x)'
-    call check('timing 3d checksum', abs(sum1-sum2)<=1.0e-10_wp*abs(sum2))  ! (summed in a different order)
+    call check('timing 3d checksum', abs(sum1-sum2)<=kind_tol(1.0e-10_wp)*abs(sum2))  ! (summed in a different order)
 
     end subroutine timing
 !*****************************************************************************************

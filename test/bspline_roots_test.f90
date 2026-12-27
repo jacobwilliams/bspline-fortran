@@ -578,7 +578,8 @@
     call s%roots(0.0_wp, roots, iflag)
     call check_roots('oo roots', roots, [0.5_wp,1.5_wp,2.5_wp,3.5_wp]*pi, 1.0e-3_wp)
     call s%inverse(0.0_wp, xr, iflag)
-    call check('oo inverse: multiple solutions returns 4006', iflag==4006 .and. abs(xr-roots(1))==0.0_wp)
+    call check('oo inverse: multiple solutions returns 4006', iflag==4006)
+    if (size(roots)>0) call check('oo inverse: first solution', xr==roots(1))
     call s%minimum(xmin, fmin, iflag, xa=2.0_wp, xb=4.0_wp)
     call check('oo minimum (interval)', iflag==0 .and. abs(xmin-pi)<1.0e-2_wp)
 

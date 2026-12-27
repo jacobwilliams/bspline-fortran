@@ -146,7 +146,9 @@
 
     interface db1ink
         !! 1D initialization routines.
-        module procedure :: db1ink_default, db1ink_alt, db1ink_alt_2, db1ink_multi
+        module procedure :: db1ink_default, db1ink_alt, db1ink_alt_2, db1ink_multi, &
+                            db1ink_alt_bcs, db1ink_alt_2_bcs, &
+                            db1ink_alt_bcs_multi, db1ink_alt_2_bcs_multi
     end interface
     interface db1val
         !! 1D evaluation routines.
@@ -291,7 +293,9 @@
 
 !*****************************************************************************************
 !>
-!  Alternate version of [[db1ink_default]], where the boundary conditions can be specified.
+!  Alternate version of [[db1ink_default]], where the boundary conditions can be specified:
+!  one derivative at each end. See [[db1ink_alt_bcs]] for any number of derivatives
+!  at each end.
 !
 !### History
 !  * Jacob Williams, 9/4/2018 : created this routine.
@@ -328,32 +332,7 @@
     real(wp),dimension(:),intent(out)  :: bcoef   !! b spline coefficient array of length `nx+2`
     integer(ip),intent(out)            :: iflag   !! status flag (see [[dbint4]])
 
-    integer(ip)                         :: n         !! number of coefficients (n=nx+2)
-    logical                             :: status_ok !! status flag for error checking
-
-    real(wp),dimension(0),parameter :: tleft = 0.0_wp   !! not used for this case (see [[dbint4]])
-    real(wp),dimension(0),parameter :: tright = 0.0_wp  !! not used for this case (see [[dbint4]])
-
-    if (kntopt /= 1_ip .and. kntopt /= 2_ip) then
-        iflag = 2005_ip ! use db1ink_alt_2 to specify the end knots
-    else
-
-        call check_inputs(  1_ip,& ! so it will check size of t
-                            iflag,&
-                            nx=nx,&
-                            kx=kx,&
-                            x=x,&
-                            f1=fcn,&
-                            bcoef1=bcoef,&
-                            tx=tx,&
-                            status_ok=status_ok,&
-                            alt=.true.)
-
-        if (status_ok) then
-            call dbint4(x,fcn,nx,ibcl,ibcr,fbcl,fbcr,kntopt,tleft,tright,tx,bcoef,n,kx,iflag)
-        end if
-
-    end if
+    call db1ink_alt_bcs(x,nx,fcn,kx,[ibcl],[ibcr],[fbcl],[fbcr],kntopt,tx,bcoef,iflag)
 
     end subroutine db1ink_alt
 !*****************************************************************************************
@@ -394,27 +373,279 @@
     real(wp),dimension(:),intent(out)  :: bcoef   !! b spline coefficient array of length `nx+2`
     integer(ip),intent(out)            :: iflag   !! status flag (see [[dbint4]])
 
-    integer(ip)                         :: n         !! number of coefficients (`n=nx+2`)
-    logical                             :: status_ok !! status flag for error checking
+    call db1ink_alt_2_bcs(x,nx,fcn,kx,[ibcl],[ibcr],[fbcl],[fbcr],tleft,tright,tx,bcoef,iflag)
+
+    end subroutine db1ink_alt_2
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Alternate version of [[db1ink_default]], where any number of derivatives
+!  can be specified at each end (for example, the 1st and 2nd derivatives
+!  for a quintic spline, `kx=6`).
+!
+!  The `ibcl(i)`-th derivative at `x(1)` is `fbcl(i)`, and the `ibcr(i)`-th
+!  derivative at `x(nx)` is `fbcr(i)`. The number of conditions can be different
+!  at the two ends, including none (use a zero-size array, e.g. `[integer(ip)::]`
+!  and `[real(wp)::]`). At most `(kx-1)/2` conditions are allowed at each end.
+!  A spline of even order `kx` with a knot at every interior data point needs
+!  `kx/2-1` conditions at each end. See [[dbint4]] for the knots.
+!
+!  The spline has `n = nx+nl+nr` coefficients, where `nl=size(ibcl)` and
+!  `nr=size(ibcr)`. Evaluate it with [[db1val]], with `n` coefficients.
+!
+!### Example
+!  A quintic spline with specified 1st and 2nd derivatives at both ends:
+!```fortran
+!  call db1ink(x,nx,f,6_ip,[1_ip,2_ip],[1_ip,2_ip],[df1,d2f1],[dfn,d2fn],1_ip,tx,bcoef,iflag)
+!```
+!
+!### See also
+!  * [[dbint4]] -- the main routine that is called here.
+!
+!@note The spline order `kx` must be at least 3.
+
+    pure subroutine db1ink_alt_bcs(x,nx,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,tx,bcoef,iflag)
+
+    implicit none
+
+    real(wp),dimension(:),intent(in)    :: x       !! \(x\) vector of abscissae of length `nx`, distinct
+                                                   !! and in increasing order
+    integer(ip),intent(in)              :: nx      !! number of data points, \( n_x \ge 2 \)
+                                                   !! and \( n_x+n_l+n_r \ge k_x \)
+    real(wp),dimension(:),intent(in)    :: fcn     !! \(y\) vector of ordinates of length `nx`
+    integer(ip),intent(in)              :: kx      !! spline order (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl    !! derivative orders at `x(1)`, distinct and in the
+                                                   !! range `1` to `kx-1`, at most `(kx-1)/2` of them
+    integer(ip),dimension(:),intent(in) :: ibcr    !! derivative orders at `x(nx)`, distinct and in the
+                                                   !! range `1` to `kx-1`, at most `(kx-1)/2` of them
+    real(wp),dimension(:),intent(in)    :: fbcl    !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr    !! derivative values at `x(nx)` (same size as `ibcr`)
+    integer(ip),intent(in)              :: kntopt  !! knot selection parameter:
+                                                   !!
+                                                   !! * `kntopt = 1` sets knot multiplicity at `t(kx)` and
+                                                   !!   `t(n+1)` to `kx`
+                                                   !! * `kntopt = 2` sets a symmetric placement of knots
+                                                   !!   about `t(kx)` and `t(n+1)`
+    real(wp),dimension(:),intent(out)   :: tx      !! knot array of length `n+kx`
+    real(wp),dimension(:),intent(out)   :: bcoef   !! b spline coefficient array of length `n`
+    integer(ip),intent(out)             :: iflag   !! status flag (see [[db1ink_bcs_main]])
+
+    real(wp),dimension(0),parameter :: tnone = 0.0_wp  !! not used for this case (see [[dbint4]])
+
+    if (kntopt /= 1_ip .and. kntopt /= 2_ip) then
+        iflag = 2005_ip ! use db1ink_alt_2_bcs to specify the end knots
+    else
+        call db1ink_bcs_main(x,nx,fcn,[size(fcn,kind=ip),1_ip],kx,ibcl,ibcr,&
+                             fbcl,[size(fbcl,kind=ip),1_ip],fbcr,[size(fbcr,kind=ip),1_ip],&
+                             kntopt,tnone,tnone,tx,bcoef,[size(bcoef,kind=ip),1_ip],iflag)
+    end if
+
+    end subroutine db1ink_alt_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Alternate version of [[db1ink_alt_bcs]], where the first and
+!  last `kx-1` knots are specified by the user.
+!
+!### See also
+!  * [[dbint4]] -- the main routine that is called here.
+!
+!@note The spline order `kx` must be at least 3.
+
+    pure subroutine db1ink_alt_2_bcs(x,nx,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,tx,bcoef,iflag)
+
+    implicit none
+
+    real(wp),dimension(:),intent(in)    :: x       !! \(x\) vector of abscissae of length `nx`, distinct
+                                                   !! and in increasing order
+    integer(ip),intent(in)              :: nx      !! number of data points, \( n_x \ge 2 \)
+                                                   !! and \( n_x+n_l+n_r \ge k_x \)
+    real(wp),dimension(:),intent(in)    :: fcn     !! \(y\) vector of ordinates of length `nx`
+    integer(ip),intent(in)              :: kx      !! spline order (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl    !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr    !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl    !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr    !! derivative values at `x(nx)` (same size as `ibcr`)
+    real(wp),dimension(:),intent(in)    :: tleft   !! `t(1:kx-1)` in increasing order supplied by the user.
+    real(wp),dimension(:),intent(in)    :: tright  !! `t(n+2:n+kx)` in increasing order supplied by the user.
+    real(wp),dimension(:),intent(out)   :: tx      !! knot array of length `n+kx`
+    real(wp),dimension(:),intent(out)   :: bcoef   !! b spline coefficient array of length `n`
+    integer(ip),intent(out)             :: iflag   !! status flag (see [[db1ink_bcs_main]])
 
     integer(ip),parameter :: kntopt = 3 !! use `tleft` and `tright` in [[dbint4]]
+
+    call db1ink_bcs_main(x,nx,fcn,[size(fcn,kind=ip),1_ip],kx,ibcl,ibcr,&
+                         fbcl,[size(fbcl,kind=ip),1_ip],fbcr,[size(fbcr,kind=ip),1_ip],&
+                         kntopt,tleft,tright,tx,bcoef,[size(bcoef,kind=ip),1_ip],iflag)
+
+    end subroutine db1ink_alt_2_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Multiple-output version of [[db1ink_alt_bcs]]: interpolates `nf` functions
+!  on the same grid, with the same knots and the same derivative orders at the
+!  ends (but separate derivative values for each output). The last dimension of
+!  `fcn`, `fbcl`, `fbcr`, and `bcoef` is the output index. The system of equations
+!  is only factored once. Evaluate the outputs with [[db1val]] (multiple-output
+!  version), with `n` coefficients.
+!
+!### See also
+!  * [[dbint4]] -- the main routine that is called here.
+
+    pure subroutine db1ink_alt_bcs_multi(x,nx,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,tx,bcoef,iflag)
+
+    implicit none
+
+    real(wp),dimension(:),intent(in)    :: x       !! \(x\) vector of abscissae of length `nx`, distinct
+                                                   !! and in increasing order
+    integer(ip),intent(in)              :: nx      !! number of data points, \( n_x \ge 2 \)
+                                                   !! and \( n_x+n_l+n_r \ge k_x \)
+    real(wp),dimension(:,:),intent(in)  :: fcn     !! `(nx,nf)` array of ordinates: `fcn(:,j)` is output `j`
+    integer(ip),intent(in)              :: kx      !! spline order (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl    !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr    !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:,:),intent(in)  :: fbcl    !! `(nl,nf)` derivative values at `x(1)`:
+                                                   !! `fbcl(i,j)` is the `ibcl(i)`-th derivative of output `j`
+    real(wp),dimension(:,:),intent(in)  :: fbcr    !! `(nr,nf)` derivative values at `x(nx)`:
+                                                   !! `fbcr(i,j)` is the `ibcr(i)`-th derivative of output `j`
+    integer(ip),intent(in)              :: kntopt  !! knot selection parameter (1 or 2, see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(out)   :: tx      !! knot array of length `n+kx`
+    real(wp),dimension(:,:),intent(out) :: bcoef   !! `(n,nf)` b spline coefficients
+    integer(ip),intent(out)             :: iflag   !! status flag (see [[db1ink_bcs_main]])
+
+    real(wp),dimension(0),parameter :: tnone = 0.0_wp  !! not used for this case (see [[dbint4]])
+
+    if (kntopt /= 1_ip .and. kntopt /= 2_ip) then
+        iflag = 2005_ip ! use db1ink_alt_2_bcs_multi to specify the end knots
+    else
+        call db1ink_bcs_main(x,nx,fcn,shape(fcn,kind=ip),kx,ibcl,ibcr,&
+                             fbcl,shape(fbcl,kind=ip),fbcr,shape(fbcr,kind=ip),&
+                             kntopt,tnone,tnone,tx,bcoef,shape(bcoef,kind=ip),iflag)
+    end if
+
+    end subroutine db1ink_alt_bcs_multi
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Multiple-output version of [[db1ink_alt_2_bcs]], where the first and
+!  last `kx-1` knots are specified by the user (see [[db1ink_alt_bcs_multi]]).
+!
+!### See also
+!  * [[dbint4]] -- the main routine that is called here.
+
+    pure subroutine db1ink_alt_2_bcs_multi(x,nx,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,tx,bcoef,iflag)
+
+    implicit none
+
+    real(wp),dimension(:),intent(in)    :: x       !! \(x\) vector of abscissae of length `nx`, distinct
+                                                   !! and in increasing order
+    integer(ip),intent(in)              :: nx      !! number of data points, \( n_x \ge 2 \)
+                                                   !! and \( n_x+n_l+n_r \ge k_x \)
+    real(wp),dimension(:,:),intent(in)  :: fcn     !! `(nx,nf)` array of ordinates: `fcn(:,j)` is output `j`
+    integer(ip),intent(in)              :: kx      !! spline order (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl    !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr    !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:,:),intent(in)  :: fbcl    !! `(nl,nf)` derivative values at `x(1)`
+    real(wp),dimension(:,:),intent(in)  :: fbcr    !! `(nr,nf)` derivative values at `x(nx)`
+    real(wp),dimension(:),intent(in)    :: tleft   !! `t(1:kx-1)` in increasing order supplied by the user.
+    real(wp),dimension(:),intent(in)    :: tright  !! `t(n+2:n+kx)` in increasing order supplied by the user.
+    real(wp),dimension(:),intent(out)   :: tx      !! knot array of length `n+kx`
+    real(wp),dimension(:,:),intent(out) :: bcoef   !! `(n,nf)` b spline coefficients
+    integer(ip),intent(out)             :: iflag   !! status flag (see [[db1ink_bcs_main]])
+
+    integer(ip),parameter :: kntopt = 3 !! use `tleft` and `tright` in [[dbint4]]
+
+    call db1ink_bcs_main(x,nx,fcn,shape(fcn,kind=ip),kx,ibcl,ibcr,&
+                         fbcl,shape(fbcl,kind=ip),fbcr,shape(fbcr,kind=ip),&
+                         kntopt,tleft,tright,tx,bcoef,shape(bcoef,kind=ip),iflag)
+
+    end subroutine db1ink_alt_2_bcs_multi
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Checks the sizes of the arrays for the routines that call [[dbint4]]
+!  ([[db1ink_alt]], [[db1ink_alt_bcs]], and the others), and calls it.
+!  The arrays are passed with their shapes (the single-output versions
+!  have one output), so the same code is used for all of them.
+
+    pure subroutine db1ink_bcs_main(x,nx,fcn,sfcn,kx,ibcl,ibcr,fbcl,sfbcl,fbcr,sfbcr,&
+                                    kntopt,tleft,tright,tx,bcoef,sbcoef,iflag)
+
+    implicit none
+
+    real(wp),dimension(:),intent(in)    :: x       !! \(x\) vector of abscissae of length `nx`
+    integer(ip),intent(in)              :: nx      !! number of data points
+    real(wp),dimension(*),intent(in)    :: fcn     !! ordinates, with shape `sfcn`
+    integer(ip),dimension(2),intent(in) :: sfcn    !! shape of `fcn`: `[nx,nf]`
+    integer(ip),intent(in)              :: kx      !! spline order
+    integer(ip),dimension(:),intent(in) :: ibcl    !! derivative orders at `x(1)`
+    integer(ip),dimension(:),intent(in) :: ibcr    !! derivative orders at `x(nx)`
+    real(wp),dimension(*),intent(in)    :: fbcl    !! derivative values at `x(1)`, with shape `sfbcl`
+    integer(ip),dimension(2),intent(in) :: sfbcl   !! shape of `fbcl`: `[nl,nf]`
+    real(wp),dimension(*),intent(in)    :: fbcr    !! derivative values at `x(nx)`, with shape `sfbcr`
+    integer(ip),dimension(2),intent(in) :: sfbcr   !! shape of `fbcr`: `[nr,nf]`
+    integer(ip),intent(in)              :: kntopt  !! knot selection parameter (see [[dbint4]])
+    real(wp),dimension(:),intent(in)    :: tleft   !! when `kntopt = 3`: `t(1:kx-1)`
+    real(wp),dimension(:),intent(in)    :: tright  !! when `kntopt = 3`: `t(n+2:n+kx)`
+    real(wp),dimension(:),intent(out)   :: tx      !! knot array of length `n+kx`
+    real(wp),dimension(*),intent(out)   :: bcoef   !! b spline coefficients, with shape `sbcoef`
+    integer(ip),dimension(2),intent(in) :: sbcoef  !! shape of `bcoef`: `[n,nf]`
+    integer(ip),intent(out)             :: iflag   !! status flag:
+                                                   !!
+                                                   !! * 0: no errors
+                                                   !! * 3: `nx` is less than 2
+                                                   !! * 4: `kx` is less than 2, or greater than `n`
+                                                   !! * 5: `x` is not strictly increasing
+                                                   !! * 700: `size(x)` \( \ne \) `size(fcn,1)`
+                                                   !! * 706: `size(x)` \( \ne \) `nx`
+                                                   !! * 712: `size(tx)` \( \ne \) `n+kx`
+                                                   !! * 800: `size(bcoef,1)` \( \ne \) `n`
+                                                   !! * 2009: `fbcl` or `fbcr` does not have the shape
+                                                   !!   `(size(ibcl),nf)` or `(size(ibcr),nf)`
+                                                   !! * 6001: `fcn` and `bcoef` do not have the same
+                                                   !!   number of outputs (or it is zero)
+                                                   !! * other: see [[dbint4]]
+                                                   !!
+                                                   !! where `n = nx+nl+nr` is the number of coefficients.
+
+    integer(ip) :: nl  !! number of left boundary conditions
+    integer(ip) :: nr  !! number of right boundary conditions
+    integer(ip) :: nf  !! number of outputs
+    integer(ip) :: n   !! number of coefficients
+    logical :: status_ok
+
+    nl = size(ibcl,kind=ip)
+    nr = size(ibcr,kind=ip)
+    nf = sfcn(2)
 
     call check_inputs(  1_ip,& ! so it will check size of t
                         iflag,&
                         nx=nx,&
                         kx=kx,&
                         x=x,&
-                        f1=fcn,&
-                        bcoef1=bcoef,&
                         tx=tx,&
                         status_ok=status_ok,&
-                        alt=.true.)
+                        alt=nl+nr)
+    if (.not. status_ok) return
 
-    if (status_ok) then
-        call dbint4(x,fcn,nx,ibcl,ibcr,fbcl,fbcr,kntopt,tleft,tright,tx,bcoef,n,kx,iflag)
+    if (sfcn(1)/=nx) then
+        iflag = 700_ip ! size(x) /= size(fcn,1)
+    else if (sbcoef(1)/=nx+nl+nr) then
+        iflag = 800_ip ! size(bcoef,1) /= n
+    else if (nf<1_ip .or. sbcoef(2)/=nf) then
+        iflag = 6001_ip ! fcn and bcoef do not have the same number of outputs
+    else if (any(sfbcl/=[nl,nf]) .or. any(sfbcr/=[nr,nf])) then
+        iflag = 2009_ip ! fbcl or fbcr does not have the right shape
+    else
+        call dbint4(x,fcn,nx,nf,ibcl,ibcr,fbcl,fbcr,kntopt,tleft,tright,tx,bcoef,n,kx,iflag)
     end if
 
-    end subroutine db1ink_alt_2
+    end subroutine db1ink_bcs_main
 !*****************************************************************************************
 
 !*****************************************************************************************
@@ -4227,21 +4458,24 @@
     real(wp),dimension(:,:,:,:),intent(in),optional     :: f4,bcoef4
     real(wp),dimension(:,:,:,:,:),intent(in),optional   :: f5,bcoef5
     real(wp),dimension(:,:,:,:,:,:),intent(in),optional :: f6,bcoef6
-    logical,intent(in),optional                         :: alt !! using the alt routine where 1st or
-                                                               !! 2nd deriv is fixed at endpoints
-                                                               !! [default is False]
+    integer(ip),intent(in),optional                     :: alt !! present when checking the inputs of
+                                                               !! [[db1ink_alt]] and the other routines that
+                                                               !! call [[dbint4]] (derivative boundary
+                                                               !! conditions at the ends): the number of
+                                                               !! boundary conditions, which is the number
+                                                               !! of extra coefficients (in `t` and `bcoef`)
     logical,intent(out)                                 :: status_ok
 
     logical :: error
-    integer :: iex  !! extra points for the alt case (in `t` and `bcoef`)
-                    !! [currently, only allowed for the 1D case]
+    logical :: altmode  !! if checking the inputs of a routine that calls [[dbint4]]
+    integer(ip) :: iex  !! extra points for the alt case (in `t` and `bcoef`)
+                        !! [currently, only allowed for the 1D case]
 
     status_ok = .false.
 
+    altmode = present(alt)
     iex = 0_ip ! default
-    if (present(alt)) then
-        if (alt) iex = 2_ip  ! for "alt" mode
-    end if
+    if (altmode) iex = alt
 
     if ((iknot < 0_ip) .or. (iknot > 1_ip)) then
 
@@ -4336,14 +4570,14 @@
                                                            !! `size(x)`,`size(t)` checks
         integer(ip),intent(out)                   :: iflag !! status return code
         logical,intent(out)                       :: error !! true if there was an error
-        integer,intent(in)                        :: ik    !! add this value to k
+        integer(ip),intent(in)                    :: ik    !! add this value to k
 
         integer(ip),dimension(2) :: itmp !! temp integer array
 
         if (present(n) .and. present(k) .and. present(x) .and. present(t)) then
             itmp = [ierrs(1_ip),ierrs(5)]
             call check_n('n'//s,n,x,itmp,iflag,error);     if (error) return
-            if (ik > 0) then
+            if (altmode) then
                 ! alt mode: there are `n+ik` coefficients, so `k <= n+ik` is allowed
                 call check_k('k'//s,k,n+ik,ierrs(2),iflag,error)
             else
@@ -4372,8 +4606,8 @@
 
         integer(ip) :: nmin !! minimum number of points
 
-        ! [[dbint4]] (alt mode) only requires 2 points (and `k <= n+2`, checked below)
-        nmin = merge(2_ip, 3_ip, iex>0_ip)
+        ! [[dbint4]] (alt mode) only requires 2 points (and `k <= n+iex`, checked below)
+        nmin = merge(2_ip, 3_ip, altmode)
 
         if (n < nmin) then
             iflag = ierr(1_ip)
@@ -4454,7 +4688,7 @@
             return
         end if
 
-        if (iex==0_ip) then ! don't do this for "alt" mode since they haven't been computed yet
+        if (.not. altmode) then ! don't do this for "alt" mode since they haven't been computed yet
             do i=2_ip,n + k
                 if (t(i) < t(i-1_ip))  then
                     iflag = ierr(1_ip)
@@ -5578,16 +5812,30 @@
 !  DBINT4 computes the B representation (`t`,`bcoef`,`n`,`k`) of a
 !  spline of order `k` which interpolates data (`x(i)`,`y(i)`),`i=1,ndata`.
 !
-!  Parameters `ibcl`, `ibcr`, `fbcl`, `fbcr` allow the specification of one
-!  derivative of the spline (of order `1` to `k-1`) at both `x(1)` and `x(ndata)`.
-!  When this data is not specified by the problem, it is common practice to use
-!  a natural spline by setting second derivatives at `x(1)` and `x(ndata)` to zero
-!  (`ibcl=ibcr=2`,`fbcl=fbcr=0.0`).
+!  Parameters `ibcl`, `ibcr`, `fbcl`, `fbcr` allow the specification of
+!  derivatives of the spline (of orders `1` to `k-1`) at `x(1)` and `x(ndata)`:
+!  the `ibcl(j)`-th derivative at `x(1)` is `fbcl(j)`, and the `ibcr(j)`-th
+!  derivative at `x(ndata)` is `fbcr(j)`. The number of conditions can be different
+!  at the two ends (including none), and at most `(k-1)/2` (integer division)
+!  are allowed at each end. A spline of even order `k` with a knot at every
+!  interior data point needs `k/2-1` conditions at each end (one for a cubic).
+!  When the end derivatives are not known, it is common practice to use
+!  a natural spline, for example by setting the second derivatives at `x(1)` and
+!  `x(ndata)` to zero for a cubic (`ibcl=ibcr=[2]`,`fbcl=fbcr=[0.0]`), or the 3rd
+!  and 4th derivatives for a quintic.
 !
-!  The spline has `n=ndata+2` coefficients and is defined on `t(k) <= x <= t(n+1)`,
-!  where `t(k)=x(1)` and `t(n+1)=x(ndata)`. The interior knots are placed at the
-!  interior `x(i)` values for even `k`, and at midpoints between them for odd `k`
-!  (for `k=4` the interior knots are `x(2),...,x(ndata-1)`).
+!  Several sets of data on the same abscissae (`nf` outputs) can be interpolated
+!  at once: the system of equations is only factored once.
+!
+!  The spline has `n=ndata+nl+nr` coefficients, where `nl=size(ibcl)` and
+!  `nr=size(ibcr)`, and is defined on `t(k) <= x <= t(n+1)`,
+!  where `t(k)=x(1)` and `t(n+1)=x(ndata)`. The interior knots are centered on
+!  the abscissae of the equations (the data points, with the end points repeated
+!  once for each boundary condition): at those abscissae for even `k`, and at
+!  midpoints between them for odd `k`. So with `k/2-1` conditions at each end for
+!  even `k` (for example, `k=4` with one condition), the interior knots are
+!  `x(2),...,x(ndata-1)`; with fewer conditions, some interior knots near the
+!  ends are omitted, as in the not-a-knot condition.
 !  The knots `t(1),...,t(k-1)` lie to the left of `t(k)=x(1)` and the knots
 !  `t(n+2),...,t(n+k)` lie to the right of `t(n+1)=x(ndata)` in increasing order.
 !
@@ -5605,6 +5853,8 @@
 !  by using function [[dbvalu]] is unique for given boundary
 !  conditions.
 !
+!  The sizes of the arrays are not checked here (see [[db1ink_bcs_main]]).
+!
 !### Error conditions
 !  * improper input
 !  * singular system of equations
@@ -5619,23 +5869,26 @@
 !  * 000330  Modified array declarations.  (JEC)
 !  * Jacob Williams, 8/30/2018 : refactored to modern Fortran.
 !  * Generalized from cubic (`k=4`) to any order `k >= 3`.
+!  * Any number of boundary conditions at each end, and multiple outputs (issue #113).
 
-    pure subroutine dbint4(x,y,ndata,ibcl,ibcr,fbcl,fbcr,kntopt,tleft,tright,t,bcoef,n,k,iflag)
+    pure subroutine dbint4(x,y,ndata,nf,ibcl,ibcr,fbcl,fbcr,kntopt,tleft,tright,t,bcoef,n,k,iflag)
 
     implicit none
 
     real(wp),dimension(:),intent(in)   :: x       !! x vector of abscissae of length `ndata`, distinct
                                                   !! and in increasing order
-    real(wp),dimension(:),intent(in)   :: y       !! y vector of ordinates of length ndata
-    integer(ip),intent(in)             :: ndata   !! number of data points, `ndata >= max(2,k-2)`
-    integer(ip),intent(in)             :: ibcl    !! selection parameter for left boundary condition:
-                                                  !! constrain the `ibcl`-th derivative at `x(1)` to `fbcl`
-                                                  !! (`1 <= ibcl <= k-1`)
-    integer(ip),intent(in)             :: ibcr    !! selection parameter for right boundary condition:
-                                                  !! constrain the `ibcr`-th derivative at `x(ndata)` to `fbcr`
-                                                  !! (`1 <= ibcr <= k-1`)
-    real(wp),intent(in)                :: fbcl    !! left boundary values governed by `ibcl`
-    real(wp),intent(in)                :: fbcr    !! right boundary values governed by `ibcr`
+    integer(ip),intent(in)             :: ndata   !! number of data points, `ndata >= 2`
+                                                  !! (and `ndata+nl+nr >= k`)
+    integer(ip),intent(in)             :: nf      !! number of outputs (sets of data)
+    real(wp),dimension(ndata,nf),intent(in) :: y  !! y values: `y(:,j)` is output `j`
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders of the left boundary conditions
+                                                  !! (at `x(1)`), distinct and in the range `1` to `k-1`
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders of the right boundary conditions
+                                                  !! (at `x(ndata)`), distinct and in the range `1` to `k-1`
+    real(wp),dimension(size(ibcl),nf),intent(in) :: fbcl  !! left boundary values: `fbcl(i,j)` is the
+                                                          !! `ibcl(i)`-th derivative of output `j` at `x(1)`
+    real(wp),dimension(size(ibcr),nf),intent(in) :: fbcr  !! right boundary values: `fbcr(i,j)` is the
+                                                          !! `ibcr(i)`-th derivative of output `j` at `x(ndata)`
     integer(ip),intent(in)             :: kntopt  !! knot selection parameter:
                                                   !!
                                                   !! * `kntopt = 1` sets knot multiplicity at `t(k)` and
@@ -5651,25 +5904,34 @@
                                                   !! order to be supplied by the user.
                                                   !! (not used for other `kntopt` values)
     real(wp),dimension(:),intent(out)  :: t       !! knot array of length `n+k`
-    real(wp),dimension(:),intent(out)  :: bcoef   !! b spline coefficient array of length `n`
-    integer(ip),intent(out)            :: n       !! number of coefficients, `n=ndata+2`
+    real(wp),dimension(ndata+size(ibcl)+size(ibcr),nf),intent(out) :: bcoef  !! b spline coefficients:
+                                                                             !! `bcoef(:,j)` is output `j`
+    integer(ip),intent(out)            :: n       !! number of coefficients, `n=ndata+nl+nr`
     integer(ip),intent(in)             :: k       !! order of spline, `k >= 3`
     integer(ip),intent(out)            :: iflag   !! status flag:
                                                   !!
                                                   !! * 0: no errors
                                                   !! * 806: `k` is less than 3
-                                                  !! * 2001: `ndata` is less than `max(2,k-2)`
+                                                  !! * 2001: `ndata` is less than 2, or the number of
+                                                  !!   coefficients `ndata+nl+nr` is less than `k`
                                                   !! * 2002: `x` values are not distinct or not ordered
-                                                  !! * 2003: `ibcl` is not in the range `1` to `k-1`
-                                                  !! * 2004: `ibcr` is not in the range `1` to `k-1`
+                                                  !! * 2003: an `ibcl` value is not in the range `1` to `k-1`,
+                                                  !!   or is repeated
+                                                  !! * 2004: an `ibcr` value is not in the range `1` to `k-1`,
+                                                  !!   or is repeated
                                                   !! * 2005: `kntopt` is not 1, 2, or 3
                                                   !! * 2006: knot input through `tleft`, `tright` is
                                                   !!   not ordered properly
                                                   !! * 2007: the system of equations is singular
+                                                  !!   (or two points at an end are too close together)
                                                   !! * 2008: `tleft` or `tright` does not have size `k-1`
+                                                  !! * 2010: more than `(k-1)/2` boundary conditions at
+                                                  !!   one end
 
+    integer(ip) :: nl     !! number of left boundary conditions
+    integer(ip) :: nr     !! number of right boundary conditions
     integer(ip) :: i, j, ilo, mflag, np, ml, mu, m, nderiv, icol
-    real(wp) :: xl, rowmax
+    real(wp) :: xl
     real(wp),dimension(:),allocatable :: tau       !! abscissa of each equation
     integer(ip),dimension(:),allocatable :: ider   !! derivative order of each equation
     integer(ip),dimension(:),allocatable :: ileft  !! knot interval of each equation
@@ -5677,17 +5939,20 @@
     integer(ip),dimension(:),allocatable :: ipvt   !! pivot indices
     real(wp),dimension(:,:),allocatable :: vnikx   !! basis function values from [[dbspvd]]
     real(wp),dimension(:),allocatable :: work      !! work array for [[dbspvd]]
+    real(wp),dimension(:),allocatable :: rowmax    !! scale factor of each row (equation) of the system
     real(wp),dimension(:),allocatable :: colmax    !! scale factor of each column of the system
 
-    n = ndata + 2_ip
+    nl = size(ibcl,kind=ip)
+    nr = size(ibcr,kind=ip)
+    n = ndata + nl + nr
 
     if (k<3_ip) then
         iflag = 806_ip ! k is less than 3
         return
     end if
 
-    if (ndata<max(2_ip,k-2_ip)) then
-        iflag = 2001_ip ! ndata is less than max(2,k-2)
+    if (ndata<2_ip .or. n<k) then
+        iflag = 2001_ip ! ndata is less than 2, or ndata+nl+nr is less than k
         return
     end if
 
@@ -5698,13 +5963,24 @@
         end if
     end do
 
-    if (ibcl<1_ip .or. ibcl>k-1_ip) then
-        iflag = 2003_ip ! ibcl is not in the range 1 to k-1
-        return
-    end if
+    do i=1_ip,nl
+        if (ibcl(i)<1_ip .or. ibcl(i)>k-1_ip .or. any(ibcl(1:i-1)==ibcl(i))) then
+            iflag = 2003_ip ! ibcl is not in the range 1 to k-1, or is repeated
+            return
+        end if
+    end do
 
-    if (ibcr<1_ip .or. ibcr>k-1_ip) then
-        iflag = 2004_ip ! ibcr is not in the range 1 to k-1
+    do i=1_ip,nr
+        if (ibcr(i)<1_ip .or. ibcr(i)>k-1_ip .or. any(ibcr(1:i-1)==ibcr(i))) then
+            iflag = 2004_ip ! ibcr is not in the range 1 to k-1, or is repeated
+            return
+        end if
+    end do
+
+    ! with more conditions at an end, the knot rule below would place
+    ! an interior knot at the end point
+    if (nl>(k-1_ip)/2_ip .or. nr>(k-1_ip)/2_ip) then
+        iflag = 2010_ip ! more than (k-1)/2 boundary conditions at one end
         return
     end if
 
@@ -5723,15 +5999,15 @@
     iflag = 0_ip
     np = n + 1_ip
 
-    ! the equations, in order: f(x(1)), the left boundary condition,
-    ! f(x(2)),...,f(x(ndata-1)), the right boundary condition, f(x(ndata))
+    ! the equations, in order: f(x(1)), the left boundary conditions,
+    ! f(x(2)),...,f(x(ndata-1)), the right boundary conditions, f(x(ndata))
     allocate(tau(n), ider(n), ileft(n))
-    tau(1:2) = x(1)
-    tau(3:ndata) = x(2:ndata-1)
-    tau(n-1:n) = x(ndata)
+    tau(1:1+nl) = x(1)
+    tau(2+nl:ndata+nl-1) = x(2:ndata-1)
+    tau(n-nr:n) = x(ndata)
     ider = 0_ip
-    ider(2) = ibcl
-    ider(n-1) = ibcr
+    ider(2:1+nl) = ibcl
+    ider(n-nr:n-1) = ibcr
 
     ! interior knots, centered on the equation abscissae
     t(k) = x(1)
@@ -5743,6 +6019,16 @@
             t(k+i) = 0.5_wp*(tau(i+(k-1_ip)/2_ip)+tau(i+(k+1_ip)/2_ip))
         end if
     end do
+
+    ! for odd k, a midpoint can round to an end point (if two points there are
+    ! nearly equal). The end interval is then empty, and the basis functions
+    ! can't be evaluated on it.
+    if (n>k) then
+        if (t(k+1_ip)<=t(k) .or. t(n)>=t(np)) then
+            iflag = 2007_ip
+            return
+        end if
+    end if
 
     select case (kntopt)
     case(1_ip)
@@ -5782,9 +6068,9 @@
     ! left limits at x(ndata), so the end intervals are k and n.
     ilo = 1_ip
     do i=1_ip,n
-        if (i<=2_ip) then
+        if (i<=1_ip+nl) then
             ileft(i) = k
-        else if (i>=n-1_ip) then
+        else if (i>=n-nr) then
             ileft(i) = n
         else
             call dintrv(t,np,tau(i),ilo,ileft(i),mflag)
@@ -5801,14 +6087,8 @@
     m = ml + mu + 1_ip
 
     ! set up the banded system: A(i,j) is stored in abd(i-j+m,j)
-    allocate(abd(2_ip*ml+mu+1_ip,n), ipvt(n))
+    allocate(abd(2_ip*ml+mu+1_ip,n), ipvt(n), rowmax(n))
     allocate(vnikx(k,k), work((k+1_ip)*(k+2_ip)/2_ip))
-    ! right hand side
-    bcoef(1) = y(1)
-    bcoef(2) = fbcl
-    bcoef(3:ndata) = y(2:ndata-1)
-    bcoef(n-1) = fbcr
-    bcoef(n) = y(ndata)
 
     abd = 0.0_wp
     do i=1_ip,n
@@ -5817,13 +6097,12 @@
         if (iflag/=0_ip) return
         ! scale each equation by its largest coefficient, since the derivative
         ! rows can be orders of magnitude larger than the interpolation rows
-        rowmax = maxval(abs(vnikx(:,nderiv)))
-        if (rowmax==0.0_wp) rowmax = 1.0_wp
+        rowmax(i) = maxval(abs(vnikx(:,nderiv)))
+        if (rowmax(i)==0.0_wp) rowmax(i) = 1.0_wp
         do j=1_ip,k
             icol = ileft(i) - k + j
-            abd(i-icol+m,icol) = vnikx(j,nderiv) / rowmax
+            abd(i-icol+m,icol) = vnikx(j,nderiv) / rowmax(i)
         end do
-        bcoef(i) = bcoef(i) / rowmax
     end do
 
     ! also scale each column (unknown), since a basis function can be small
@@ -5844,16 +6123,27 @@
         abd(:,j) = abd(:,j) / colmax(j)
     end do
 
-    ! solve system of equations
+    ! factor the system once, for all of the outputs
     ! (the rows and columns are scaled so the largest entry of each is about 1,
     !  so an absolute tolerance on the pivots detects a numerically singular system)
     call dgbfa(abd,n,ml,mu,ipvt,1000.0_wp*epsilon(1.0_wp),iflag)
     if (iflag/=0_ip) then
         iflag = 2007_ip  ! the system of equations is singular
-    else
-        call dgbsl(abd,n,ml,mu,ipvt,bcoef(1:n))
-        bcoef(1:n) = bcoef(1:n) / colmax
+        return
     end if
+
+    do j=1_ip,nf
+        ! right hand side, in the order of the equations
+        bcoef(1,j) = y(1,j)
+        bcoef(2:1+nl,j) = fbcl(:,j)
+        bcoef(2+nl:ndata+nl-1,j) = y(2:ndata-1,j)
+        bcoef(n-nr:n-1,j) = fbcr(:,j)
+        bcoef(n,j) = y(ndata,j)
+        bcoef(:,j) = bcoef(:,j) / rowmax
+        ! solve, and unscale
+        call dgbsl(abd,n,ml,mu,ipvt,bcoef(:,j))
+        bcoef(:,j) = bcoef(:,j) / colmax
+    end do
 
     end subroutine dbint4
 !*****************************************************************************************
@@ -6984,14 +7274,16 @@
     case(1101_ip); msg='Warning in dbsgq8: a and b are too nearly equal to allow normal integration.'
     case(1102_ip); msg='Error in dbsgq8: ans is probably insufficiently accurate.'
 
-    case(2001_ip); msg='Error in dbint4: ndata is less than max(2,k-2)'
+    case(2001_ip); msg='Error in dbint4: ndata is less than 2, or ndata plus the number of boundary conditions is less than k'
     case(2002_ip); msg='Error in dbint4: x values are not distinct or not ordered'
-    case(2003_ip); msg='Error in dbint4: ibcl is not in the range 1 to k-1'
-    case(2004_ip); msg='Error in dbint4: ibcr is not in the range 1 to k-1'
+    case(2003_ip); msg='Error in dbint4: an ibcl value is not in the range 1 to k-1, or is repeated'
+    case(2004_ip); msg='Error in dbint4: an ibcr value is not in the range 1 to k-1, or is repeated'
     case(2005_ip); msg='Error in dbint4: kntopt is not 1, 2, or 3'
     case(2006_ip); msg='Error in dbint4: knot input through tleft, tright is not ordered properly'
     case(2007_ip); msg='Error in dbint4: the system of equations is singular'
     case(2008_ip); msg='Error in dbint4: tleft or tright does not have size k-1'
+    case(2009_ip); msg='Error in db1ink: fbcl or fbcr does not have the shape (size(ibcl),nf) or (size(ibcr),nf)'
+    case(2010_ip); msg='Error in dbint4: more than (k-1)/2 boundary conditions at one end'
 
     case(4001_ip); msg='Error in db1root/db1min/db1max: k does not satisfy k>=2'
     case(4002_ip); msg='Error in db1root/db1min/db1max: n does not satisfy n>=k'

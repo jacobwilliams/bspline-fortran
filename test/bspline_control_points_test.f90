@@ -17,6 +17,7 @@
 
     use bspline_module
     use bspline_kinds_module, only: wp, ip
+    use, intrinsic :: iso_fortran_env, only: real64
 
     implicit none
 
@@ -67,6 +68,21 @@
 
 !*****************************************************************************************
 !>
+!  A tolerance that is suitable for double precision, increased if the real kind
+!  is less precise (`REAL32`).
+
+    pure function kind_tol(t) result(tol)
+
+    real(wp),intent(in) :: t  !! tolerance for double precision
+    real(wp) :: tol           !! tolerance for the real kind `wp`
+
+    tol = t * max(1.0_wp, real(epsilon(1.0_wp)/epsilon(1.0_real64),wp))
+
+    end function kind_tol
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
 !  `n` equally spaced points from `a` to `b`.
 
     pure function linspace(a, b, n) result(x)
@@ -109,7 +125,7 @@
     ! clamped cubic: knots [0,0,0,0,1,2,3,3,3,3]
     call greville_abscissae([0,0,0,0,1,2,3,3,3,3]*1.0_wp, 6_ip, 4_ip, xi)
     call check('greville: clamped cubic', &
-               all(abs(xi-[0.0_wp, 1.0_wp/3.0_wp, 1.0_wp, 2.0_wp, 8.0_wp/3.0_wp, 3.0_wp])<1.0e-15_wp))
+               all(abs(xi-[0.0_wp, 1.0_wp/3.0_wp, 1.0_wp, 2.0_wp, 8.0_wp/3.0_wp, 3.0_wp])<kind_tol(1.0e-15_wp)))
     ! linear: the interior knots
     call greville_abscissae([0,0,1,2,3,3]*1.0_wp, 4_ip, 2_ip, xi(1:4))
     call check('greville: linear', all(xi(1:4)==[0.0_wp,1.0_wp,2.0_wp,3.0_wp]))
@@ -137,7 +153,7 @@
             call db1val(x,0_ip,tx,n,k,bcoef,f,iflag,inbvx,w0)
             err = max(err, abs(f-x))
         end do
-        call check('greville: linear precision k='//istr(k), err<1.0e-13_wp)
+        call check('greville: linear precision k='//istr(k), err<kind_tol(1.0e-13_wp))
         deallocate(tx, bcoef, g)
     end do
 
@@ -225,7 +241,7 @@
     do i = 0, 300
         xv = 3.0_wp*real(i,wp)/300.0_wp
         call s1%evaluate(xv,0_ip,f1,iflag)
-        if (f1<minval(yc)-1.0e-14_wp .or. f1>maxval(yc)+1.0e-14_wp) hull = .false.
+        if (f1<minval(yc)-kind_tol(1.0e-14_wp) .or. f1>maxval(yc)+kind_tol(1.0e-14_wp)) hull = .false.
     end do
     call check('1d: convex hull', hull)
 
@@ -487,7 +503,7 @@
     ! a valid spline, then an invalid one: the object is destroyed
     call s1%initialize_from_coefficients([0,0,1,1]*1.0_wp,[1,2]*1.0_wp,2_ip,iflag)
     call s1%evaluate(0.5_wp,0_ip,f,iflag)
-    call check('valid linear spline', iflag==0 .and. abs(f-1.5_wp)<1.0e-15_wp)
+    call check('valid linear spline', iflag==0 .and. abs(f-1.5_wp)<kind_tol(1.0e-15_wp))
     call s1%initialize_from_coefficients([0,0,1,1,1]*1.0_wp,[1,2]*1.0_wp,2_ip,iflag)
     call s1%get_knots(tx,iflag)
     call check('error: invalid data destroys the previous spline', iflag==1)

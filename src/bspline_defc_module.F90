@@ -405,8 +405,10 @@ module bspline_defc_module
          if (Sddata(l) /= 0.0_wp) call dscal(nordp1, 1.0_wp/Sddata(l), g(irow, 1), Mdg)
 
          ! When staging work area is exhausted, process rows.
+         ! (the last row is counted from ILEFT-NORDM1 if that is larger than IR,
+         ! since DBNDAC first moves the rows down to there)
 
-         if (irow == Mdg - 1) then
+         if (max(ir, ileft - nordm1) + mt - 1 >= Mdg - 1) then
             call dbndac(g, Mdg, Nord, ipp, ir, mt, ileft - nordm1)
             mt = 0
          end if
@@ -1086,18 +1088,24 @@ module bspline_defc_module
          integer(ip) :: i, ipp, im
 
          im = (ilow + ihigh)/2
-         call swap(dx(ilow), dx(im))
-         if (carry_dy) call swap(dy(ilow), dy(im))
+         if (im /= ilow) then
+            call swap(dx(ilow), dx(im))
+            if (carry_dy) call swap(dy(ilow), dy(im))
+         end if
          ipp = ilow
          do i = ilow + 1, ihigh
             if (dx(i) < dx(ilow)) then
                ipp = ipp + 1
-               call swap(dx(ipp), dx(i))
-               if (carry_dy) call swap(dy(ipp), dy(i))
+               if (ipp /= i) then
+                  call swap(dx(ipp), dx(i))
+                  if (carry_dy) call swap(dy(ipp), dy(i))
+               end if
             end if
          end do
-         call swap(dx(ilow), dx(ipp))
-         if (carry_dy) call swap(dy(ilow), dy(ipp))
+         if (ipp /= ilow) then
+            call swap(dx(ilow), dx(ipp))
+            if (carry_dy) call swap(dy(ilow), dy(ipp))
+         end if
          ipivot = ipp
 
       end subroutine partition
@@ -1468,7 +1476,7 @@ module bspline_defc_module
                g(mdg,*), ptemp(*), sddata(*), w(mdw,*), work(*), &
                xconst(*), xdata(*), xtemp(*), yconst(*), ydata(*)
 
-   real(wp) :: prgopt(10), rnorm, rnorme, rnorml, xmax, &
+   real(wp) :: prgopt(13), rnorm, rnorme, rnorml, xmax, &
                xmin, xval, yval
    integer(ip) :: i, idata, ideriv, ileft, intrvl, intw1, ipp, ir, irow, &
               itype, iw1, iw2, l, lw, mt, n, nb, neqcon, nincon, nordm1, &
@@ -1582,7 +1590,7 @@ module bspline_defc_module
    nordm1 = nord - 1
    nordp1 = nord + 1
 
-   ! Define the option vector PRGOPT(1-10) for use in [[DLSEI]].
+   ! Define the option vector PRGOPT(1-13) for use in [[DLSEI]].
 
    prgopt(1) = 4
 
@@ -1604,7 +1612,14 @@ module bspline_defc_module
    prgopt(7) = 10
    prgopt(8) = 5
    prgopt(9) = 1.0e-4_wp
-   prgopt(10) = 1
+   prgopt(10) = 13
+
+   ! Don't reject large components in [[DWNNLS]]. They can be necessary when the
+   ! inequality constraints are close to being inconsistent.
+
+   prgopt(11) = 9
+   prgopt(12) = drelpr
+   prgopt(13) = 1
 
    ! Turn off work array length checking in [[DLSEI]].
 
@@ -1689,8 +1704,10 @@ module bspline_defc_module
                                             g(irow,1), mdg)
 
          ! When staging work area is exhausted, process rows.
+         ! (the last row is counted from ILEFT-NORDM1 if that is larger than IR,
+         ! since DBNDAC first moves the rows down to there)
 
-         if (irow==mdg-1) then
+         if (max(ir,ileft-nordm1)+mt-1>=mdg-1) then
             call dbndac (g, mdg, nord, ipp, ir, mt, ileft-nordm1)
             mt = 0
          end if
@@ -2232,6 +2249,7 @@ module bspline_defc_module
 !  * 891214  Prologue converted to Version 4.0 format.  (BAB)
 !  * 900328  Added TYPE section.  (WRB)
 !  * 910408  Updated the AUTHOR section.  (WRB)
+!  * Dec 2026 : handle rounding errors when H is nonzero, and check the solution.
 
    subroutine dlpdp (a, mda, m, n1, n2, prgopt, x, wnorm, mode, ws, is)
 
@@ -2251,19 +2269,24 @@ module bspline_defc_module
    real(wp) :: ws(*) !! `WS((M+2)*(N+7))`, where `N=N1+N2`. This is a slight overestimate for WS(*).
    integer(ip) :: is(*) !! `IS(M+N+1)`, where `N=N1+N2`.
 
-   integer(ip) :: i, iw, ix, j, l, modew, n, np1
-   real(wp) :: rnorm, sc, ynorm
+   integer(ip) :: i, iter, itry, iw, ix, j, l, mew, modew, n, np1
+   real(wp) :: dznorm, qtol, rmax, rnorm, rscale, sc, total, wt, x1norm, ynorm
+   real(wp),dimension(m) :: q, r
+   real(wp),dimension(n2) :: dz, z
+   logical :: found !! if a solution was found
+   logical :: infeas !! if no `z` was found with the smallest tolerance
 
    real(wp),parameter :: zero = 0.0_wp
    real(wp),parameter :: one = 1.0_wp
    real(wp),parameter :: fac = 0.1_wp
+   real(wp),parameter :: qtol_max = sqrt(drelpr) !! tolerance for the inequalities
+   integer(ip),parameter :: itmax = 20 !! maximum number of iterations for `z`
 
    n = n1 + n2
    mode = 1
    if (m <= 0) then
       if (n > 0) then
-         x(1) = zero
-         call dcopy(n,x,0_ip,x,1_ip)
+         x(1:n) = zero
       end if
       wnorm = zero
       return
@@ -2298,101 +2321,186 @@ module bspline_defc_module
          j = j + 1
       end do
 
-      if (n1 > 0) then
+      ! THE FIRST TRY USES THE EQUALITY CONSTRAINTS (TRANSPOSE OF H)U=0. IF THE
+      ! ROWS OF H ARE NEARLY DEPENDENT, ROUNDING ERRORS IN H CAN MAKE THEM
+      ! IMPOSSIBLE TO SATISFY. SO, IF THERE IS NO SOLUTION, TRY AGAIN WITH THEM AS
+      ! WEIGHTED LEAST SQUARES EQUATIONS (THIS IS THE SAME AS MINIMIZING THE
+      ! LENGTH OF (W,Z/WT), SO IT HAS A NEGLIGIBLE EFFECT ON W).
+      found = .false.
+      do itry = 1, 2
 
-         ! COPY TRANSPOSE OF (H G Y) TO WORK ARRAY WS(*).
-         iw = 0
-         do i = 1, m
+         if (itry == 1) then
+            mew = n2
+            wt = one
+         else
+            if (n1 <= 0 .or. n2 <= 0) exit
+            mew = 0
+            wt = drelpr**(-0.375_wp)
+         end if
 
-            ! MOVE COL OF TRANSPOSE OF H INTO WORK ARRAY.
-            call dcopy(n2,a(i,n1+1),mda,ws(iw+1),1_ip)
-            iw = iw + n2
+         if (n1 > 0) then
 
-            ! MOVE COL OF TRANSPOSE OF G INTO WORK ARRAY.
-            call dcopy(n1,a(i,1),mda,ws(iw+1),1_ip)
-            iw = iw + n1
+            ! COPY TRANSPOSE OF (H G Y) TO WORK ARRAY WS(*).
+            iw = 0
+            do i = 1, m
 
-            ! MOVE COMPONENT OF VECTOR Y INTO WORK ARRAY.
-            ws(iw+1) = a(i,np1)
+               ! MOVE COL OF TRANSPOSE OF H INTO WORK ARRAY.
+               do j = 1, n2
+                  ws(iw+j) = wt*a(i,n1+j)
+               end do
+               iw = iw + n2
+
+               ! MOVE COL OF TRANSPOSE OF G INTO WORK ARRAY.
+               call dcopy(n1,a(i,1),mda,ws(iw+1),1_ip)
+               iw = iw + n1
+
+               ! MOVE COMPONENT OF VECTOR Y INTO WORK ARRAY.
+               ws(iw+1) = a(i,np1)
+               iw = iw + 1_ip
+            end do
+            ws(iw+1:iw+n) = zero
+            iw = iw + n
+            ws(iw+1) = one
             iw = iw + 1_ip
-         end do
-         ws(iw+1) = zero
-         call dcopy(n,ws(iw+1),0_ip,ws(iw+1),1_ip)
-         iw = iw + n
-         ws(iw+1) = one
-         iw = iw + 1_ip
 
-         ! SOLVE EU=F SUBJECT TO (TRANSPOSE OF H)U=0, U>=0.  THE
-         ! MATRIX E = TRANSPOSE OF (G Y), AND THE (N+1)-VECTOR
-         ! F = TRANSPOSE OF (0,...,0,1).
-         ix = iw + 1_ip
-         iw = iw + m
+            ! SOLVE EU=F SUBJECT TO (TRANSPOSE OF H)U=0, U>=0.  THE
+            ! MATRIX E = TRANSPOSE OF (G Y), AND THE (N+1)-VECTOR
+            ! F = TRANSPOSE OF (0,...,0,1).
+            ix = iw + 1_ip
+            iw = iw + m
 
-         ! DO NOT CHECK LENGTHS OF WORK ARRAYS IN THIS USAGE OF
-         ! DWNNLS( ).
-         is(1) = 0_ip
-         is(2) = 0_ip
-         call dwnnls(ws,np1,n2,np1-n2,m,0_ip,prgopt,ws(ix),rnorm, &
-                     modew,is,ws(iw+1))
+            ! DO NOT CHECK LENGTHS OF WORK ARRAYS IN THIS USAGE OF
+            ! DWNNLS( ).
+            is(1) = 0_ip
+            is(2) = 0_ip
+            call dwnnls(ws,np1,mew,np1-mew,m,0_ip,prgopt,ws(ix),rnorm, &
+                        modew,is,ws(iw+1))
 
-         ! COMPUTE THE COMPONENTS OF THE SOLN DENOTED ABOVE BY W.
-         sc = one - ddot(m,a(1,np1),1_ip,ws(ix),1_ip)
-         if (one + fac*abs(sc) == one .or. rnorm <= zero) then
-            mode = 2
-            return
+            ! COMPUTE THE COMPONENTS OF THE SOLN DENOTED ABOVE BY W.
+            sc = one - ddot(m,a(1,np1),1_ip,ws(ix),1_ip)
+            if (one + fac*abs(sc) == one .or. rnorm <= zero) cycle
+            sc = one/sc
+            do j = 1, n1
+               x(j) = sc*ddot(m,a(1,j),1_ip,ws(ix),1_ip)
+            end do
+
          end if
-         sc = one/sc
-         do j = 1, n1
-            x(j) = sc*ddot(m,a(1,j),1_ip,ws(ix),1_ip)
-         end do
-         ! COMPUTE THE VECTOR Q=Y-GW.  OVERWRITE Y WITH THIS
-         ! VECTOR.
-         do i = 1, m
-            a(i,np1) = a(i,np1) - ddot(n1,a(i,1),mda,x,1_ip)
-         end do
 
-      end if
-
-      if (n2 > 0) then
-
-         ! COPY TRANSPOSE OF (H Q) TO WORK ARRAY WS(*).
-         iw = 0
-         do i = 1, m
-            call dcopy(n2,a(i,n1+1),mda,ws(iw+1),1_ip)
-            iw = iw + n2
-            ws(iw+1) = a(i,np1)
-            iw = iw + 1
-         end do
-         ws(iw+1) = zero
-         call dcopy(n2,ws(iw+1),0_ip,ws(iw+1),1_ip)
-         iw = iw + n2
-         ws(iw+1) = one
-         iw = iw + 1
-         ix = iw + 1
-         iw = iw + m
-
-         ! SOLVE RV=S SUBJECT TO V>=0.  THE MATRIX R =(TRANSPOSE
-         ! OF (H Q)), WHERE Q=Y-GW.  THE (N2+1)-VECTOR S =(TRANSPOSE
-         ! OF (0,...,0,1)).
+         ! NOW FIND Z SO THAT HZ>=Q, WHERE Q=Y-GW. SOLVE FOR A CHANGE IN Z UNTIL ALL
+         ! THE INEQUALITIES ARE SATISFIED (USUALLY ONCE IS ENOUGH, UNLESS Z IS LARGE).
          !
-         ! DO NOT CHECK LENGTHS OF WORK ARRAYS IN THIS USAGE OF
-         ! DWNNLS( ).
-         is(1) = 0_ip
-         is(2) = 0_ip
-         call dwnnls(ws,n2+1,0_ip,n2+1,m,0_ip,prgopt,ws(ix),rnorm,modew, &
-                     is,ws(iw+1))
-
-         ! COMPUTE THE COMPONENTS OF THE SOLN DENOTED ABOVE BY Z.
-         sc = one - ddot(m,a(1,np1),1_ip,ws(ix),1_ip)
-         if (one + fac*abs(sc) == one .or. rnorm <= zero) then
-            mode = 2
-            return
-         end if
-         sc = one/sc
-         do j = 1, n2
-            l = n1 + j
-            x(l) = sc*ddot(m,a(1,l),1_ip,ws(ix),1_ip)*x(l)
+         ! IF N1>0, THIS HAS A SOLUTION, SINCE W WAS FOUND ABOVE. BUT Q HAS ROUNDING
+         ! ERRORS. FOR EXAMPLE, IF H=0, THEN Q MUST BE <=0, BUT IT CAN BE SLIGHTLY
+         ! POSITIVE. SO, REDUCE Q BY A SMALL AMOUNT, WHICH IS INCREASED IF NO
+         ! SOLUTION IS FOUND.
+         found = .true.
+         z = zero
+         rscale = zero
+         do i = 1, m
+            q(i) = a(i,np1) - ddot(n1,a(i,1),mda,x,1_ip)
          end do
+         x1norm = dnrm2(n1,x,1_ip)
+         qtol = 10.0_wp*drelpr
+         infeas = .false.
+
+         do iter = 1, itmax
+
+            if (n2 <= 0) exit
+
+            ! THE LARGEST AMOUNT THAT AN INEQUALITY IS NOT SATISFIED. THE TOLERANCE
+            ! IS RELATIVE TO THE SIZE OF THE TERMS IN EACH INEQUALITY, SO THAT A
+            ! VERY LOOSE ONE DOESN'T AFFECT THE OTHERS (UNLESS NO SOLUTION WAS FOUND
+            ! THAT WAY. THEN, IT IS ALSO RELATIVE TO THE LENGTH OF Y, WHICH IS ONE).
+            do i = 1, m
+               total = abs(a(i,np1)) + x1norm
+               if (infeas) total = total + one
+               do j = 1, n2
+                  total = total + abs(a(i,n1+j)*z(j))
+               end do
+               r(i) = q(i) - ddot(n2,a(i,n1+1),mda,z,1_ip) - qtol*total
+            end do
+            rmax = maxval(r)
+            if (rmax <= zero) exit
+            rscale = max(rscale,rmax)
+            r = r/rscale
+
+            ! COPY TRANSPOSE OF (H R) TO WORK ARRAY WS(*).
+            iw = 0
+            do i = 1, m
+               call dcopy(n2,a(i,n1+1),mda,ws(iw+1),1_ip)
+               iw = iw + n2
+               ws(iw+1) = r(i)
+               iw = iw + 1
+            end do
+            ws(iw+1:iw+n2) = zero
+            iw = iw + n2
+            ws(iw+1) = one
+            iw = iw + 1
+            ix = iw + 1
+            iw = iw + m
+
+            ! SOLVE RV=S SUBJECT TO V>=0.  THE MATRIX R =(TRANSPOSE
+            ! OF (H R)).  THE (N2+1)-VECTOR S =(TRANSPOSE OF (0,...,0,1)).
+            !
+            ! DO NOT CHECK LENGTHS OF WORK ARRAYS IN THIS USAGE OF
+            ! DWNNLS( ).
+            is(1) = 0_ip
+            is(2) = 0_ip
+            call dwnnls(ws,n2+1,0_ip,n2+1,m,0_ip,prgopt,ws(ix),rnorm,modew, &
+                        is,ws(iw+1))
+
+            ! COMPUTE THE CHANGE IN Z.
+            sc = one - ddot(m,r,1_ip,ws(ix),1_ip)
+            if (one + fac*abs(sc) == one .or. rnorm <= zero) then
+               infeas = .true.
+               qtol = 100.0_wp*qtol
+               found = qtol <= qtol_max
+               if (.not. found) exit
+            else
+               do j = 1, n2
+                  dz(j) = (rscale/sc)*ddot(m,a(1,n1+j),1_ip,ws(ix),1_ip)
+               end do
+               dznorm = dnrm2(n2,dz,1_ip)
+               if (dznorm > 10.0_wp*rscale) then
+                  rscale = dznorm
+               else
+                  z = z + dz
+                  rscale = zero
+               end if
+            end if
+
+         end do
+
+         ! CHECK THE SOLUTION, SINCE THE TESTS ABOVE CAN MISS INEQUALITIES THAT ARE
+         ! INCONSISTENT (SC AND RNORM ARE ONLY ZERO TO WITHIN ROUNDING ERROR).
+         do i = 1, m
+            if (.not. found) exit
+            sc = a(i,np1)
+            total = one + abs(sc)
+            do j = 1, n1
+               sc = sc - a(i,j)*x(j)
+               total = total + abs(a(i,j)*x(j))
+            end do
+            do j = 1, n2
+               sc = sc - a(i,n1+j)*z(j)
+               total = total + abs(a(i,n1+j)*z(j))
+            end do
+            found = sc <= qtol_max*total
+         end do
+
+         if (found) then
+            do j = 1, n2
+               l = n1 + j
+               x(l) = z(j)*x(l)
+            end do
+            exit
+         end if
+
+      end do
+
+      if (.not. found) then
+         mode = 2
+         return
       end if
 
       ! ACCOUNT FOR SCALING OF RT.-SIDE VECTOR IN SOLUTION.
@@ -2946,10 +3054,11 @@ module bspline_defc_module
       do k = i,me
          sn = ddot(n-i+1,w(k,i),mdw,w(k,i),mdw)
          rn = ddot(i-1,w(k,1),mdw,w(k,1),mdw)
-         if (rn==0.0_wp .and. sn>snmax) then
-            snmax = sn
-            imax = k
-         else if (k==i .or. sn*rnmax>rn*snmax) then
+         ! (the ratio is infinite if RN=0, unless the row is all zeros. A row of
+         ! zeros is always satisfied or inconsistent, so any other row is better)
+         if (k==i .or. sn*rnmax>rn*snmax .or. &
+             (rn==0.0_wp .and. sn>snmax) .or. &
+             (snmax==0.0_wp .and. sn>0.0_wp)) then
             snmax = sn
             rnmax = rn
             imax = k
@@ -3012,7 +3121,10 @@ module bspline_defc_module
 
    if (kranke<me) then
       do j = 1,np1
-         call dcopy (m-me, w(me+1,j), 1_ip, w(kranke+1,j), 1_ip)
+         ! (a loop, since the source and destination can overlap)
+         do i = 1,m-me
+            w(kranke+i,j) = w(me+i,j)
+         end do
       end do
    end if
 
@@ -3160,7 +3272,7 @@ module bspline_defc_module
                      !! where `K=MAX(MA+MG,N)`.
    integer(ip) :: ipp(*) !! `ipp(MG+2*N+1)` Integer working storage
 
-   real(wp) :: anorm, fac, gam, rb, tau, tol, xnorm
+   real(wp) :: anorm, fac, gam, htol, rb, t, tau, tol, xnorm
    integer(ip) :: i, j, k, key, krank, krm1, krp1, l, last, link, m, map1, &
               mdlpdp, minman, n1, n2, n3, next, np1
    logical :: cov, sclcov
@@ -3239,7 +3351,7 @@ module bspline_defc_module
             ! Apply permutations to col. of inequality constraint matrix.
 
             do i = 1,minman
-               call dswap (mg, w(map1,i), 1_ip, w(map1,ipp(i)), 1_ip)
+               if (ipp(i)/=i) call dswap (mg, w(map1,i), 1_ip, w(map1,ipp(i)), 1_ip)
             end do
 
             ! Apply Householder transformations to constraint matrix.
@@ -3248,6 +3360,22 @@ module bspline_defc_module
                do i = krank,1,-1
                   call dh12 (2_ip, i, krank+1, n, w(i,1), mdw, ws(n1+i-1), &
                              w(map1,1), mdw, 1_ip, mg)
+               end do
+
+               ! Columns KRANK+1,...,N are for changes in X that don't affect
+               ! the least squares equations. Remove the elements that are only
+               ! rounding error, since DLPDP scales the columns.
+
+               t = abs(w(1,1))
+               do i = 2,krank
+                  t = max(t,abs(w(i,i)))
+               end do
+               t = 10.0_wp*n*drelpr*t/abs(w(krank,krank))
+               do i = map1,m
+                  htol = t*dnrm2(n,w(i,1),mdw)
+                  do j = krank+1,n
+                     if (abs(w(i,j))<=htol) w(i,j) = 0.0_wp
+                  end do
                end do
             end if
 
@@ -3286,7 +3414,7 @@ module bspline_defc_module
 
             if (minman>0) then
                do i = minman,1,-1
-                  call dswap (1_ip, x(i), 1_ip, x(ipp(i)), 1_ip)
+                  if (ipp(i)/=i) call dswap (1_ip, x(i), 1_ip, x(ipp(i)), 1_ip)
                end do
 
                ! Variables are now in original coordinates.
@@ -3347,7 +3475,8 @@ module bspline_defc_module
 
       if (krank<n) then
          do j = 1,krank
-            call dcopy (j, w(1,j), 1_ip, w(j,1), mdw)
+            ! (not including the diagonal element, which is in both vectors)
+            call dcopy (j-1_ip, w(1,j), 1_ip, w(j,1), mdw)
          end do
 
          do i = krp1,n
@@ -3401,7 +3530,8 @@ module bspline_defc_module
          ! covariance matrix.
 
          do i = 1,n
-            call dcopy (i, w(i,1), mdw, w(1,i), 1_ip)
+            ! (not including the diagonal element, which is in both vectors)
+            call dcopy (i-1_ip, w(i,1), mdw, w(1,i), 1_ip)
          end do
       end if
 
@@ -3422,7 +3552,8 @@ module bspline_defc_module
 
       do j = 1,n
          call dscal (j, fac, w(1,j), 1_ip)
-         call dcopy (j, w(1,j), 1_ip, w(j,1), mdw)
+         ! (not including the diagonal element, which is in both vectors)
+         call dcopy (j-1_ip, w(1,j), 1_ip, w(j,1), mdw)
       end do
 
    end block main
@@ -3650,8 +3781,10 @@ module bspline_defc_module
          ! maintain the triangular form.  Update the rank indicator
          ! KRANK and the equality constraint pointer ME.
          if (.not.indep) exit
-         call dswap(n+1_ip, w(krank+1,1), mdw, w(ir,1), mdw)
-         call dswap(1_ip, scale(krank+1), 1_ip, scale(ir), 1_ip)
+         if (ir/=krank+1) then
+            call dswap(n+1_ip, w(krank+1,1), mdw, w(ir,1), mdw)
+            call dswap(1_ip, scale(krank+1), 1_ip, scale(ir), 1_ip)
+         end if
 
          ! Reclassify the least square equation as an equality
          ! constraint and rescale it.
@@ -3753,7 +3886,7 @@ module bspline_defc_module
    integer(ip) :: i, idope(3), imax, isol, itemp, iter, itmax, iwmax, j, &
               jcon, jp, key, krank, l1, last, link, m, me, next, niv, nlink, &
               nopt, nsoln, ntimes
-   logical :: done, feasbl, hitcon, pos
+   logical :: done, feasbl, hitcon, pos, try_row
 
    ! Set the nominal tolerance used in the code.
    tau = sqrt(drelpr)
@@ -3969,7 +4102,10 @@ module bspline_defc_module
             ! leaves an upper Hessenberg matrix to retriangularize.
             do i = 1,m
                t = w(i,jcon)
-               call dcopy (n-jcon, w(i, jcon+1), mdw, w(i, jcon), mdw)
+               ! (a loop, since the source and destination overlap)
+               do j = jcon,n - 1
+                  w(i,j) = w(i,j+1)
+               end do
                w(i,n) = t
             end do
 
@@ -3981,7 +4117,9 @@ module bspline_defc_module
             ipivot(n) = itemp
 
             ! Similarly permute X(*) vector.
-            call dcopy (n-jcon, x(jcon+1), 1_ip, x(jcon), 1_ip)
+            do i = jcon,n - 1
+               x(i) = x(i+1)
+            end do
             x(n) = 0.0_wp
             nsoln = nsoln - 1
             niv = niv - 1
@@ -4074,8 +4212,10 @@ module bspline_defc_module
             if (itype(i)==0) then
                i = i + 1
             else
-               call dswap (n+1_ip, w(i,1), mdw, w(me,1), mdw)
-               call dswap (1_ip, scale(i), 1_ip, scale(me), 1_ip)
+               if (i/=me) then
+                  call dswap (n+1_ip, w(i,1), mdw, w(me,1), mdw)
+                  call dswap (1_ip, scale(i), 1_ip, scale(me), 1_ip)
+               end if
                itemp = itype(i)
                itype(i) = itype(me)
                itype(me) = itemp
@@ -4159,6 +4299,8 @@ module bspline_defc_module
             ! Solve for Z(NSOLN)=proposed new value for X(NSOLN).  Test if
             ! this is nonpositive or too large.  If this was true or if the
             ! pivot term was zero, reject the column as dependent.
+            try_row = .false.  ! (row ME+1 is only referenced if NIV<=ME)
+            if (niv<=me) try_row = w(me+1,nsoln)/=0.0_wp
             if (w(niv,nsoln)/=0.0_wp) then
                isol = niv
                z2 = w(isol,n+1)/w(isol,nsoln)
@@ -4168,7 +4310,7 @@ module bspline_defc_module
                   pos = .not. (blowup*z2*eanorm>=bnorm)
                end if
 
-            else if (niv<=me .and. w(me+1,nsoln)/=0.0_wp) then
+            else if (try_row) then
                ! Try to add row ME+1 as an additional equality constraint.
                ! Check size of proposed new solution component.
                ! Reject it if it is too large.
@@ -4241,7 +4383,7 @@ module bspline_defc_module
       end do
       ipivot(j) = ipivot(i)
       ipivot(i) = j
-      call dswap (1_ip, x(j), 1_ip, x(i), 1_ip)
+      if (j/=i) call dswap (1_ip, x(j), 1_ip, x(i), 1_ip)
    end do
 
    ! Rescale the solution using the column scaling.

@@ -29,6 +29,7 @@
     real(wp),dimension(nx+kx)         :: tx       !! x knots
     real(wp),dimension(ny+ky)         :: ty       !! y knots
     real(wp),dimension(nx,ny)         :: fcn_2d   !! original grid function evaluations
+    real(wp),dimension(nx,ny)         :: bcoef    !! b-spline coefficients
     real(wp) :: val,tru,err,errmax
     integer(ip) :: i,j
     integer(ip) :: iflag  !! status flag
@@ -63,14 +64,14 @@
     inbvy = 1
     iloy  = 1
 
-    call db2ink(x,nx,y,ny,fcn_2d,kx,ky,iknot,tx,ty,fcn_2d,iflag)
+    call db2ink(x,nx,y,ny,fcn_2d,kx,ky,iknot,tx,ty,bcoef,iflag)
     if (iflag/=0) error stop 'error calling db2ink'
     errmax = 0.0_wp
     do i=1,nx_new
         x_new(i) = real(i-1,wp)
         do j=1,ny_new
             y_new(j) = real(j-1,wp)
-            call db2val(x_new(i),y_new(j),idx,idy,tx,ty,nx,ny,kx,ky,fcn_2d,val,iflag,&
+            call db2val(x_new(i),y_new(j),idx,idy,tx,ty,nx,ny,kx,ky,bcoef,val,iflag,&
                         inbvx,inbvy,iloy,w1,w2)
             if (iflag/=0) error stop 'error calling db2val'
             fcn_new(i,j) = val
