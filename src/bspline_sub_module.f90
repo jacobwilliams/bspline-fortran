@@ -5923,6 +5923,7 @@
                                                   !! * 2006: knot input through `tleft`, `tright` is
                                                   !!   not ordered properly
                                                   !! * 2007: the system of equations is singular
+                                                  !!   (or two points at an end are too close together)
                                                   !! * 2008: `tleft` or `tright` does not have size `k-1`
                                                   !! * 2010: more than `(k-1)/2` boundary conditions at
                                                   !!   one end
@@ -6018,6 +6019,16 @@
             t(k+i) = 0.5_wp*(tau(i+(k-1_ip)/2_ip)+tau(i+(k+1_ip)/2_ip))
         end if
     end do
+
+    ! for odd k, a midpoint can round to an end point (if two points there are
+    ! nearly equal). The end interval is then empty, and the basis functions
+    ! can't be evaluated on it.
+    if (n>k) then
+        if (t(k+1_ip)<=t(k) .or. t(n)>=t(np)) then
+            iflag = 2007_ip
+            return
+        end if
+    end if
 
     select case (kntopt)
     case(1_ip)

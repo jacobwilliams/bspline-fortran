@@ -17,6 +17,7 @@
 
     use bspline_module
     use bspline_kinds_module, only: wp, ip
+    use, intrinsic :: iso_fortran_env, only: real64
 
     implicit none
 
@@ -63,7 +64,7 @@
         call check('evaluate', iflag==0)
         write(*,'(3F15.6)') x, u, z
         call sx%evaluate(u, 0_ip, xu, iflag)
-        call check('x(u) = x', abs(xu-x)<=1.0e-10_wp*abs(x))
+        call check('x(u) = x', abs(xu-x)<=kind_tol(1.0e-10_wp)*abs(x))
         ! the curve lies within the range of its control points
         call check('z within the poles', z>=minval(pz) .and. z<=maxval(pz))
     end do
@@ -71,10 +72,10 @@
     ! clamped knots: the curve starts and ends at the first and last poles
     call sx%inverse(px(1), u, iflag)
     call sz%evaluate(u, 0_ip, z, iflag)
-    call check('first pole', u==t(1) .and. abs(z-pz(1))<=1.0e-12_wp*abs(pz(1)))
+    call check('first pole', u==t(1) .and. abs(z-pz(1))<=kind_tol(1.0e-12_wp)*abs(pz(1)))
     call sx%inverse(px(7), u, iflag)
     call sz%evaluate(u, 0_ip, z, iflag)
-    call check('last pole', abs(u-t(11))<=1.0e-12_wp*t(11) .and. abs(z-pz(7))<=1.0e-12_wp*abs(pz(7)))
+    call check('last pole', abs(u-t(11))<=kind_tol(1.0e-12_wp)*t(11) .and. abs(z-pz(7))<=kind_tol(1.0e-12_wp)*abs(pz(7)))
 
     ! outside the curve: no solution
     call sx%inverse(px(1)-1.0_wp, u, iflag)
@@ -103,6 +104,18 @@
     end if
 
     end subroutine check
+
+    pure function kind_tol(t) result(tol)
+
+    !! A tolerance that is suitable for double precision, increased if the real
+    !! kind is less precise (`REAL32`).
+
+    real(wp),intent(in) :: t  !! tolerance for double precision
+    real(wp) :: tol           !! tolerance for the real kind `wp`
+
+    tol = t * max(1.0_wp, real(epsilon(1.0_wp)/epsilon(1.0_real64),wp))
+
+    end function kind_tol
 
     end program bspline_parametric_curve_test
 !*****************************************************************************************

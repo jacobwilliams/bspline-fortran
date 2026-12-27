@@ -15,12 +15,14 @@
 !  * Comparison with SciPy's `make_interp_spline` (see `scipy_bcs_reference.py`).
 !  * The multiple-output version and the object-oriented interface give the
 !    same coefficients as the single-output subroutine.
-!  * Invalid inputs give the right error codes.
+!  * Invalid inputs give the right error codes (including two points at an end
+!    that are too close together, and an order that is too large to allocate).
 
     program bspline_bcs_test
 
     use bspline_module
     use bspline_kinds_module, only: wp, ip
+    use, intrinsic :: iso_fortran_env, only: real64
 
     implicit none
 
@@ -45,6 +47,8 @@
     call test_multi()
     call test_oo()
     call test_errors()
+    call test_close_points()
+    call test_invalid_order()
 
     write(*,*) ''
     write(*,*) ncheck, ' checks'
@@ -74,6 +78,36 @@
     end if
 
     end subroutine check
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  A tolerance that is suitable for double precision, increased if the real kind
+!  is less precise (`REAL32`).
+
+    pure function kind_tol(t) result(tol)
+
+    real(wp),intent(in) :: t  !! tolerance for double precision
+    real(wp) :: tol           !! tolerance for the real kind `wp`
+
+    tol = t * max(1.0_wp, real(epsilon(1.0_wp)/epsilon(1.0_real64),wp))
+
+    end function kind_tol
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  True if two arrays have the same size and values.
+
+    pure function same_values(a, b) result(same)
+
+    real(wp),dimension(:),intent(in) :: a, b  !! the arrays to compare
+    logical :: same
+
+    same = .false.
+    if (size(a) == size(b)) same = all(a == b)
+
+    end function same_values
 !*****************************************************************************************
 
 !*****************************************************************************************
@@ -139,7 +173,7 @@
     integer(ip),intent(in) :: d  !! derivative order
     real(wp) :: tol              !! relative tolerance
 
-    tol = 1.0e-12_wp * 25.0_wp**d
+    tol = kind_tol(1.0e-12_wp) * 25.0_wp**d
 
     end function dtol
 !*****************************************************************************************
@@ -263,7 +297,7 @@
     real(wp),dimension(:),allocatable :: x, f, tx1, bc1, tx2, bc2, tleft, tright, ref
     integer(ip) :: i, k, ibcl, ibcr, kntopt, iflag1, iflag2, icase
     real(wp) :: fl, fr
-    logical :: same
+    logical :: same, ok
 
     ! all orders, all knot options: scalar vs array
     same = .true.
@@ -284,7 +318,9 @@
                     call db1ink(x,nd,f,k,ibcl,ibcr,fl,fr,kntopt,tx1,bc1,iflag1)
                 end if
                 call fit(x,f,k,[ibcl],[ibcr],[fl],[fr],kntopt,tx2,bc2,iflag2)
-                if (iflag1/=0 .or. iflag2/=0 .or. any(tx1/=tx2) .or. any(bc1/=bc2)) then
+                ok = .false.
+                if (iflag1==0 .and. iflag2==0) ok = same_values(tx1,tx2) .and. same_values(bc1,bc2)
+                if (.not. ok) then
                     write(*,*) 'k, kntopt, ibcl = ', k, kntopt, ibcl, ' iflag = ', iflag1, iflag2
                     same = .false.
                 end if
@@ -318,8 +354,9 @@
                     1.82573993294206205E+000_wp, 1.33257811481823758E+001_wp]
         end select
         call fit(x,f,k,[ibcl],[ibcr],[0.5_wp],[-1.5_wp],kntopt,tx2,bc2,iflag2)
-        call check('one condition: same as version 8.0.0', &
-                   iflag2==0 .and. maxval(abs(bc2-ref)) <= 1.0e-12_wp*maxval(abs(ref)))
+        ok = .false.
+        if (iflag2==0) ok = maxval(abs(bc2-ref)) <= kind_tol(1.0e-12_wp)*maxval(abs(ref))
+        call check('one condition: same as version 8.0.0', ok)
     end do
 
     end subroutine test_one_condition
@@ -493,38 +530,59 @@
     subroutine test_convergence()
 
     integer(ip),parameter :: nlev = 4  !! number of grid refinements
+    real(wp),parameter :: err_round = 100.0_wp*epsilon(1.0_wp)
+        !! errors smaller than this are mostly rounding errors (the function values are about 1)
     integer(ip),dimension(:),allocatable :: ib
     real(wp),dimension(nlev) :: err  !! maximum error in the end intervals
-    real(wp),dimension(0:4) :: err_m !! error with `m` conditions at each end (`k=6`)
-    integer(ip) :: k, m, nd, lev, i, iflag, nl
+    real(wp),dimension(0:2) :: err_m !! error with `m` conditions at each end (`k=6`)
+    integer(ip) :: k, m, nd, lev, last, i, iflag, nl
     integer(ip),dimension(3),parameter :: ks = [4, 6, 8]  !! orders to test
     real(wp) :: rate
+    logical :: ok  !! if all the fits worked
 
     do i = 1, size(ks)
         k = ks(i)
         nl = (k-1)/2
         ib = [(m, m = 1, nl)]
+        ok = .true.
         do lev = 1, nlev
             nd = 8 * 2**(lev-1) + 1
             call test_fun(nd, ib, k, err(lev), iflag)
-            if (iflag /= 0) err(lev) = huge(1.0_wp)
+            if (iflag /= 0) ok = .false.
         end do
-        rate = log(err(nlev-1)/err(nlev)) / log(2.0_wp)
+        call check('convergence: fits', ok)
+        if (.not. ok) cycle
         write(*,'(A,I0,A,*(ES10.2))') 'end-interval error, k=', k, ': ', err
-        write(*,'(A,F6.2)') '   rate = ', rate
-        call check('end-interval error is O(h**k)', rate > real(k,wp) - 0.5_wp)
+        ! the rate, from the finest grid with an error larger than the rounding error
+        last = 0
+        do lev = 1, nlev
+            if (err(lev) > err_round) last = lev
+        end do
+        if (last > 1) then
+            rate = log(err(last-1)/err(last)) / log(2.0_wp)
+            write(*,'(A,F6.2)') '   rate = ', rate
+            call check('end-interval error is O(h**k)', rate > real(k,wp) - 0.5_wp)
+        else
+            write(*,'(A)') '   only rounding error after the first grid'
+        end if
     end do
 
     ! quintic: more conditions give a smaller error in the end intervals
     k = 6
+    ok = .true.
     do m = 0, 2
         ib = [(i, i = 1, m)]
         call test_fun(21_ip, ib, k, err_m(m), iflag)
-        if (iflag /= 0) err_m(m) = huge(1.0_wp)
+        if (iflag /= 0) ok = .false.
     end do
-    write(*,'(A,*(ES10.2))') 'end-interval error, k=6, 0-2 conditions: ', err_m(0:2)
-    call check('more conditions give a smaller end-interval error', &
-               err_m(1) < 0.2_wp*err_m(0) .and. err_m(2) < 0.2_wp*err_m(1))
+    call check('convergence: fits with 0-2 conditions', ok)
+    if (ok) then
+        write(*,'(A,*(ES10.2))') 'end-interval error, k=6, 0-2 conditions: ', err_m
+        do m = 1, 2
+            call check('more conditions give a smaller end-interval error', &
+                       err_m(m) < max(0.2_wp*err_m(m-1), err_round))
+        end do
+    end if
 
     end subroutine test_convergence
 !*****************************************************************************************
@@ -532,7 +590,8 @@
 !*****************************************************************************************
 !>
 !  Fit `sin(3x)` on `[0,2]` (`nd` equally spaced points) with exact derivatives
-!  `ib` at both ends, and return the maximum error in the first and last intervals.
+!  `ib` at both ends, and return the maximum error in the first and last intervals
+!  (which is only valid if `iflag = 0`).
 
     subroutine test_fun(nd, ib, k, err, iflag)
 
@@ -594,13 +653,15 @@
         x = grid(nd, 0.0_wp, 5.0_wp)
         f = sin(x) + 0.1_wp*x**3
         call fit(x,f,k,[3_ip,4_ip],[3_ip,4_ip],[0.0_wp,0.0_wp],[0.0_wp,0.0_wp],kntopt,tx,bc,iflag)
+        call check('natural quintic: fit', iflag==0)
+        if (iflag /= 0) cycle
         err = 0.0_wp
         scale = maxval(abs(bc))
         do d = 3, 4
             err = max(err, abs(val(x(1),d,tx,bc,k)), abs(val(x(nd),d,tx,bc,k)))
         end do
         call check('natural quintic: 3rd and 4th derivatives are zero at the ends', &
-                   iflag==0 .and. err <= 1.0e-10_wp*scale)
+                   err <= kind_tol(1.0e-10_wp)*scale)
     end do
 
     end subroutine test_natural_quintic
@@ -967,8 +1028,8 @@
     call fit(x,y,k,ibcl,ibcr,fbcl,fbcr,1_ip,tx,bc,iflag)
     ok = iflag==0 .and. size(tx)==size(t) .and. size(bc)==size(c)
     if (ok) then
-        ok = maxval(abs(tx-t)) <= 1.0e-15_wp*maxval(abs(t)) .and. &
-             maxval(abs(bc-c)) <= 1.0e-11_wp*maxval(abs(c))
+        ok = maxval(abs(tx-t)) <= kind_tol(1.0e-15_wp)*maxval(abs(t)) .and. &
+             maxval(abs(bc-c)) <= kind_tol(1.0e-11_wp)*maxval(abs(c))
         write(*,'(A,ES10.2,A)') 'SciPy: '//name//': max coefficient difference ', &
                                 maxval(abs(bc-c))/maxval(abs(c)), &
                                 trim(merge(' (SciPy knots)', '              ', default_knots))
@@ -1016,19 +1077,30 @@
                 else
                     call db1ink(x,nd,f,k,ibcl,ibcr,fbcl,fbcr,kntopt,txm,bcm,iflag)
                 end if
-                if (iflag /= 0) same = .false.
+                if (iflag /= 0) then
+                    same = .false.
+                    cycle
+                end if
                 do j = 1, nf
                     call fit(x,f(:,j),k,ibcl,ibcr,fbcl(:,j),fbcr(:,j),kntopt,tx1,bc1,iflag1)
-                    if (iflag1/=0 .or. any(tx1/=txm) .or. any(bcm(:,j)/=bc1)) same = .false.
+                    if (iflag1 /= 0) then
+                        same = .false.
+                    else if (.not. (same_values(tx1,txm) .and. same_values(bcm(:,j),bc1))) then
+                        same = .false.
+                    end if
                 end do
                 ! evaluate all outputs at once
                 inbvx = 1
                 do i = 0, 20
                     xv = x(1) + (x(nd)-x(1))*real(i,wp)/20.0_wp
                     call db1val(xv,1_ip,txm,n,k,bcm,fm,iflag,inbvx)
+                    if (iflag /= 0) then
+                        same_val = .false.
+                        cycle
+                    end if
                     do j = 1, nf
-                        if (iflag/=0 .or. abs(fm(j)-val(xv,1_ip,txm,bcm(:,j),k)) > &
-                                          1.0e-12_wp*max(1.0_wp,abs(fm(j)))) same_val = .false.
+                        if (abs(fm(j)-val(xv,1_ip,txm,bcm(:,j),k)) > &
+                            kind_tol(1.0e-12_wp)*max(1.0_wp,abs(fm(j)))) same_val = .false.
                     end do
                 end do
             end do
@@ -1056,6 +1128,7 @@
     real(wp),dimension(nf) :: vm
     real(wp) :: v, v1, xv
     integer(ip) :: iflag, iflag2, j, kntopt
+    logical :: ok
     integer(ip),dimension(2),parameter :: ibcl = [2_ip, 1_ip]  !! orders at the left end
     integer(ip),dimension(1),parameter :: ibcr = [3_ip]        !! order at the right end
     real(wp),dimension(2),parameter :: fbcl = [0.25_wp, -1.0_wp]
@@ -1074,23 +1147,24 @@
             call s%initialize(x,f,k,ibcl,ibcr,fbcl,fbcr,kntopt,iflag2)
             s2 = bspline_1d(x,f,k,ibcl,ibcr,fbcl,fbcr,kntopt)
         end if
-        call check('OO initialize', iflag==0 .and. iflag2==0 .and. s%status_ok())
-        call check('OO constructor', s2%status_ok())
+        ok = iflag==0 .and. iflag2==0 .and. s%status_ok() .and. s2%status_ok()
+        call check('OO initialize and constructor', ok)
+        if (.not. ok) cycle
         call s%get_knots(tx_oo, iflag2)
         call s%get_coefficients(bc_oo, iflag2)
         call check('OO initialize: same knots and coefficients', &
-                   iflag2==0 .and. all(tx_oo==tx) .and. all(bc_oo==bc))
+                   same_values(tx_oo,tx) .and. same_values(bc_oo,bc))
         call s2%get_knots(tx_oo, iflag2)
         call s2%get_coefficients(bc_oo, iflag2)
         call check('OO constructor: same knots and coefficients', &
-                   iflag2==0 .and. all(tx_oo==tx) .and. all(bc_oo==bc))
+                   same_values(tx_oo,tx) .and. same_values(bc_oo,bc))
         xv = x(1) + 0.3_wp*(x(2)-x(1))
         call s%evaluate(xv,1_ip,v,iflag2)
         v1 = val(xv,1_ip,tx,bc,k)
         call check('OO evaluate', iflag2==0 .and. v==v1)
         call s%evaluate(x(1),2_ip,v,iflag2)
         call check('OO evaluate: left boundary condition', &
-                   iflag2==0 .and. abs(v-fbcl(1)) < 1.0e-10_wp)
+                   iflag2==0 .and. abs(v-fbcl(1)) < kind_tol(1.0e-10_wp))
     end do
 
     ! extrapolation flag
@@ -1112,17 +1186,22 @@
         else
             call s%initialize(x,fm,k,ibcl,ibcr,fbclm,fbcrm,kntopt,iflag)
         end if
-        call check('OO multiple outputs: initialize', iflag==0 .and. s%number_of_outputs()==nf)
+        ok = iflag==0 .and. s%number_of_outputs()==nf
+        call check('OO multiple outputs: initialize', ok)
+        if (.not. ok) cycle
         call s%get_coefficients(bcm_oo, iflag)
         do j = 1, nf
             call fit(x,fm(:,j),k,ibcl,ibcr,fbclm(:,j),fbcrm(:,j),kntopt,tx,bc,iflag2)
-            call check('OO multiple outputs: same coefficients', &
-                       iflag==0 .and. iflag2==0 .and. all(bcm_oo(:,j)==bc))
+            ok = .false.
+            if (iflag2 == 0) then
+                if (size(bcm_oo,2) == nf) ok = same_values(bcm_oo(:,j), bc)
+            end if
+            call check('OO multiple outputs: same coefficients', ok)
         end do
         call s%evaluate(x(nd),1_ip,vm,iflag)
         ! the second output is x**2, which is reproduced
         call check('OO multiple outputs: evaluate', &
-                   iflag==0 .and. abs(vm(2)-2.0_wp*x(nd)) < 1.0e-10_wp)
+                   iflag==0 .and. abs(vm(2)-2.0_wp*x(nd)) < kind_tol(1.0e-10_wp))
     end do
 
     ! errors
@@ -1270,6 +1349,100 @@
     call check('errors: message 2010', index(get_status_message(2010_ip),'(k-1)/2')>0)
 
     end subroutine test_errors
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Two adjacent points at an end: for odd `k` with the maximum number of
+!  conditions, the first interior knot is halfway between them, which rounds to
+!  the end point. The end interval is then empty, so an error must be returned
+!  (not a spline with `NaN` coefficients).
+
+    subroutine test_close_points()
+
+    integer(ip),parameter :: nd = 10  !! number of data points
+    real(wp),dimension(:),allocatable :: x, f, tx, bc, fbcl, fbcr
+    integer(ip),dimension(:),allocatable :: ibcl, ibcr
+    integer(ip) :: k, m, i, iside, iother, kntopt, iflag
+    logical :: ok
+
+    ok = .true.
+    do k = 3, 9, 2
+        m = (k-1)/2  ! maximum number of conditions
+        do iside = 1, 2       ! end with the close points
+            do iother = 0, 1  ! no conditions, or the maximum, at the other end
+                x = [(1.0_wp + real(i-1,wp)/real(nd-1,wp), i = 1, nd)]
+                x(nd) = 2.0_wp
+                if (iside == 1) then
+                    x(2) = nearest(1.0_wp, 1.0_wp)
+                    ibcl = [(i, i = 1, m)]
+                    ibcr = [(i, i = 1, m*iother)]
+                else
+                    x(nd-1) = nearest(2.0_wp, -1.0_wp)
+                    ibcl = [(i, i = 1, m*iother)]
+                    ibcr = [(i, i = 1, m)]
+                end if
+                f = x**2
+                fbcl = [(0.0_wp, i = 1, size(ibcl))]
+                fbcr = [(0.0_wp, i = 1, size(ibcr))]
+                do kntopt = 1, 3
+                    call fit(x,f,k,ibcl,ibcr,fbcl,fbcr,kntopt,tx,bc,iflag)
+                    if (iflag /= 2007) then
+                        write(*,'(A,*(1X,I0))') 'close points: k, iside, iother, kntopt, iflag = ', &
+                                                 k, iside, iother, kntopt, iflag
+                        ok = .false.
+                    end if
+                end do
+            end do
+        end do
+    end do
+    call check('errors: 2007 (two points at an end are too close together)', ok)
+
+    end subroutine test_close_points
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  An invalid spline order gives an error from the `initialize` methods (even if
+!  it is so large that arrays with that size can't be allocated).
+
+    subroutine test_invalid_order()
+
+    integer(ip),parameter :: nd = 8  !! number of data points
+    integer(ip),dimension(3),parameter :: bad = [huge(1_ip), nd+4_ip, -5_ip]  !! invalid orders
+    type(bspline_1d) :: s1
+    type(bspline_2d) :: s2
+    real(wp),dimension(nd) :: x
+    real(wp),dimension(nd,2) :: fm
+    real(wp),dimension(nd,nd) :: f2
+    real(wp),dimension(nd,nd,2) :: f2m
+    real(wp),dimension(1) :: d1
+    real(wp),dimension(1,2) :: d2
+    integer(ip) :: i, iflag
+
+    x = grid(nd, 0.0_wp, 1.0_wp)
+    fm = 1.0_wp; f2 = 1.0_wp; f2m = 1.0_wp
+    d1 = 0.0_wp; d2 = 0.0_wp
+    do i = 1, size(bad,kind=ip)
+        call s1%initialize(x,x,bad(i),iflag)
+        call check('invalid order: 1D', iflag==4)
+        call s1%initialize(x,fm,bad(i),iflag)
+        call check('invalid order: 1D multiple outputs', iflag==4)
+        call s1%initialize(x,x,bad(i),x,iflag)
+        call check('invalid order: 1D with knots', iflag==501)
+        call s1%initialize(x,x,bad(i),[1_ip],[1_ip],d1,d1,1_ip,iflag)
+        call check('invalid order: 1D with boundary conditions', iflag==4)
+        call s1%initialize(x,fm,bad(i),[1_ip],[1_ip],d2,d2,1_ip,iflag)
+        call check('invalid order: 1D with boundary conditions, multiple outputs', iflag==4)
+        call s1%initialize(x,x,bad(i),[1_ip],[1_ip],d1,d1,d1,d1,iflag)
+        call check('invalid order: 1D with boundary conditions and end knots', iflag==4)
+        call s2%initialize(x,x,f2,4_ip,bad(i),iflag)
+        call check('invalid order: 2D', iflag==8)
+        call s2%initialize(x,x,f2m,4_ip,bad(i),iflag)
+        call check('invalid order: 2D multiple outputs', iflag==8)
+    end do
+
+    end subroutine test_invalid_order
 !*****************************************************************************************
 
 !*****************************************************************************************

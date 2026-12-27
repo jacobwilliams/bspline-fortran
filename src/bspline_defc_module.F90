@@ -1086,18 +1086,24 @@ module bspline_defc_module
          integer(ip) :: i, ipp, im
 
          im = (ilow + ihigh)/2
-         call swap(dx(ilow), dx(im))
-         if (carry_dy) call swap(dy(ilow), dy(im))
+         if (im /= ilow) then
+            call swap(dx(ilow), dx(im))
+            if (carry_dy) call swap(dy(ilow), dy(im))
+         end if
          ipp = ilow
          do i = ilow + 1, ihigh
             if (dx(i) < dx(ilow)) then
                ipp = ipp + 1
-               call swap(dx(ipp), dx(i))
-               if (carry_dy) call swap(dy(ipp), dy(i))
+               if (ipp /= i) then
+                  call swap(dx(ipp), dx(i))
+                  if (carry_dy) call swap(dy(ipp), dy(i))
+               end if
             end if
          end do
-         call swap(dx(ilow), dx(ipp))
-         if (carry_dy) call swap(dy(ilow), dy(ipp))
+         if (ipp /= ilow) then
+            call swap(dx(ilow), dx(ipp))
+            if (carry_dy) call swap(dy(ilow), dy(ipp))
+         end if
          ipivot = ipp
 
       end subroutine partition
@@ -2262,8 +2268,7 @@ module bspline_defc_module
    mode = 1
    if (m <= 0) then
       if (n > 0) then
-         x(1) = zero
-         call dcopy(n,x,0_ip,x,1_ip)
+         x(1:n) = zero
       end if
       wnorm = zero
       return
@@ -2316,8 +2321,7 @@ module bspline_defc_module
             ws(iw+1) = a(i,np1)
             iw = iw + 1_ip
          end do
-         ws(iw+1) = zero
-         call dcopy(n,ws(iw+1),0_ip,ws(iw+1),1_ip)
+         ws(iw+1:iw+n) = zero
          iw = iw + n
          ws(iw+1) = one
          iw = iw + 1_ip
@@ -2363,8 +2367,7 @@ module bspline_defc_module
             ws(iw+1) = a(i,np1)
             iw = iw + 1
          end do
-         ws(iw+1) = zero
-         call dcopy(n2,ws(iw+1),0_ip,ws(iw+1),1_ip)
+         ws(iw+1:iw+n2) = zero
          iw = iw + n2
          ws(iw+1) = one
          iw = iw + 1
@@ -3012,7 +3015,10 @@ module bspline_defc_module
 
    if (kranke<me) then
       do j = 1,np1
-         call dcopy (m-me, w(me+1,j), 1_ip, w(kranke+1,j), 1_ip)
+         ! (a loop, since the source and destination can overlap)
+         do i = 1,m-me
+            w(kranke+i,j) = w(me+i,j)
+         end do
       end do
    end if
 
@@ -3239,7 +3245,7 @@ module bspline_defc_module
             ! Apply permutations to col. of inequality constraint matrix.
 
             do i = 1,minman
-               call dswap (mg, w(map1,i), 1_ip, w(map1,ipp(i)), 1_ip)
+               if (ipp(i)/=i) call dswap (mg, w(map1,i), 1_ip, w(map1,ipp(i)), 1_ip)
             end do
 
             ! Apply Householder transformations to constraint matrix.
@@ -3286,7 +3292,7 @@ module bspline_defc_module
 
             if (minman>0) then
                do i = minman,1,-1
-                  call dswap (1_ip, x(i), 1_ip, x(ipp(i)), 1_ip)
+                  if (ipp(i)/=i) call dswap (1_ip, x(i), 1_ip, x(ipp(i)), 1_ip)
                end do
 
                ! Variables are now in original coordinates.
@@ -3347,7 +3353,8 @@ module bspline_defc_module
 
       if (krank<n) then
          do j = 1,krank
-            call dcopy (j, w(1,j), 1_ip, w(j,1), mdw)
+            ! (not including the diagonal element, which is in both vectors)
+            call dcopy (j-1_ip, w(1,j), 1_ip, w(j,1), mdw)
          end do
 
          do i = krp1,n
@@ -3401,7 +3408,8 @@ module bspline_defc_module
          ! covariance matrix.
 
          do i = 1,n
-            call dcopy (i, w(i,1), mdw, w(1,i), 1_ip)
+            ! (not including the diagonal element, which is in both vectors)
+            call dcopy (i-1_ip, w(i,1), mdw, w(1,i), 1_ip)
          end do
       end if
 
@@ -3422,7 +3430,8 @@ module bspline_defc_module
 
       do j = 1,n
          call dscal (j, fac, w(1,j), 1_ip)
-         call dcopy (j, w(1,j), 1_ip, w(j,1), mdw)
+         ! (not including the diagonal element, which is in both vectors)
+         call dcopy (j-1_ip, w(1,j), 1_ip, w(j,1), mdw)
       end do
 
    end block main
@@ -3650,8 +3659,10 @@ module bspline_defc_module
          ! maintain the triangular form.  Update the rank indicator
          ! KRANK and the equality constraint pointer ME.
          if (.not.indep) exit
-         call dswap(n+1_ip, w(krank+1,1), mdw, w(ir,1), mdw)
-         call dswap(1_ip, scale(krank+1), 1_ip, scale(ir), 1_ip)
+         if (ir/=krank+1) then
+            call dswap(n+1_ip, w(krank+1,1), mdw, w(ir,1), mdw)
+            call dswap(1_ip, scale(krank+1), 1_ip, scale(ir), 1_ip)
+         end if
 
          ! Reclassify the least square equation as an equality
          ! constraint and rescale it.
@@ -3753,7 +3764,7 @@ module bspline_defc_module
    integer(ip) :: i, idope(3), imax, isol, itemp, iter, itmax, iwmax, j, &
               jcon, jp, key, krank, l1, last, link, m, me, next, niv, nlink, &
               nopt, nsoln, ntimes
-   logical :: done, feasbl, hitcon, pos
+   logical :: done, feasbl, hitcon, pos, try_row
 
    ! Set the nominal tolerance used in the code.
    tau = sqrt(drelpr)
@@ -3969,7 +3980,10 @@ module bspline_defc_module
             ! leaves an upper Hessenberg matrix to retriangularize.
             do i = 1,m
                t = w(i,jcon)
-               call dcopy (n-jcon, w(i, jcon+1), mdw, w(i, jcon), mdw)
+               ! (a loop, since the source and destination overlap)
+               do j = jcon,n - 1
+                  w(i,j) = w(i,j+1)
+               end do
                w(i,n) = t
             end do
 
@@ -3981,7 +3995,9 @@ module bspline_defc_module
             ipivot(n) = itemp
 
             ! Similarly permute X(*) vector.
-            call dcopy (n-jcon, x(jcon+1), 1_ip, x(jcon), 1_ip)
+            do i = jcon,n - 1
+               x(i) = x(i+1)
+            end do
             x(n) = 0.0_wp
             nsoln = nsoln - 1
             niv = niv - 1
@@ -4074,8 +4090,10 @@ module bspline_defc_module
             if (itype(i)==0) then
                i = i + 1
             else
-               call dswap (n+1_ip, w(i,1), mdw, w(me,1), mdw)
-               call dswap (1_ip, scale(i), 1_ip, scale(me), 1_ip)
+               if (i/=me) then
+                  call dswap (n+1_ip, w(i,1), mdw, w(me,1), mdw)
+                  call dswap (1_ip, scale(i), 1_ip, scale(me), 1_ip)
+               end if
                itemp = itype(i)
                itype(i) = itype(me)
                itype(me) = itemp
@@ -4159,6 +4177,8 @@ module bspline_defc_module
             ! Solve for Z(NSOLN)=proposed new value for X(NSOLN).  Test if
             ! this is nonpositive or too large.  If this was true or if the
             ! pivot term was zero, reject the column as dependent.
+            try_row = .false.  ! (row ME+1 is only referenced if NIV<=ME)
+            if (niv<=me) try_row = w(me+1,nsoln)/=0.0_wp
             if (w(niv,nsoln)/=0.0_wp) then
                isol = niv
                z2 = w(isol,n+1)/w(isol,nsoln)
@@ -4168,7 +4188,7 @@ module bspline_defc_module
                   pos = .not. (blowup*z2*eanorm>=bnorm)
                end if
 
-            else if (niv<=me .and. w(me+1,nsoln)/=0.0_wp) then
+            else if (try_row) then
                ! Try to add row ME+1 as an additional equality constraint.
                ! Check size of proposed new solution component.
                ! Reject it if it is too large.
@@ -4241,7 +4261,7 @@ module bspline_defc_module
       end do
       ipivot(j) = ipivot(i)
       ipivot(i) = j
-      call dswap (1_ip, x(j), 1_ip, x(i), 1_ip)
+      if (j/=i) call dswap (1_ip, x(j), 1_ip, x(i), 1_ip)
    end do
 
    ! Rescale the solution using the column scaling.
