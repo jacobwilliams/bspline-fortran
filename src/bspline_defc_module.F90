@@ -405,8 +405,10 @@ module bspline_defc_module
          if (Sddata(l) /= 0.0_wp) call dscal(nordp1, 1.0_wp/Sddata(l), g(irow, 1), Mdg)
 
          ! When staging work area is exhausted, process rows.
+         ! (the last row is counted from ILEFT-NORDM1 if that is larger than IR,
+         ! since DBNDAC first moves the rows down to there)
 
-         if (irow == Mdg - 1) then
+         if (max(ir, ileft - nordm1) + mt - 1 >= Mdg - 1) then
             call dbndac(g, Mdg, Nord, ipp, ir, mt, ileft - nordm1)
             mt = 0
          end if
@@ -1695,8 +1697,10 @@ module bspline_defc_module
                                             g(irow,1), mdg)
 
          ! When staging work area is exhausted, process rows.
+         ! (the last row is counted from ILEFT-NORDM1 if that is larger than IR,
+         ! since DBNDAC first moves the rows down to there)
 
-         if (irow==mdg-1) then
+         if (max(ir,ileft-nordm1)+mt-1>=mdg-1) then
             call dbndac (g, mdg, nord, ipp, ir, mt, ileft-nordm1)
             mt = 0
          end if
