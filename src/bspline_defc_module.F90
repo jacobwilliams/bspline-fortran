@@ -3042,10 +3042,11 @@ module bspline_defc_module
       do k = i,me
          sn = ddot(n-i+1,w(k,i),mdw,w(k,i),mdw)
          rn = ddot(i-1,w(k,1),mdw,w(k,1),mdw)
-         if (rn==0.0_wp .and. sn>snmax) then
-            snmax = sn
-            imax = k
-         else if (k==i .or. sn*rnmax>rn*snmax) then
+         ! (the ratio is infinite if RN=0, unless the row is all zeros. A row of
+         ! zeros is always satisfied or inconsistent, so any other row is better)
+         if (k==i .or. sn*rnmax>rn*snmax .or. &
+             (rn==0.0_wp .and. sn>snmax) .or. &
+             (snmax==0.0_wp .and. sn>0.0_wp)) then
             snmax = sn
             rnmax = rn
             imax = k

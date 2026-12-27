@@ -1,12 +1,15 @@
 !*****************************************************************************************
 !>
-!  Tests for [[dfc]] with inequality constraints, when the data doesn't
-!  determine all of the coefficients (there is no data in some of the intervals).
+!  Tests for [[dfc]] with constraints. For the inequality constraints, the data
+!  doesn't determine all of the coefficients (there is no data in some of the
+!  intervals).
 !
 !  * [[drotmg]] with very large and small weights.
 !  * Constraints that are satisfied by the polynomial the data is from: there is
 !    a solution that fits the data and satisfies the constraints.
 !  * Constraints that contradict each other: there is no solution (`mode=2`).
+!  * Equality constraints, where one of them is redundant (always true, or
+!    specified twice): the others must still be satisfied.
 
     program bspline_dfc_constraints_test
 
@@ -26,6 +29,7 @@
     call test_drotmg()
     call test_consistent()
     call test_contradictory()
+    call test_redundant()
 
     write(*,*) ''
     write(*,*) ncheck, ' checks'
@@ -355,6 +359,83 @@
     call check('dfc: contradictory values and second derivatives', ok_line)
 
     end subroutine test_contradictory
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Equality constraints that are not satisfied by the data, and one that is
+!  redundant, which can be in any position:
+!
+!  * always true: the `nord-1` derivative is equal at two points in the same
+!    interval (so, the row of the matrix is all zeros).
+!  * a constraint on the `nord-1` derivative that is specified twice.
+
+    subroutine test_redundant()
+
+    integer(ip),parameter :: nd = 60    !! number of data points
+    integer(ip),parameter :: nint = 20  !! number of intervals
+    integer(ip),parameter :: nc = 4     !! number of constraints
+    real(wp),dimension(nd) :: x, y
+    real(wp),dimension(nc) :: xc, yc
+    integer(ip),dimension(nc) :: nderiv
+    real(wp),dimension(:),allocatable :: bkpt, coeff
+    integer(ip) :: nord, i, j, k, icase, mode
+    real(wp) :: err, tol
+    logical :: ok_true, ok_twice
+
+    tol = kind_tol(1.0e-10_wp)
+    ok_true = .true.
+    ok_twice = .true.
+    x = [((real(i,wp)-0.5_wp)/real(nd,wp), i = 1, nd)]
+    do nord = 1, 6
+        bkpt = knots(nord, nint)
+        y = [(poly(x(i),nord,0_ip), i = 1, nd)]
+        do icase = 1, 2
+            do k = 1, nc  ! position of the redundant one
+                j = 0
+                do i = 1, nc
+                    if (i == k) cycle
+                    j = j + 1
+                    ! the value at different points (far enough apart that they
+                    ! don't have any coefficients in common, for low orders)
+                    xc(i) = 0.3_wp*real(j,wp) - 0.23_wp
+                    yc(i) = poly(xc(i),nord,0_ip) + 0.1_wp*real(j,wp)
+                    nderiv(i) = 2
+                end do
+                if (icase == 1) then
+                    xc(k) = 0.41_wp
+                    yc(k) = 0.44_wp
+                    nderiv(k) = 3 + 4*(nord-1)
+                else
+                    ! two that are the same, in the last interval
+                    j = mod(k,nc) + 1
+                    xc([j,k]) = 0.98_wp
+                    yc([j,k]) = poly(0.98_wp,nord,nord-1_ip) + 0.1_wp
+                    nderiv([j,k]) = 2 + 4*(nord-1)
+                end if
+                call fit(nord, bkpt, x, y, xc, yc, nderiv, coeff, mode)
+                err = huge(1.0_wp)
+                if (mode == 0) then
+                    err = 0.0_wp
+                    do i = 1, nc
+                        if (nderiv(i) == 2) &
+                            err = max(err, abs(val(xc(i),0_ip,nord,bkpt,coeff)-yc(i)))
+                        if (nderiv(i) == 2 + 4*(nord-1)) &
+                            err = max(err, abs(val(xc(i),nord-1_ip,nord,bkpt,coeff)-yc(i)) / &
+                                           real(2*nord*nint,wp)**(nord-1))
+                    end do
+                end if
+                if (err > tol) then
+                    if (icase == 1) ok_true = .false.
+                    if (icase == 2) ok_twice = .false.
+                end if
+            end do
+        end do
+    end do
+    call check('dfc: an equality constraint that is always true', ok_true)
+    call check('dfc: an equality constraint that is specified twice', ok_twice)
+
+    end subroutine test_redundant
 !*****************************************************************************************
 
     end program bspline_dfc_constraints_test
