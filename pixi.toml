@@ -3,7 +3,7 @@ authors = ["Jacob Williams <jacobwilliams@users.noreply.github.com>"]
 channels = ["conda-forge"]
 name = "bspline-fortran"
 platforms = ["osx-arm64", "win-64", "linux-64"]
-version = "0.1.0"
+version = "8.1.0"
 
 [tasks]
 
