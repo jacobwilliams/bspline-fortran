@@ -2270,10 +2270,11 @@ module bspline_defc_module
    integer(ip) :: is(*) !! `IS(M+N+1)`, where `N=N1+N2`.
 
    integer(ip) :: i, iter, itry, iw, ix, j, l, mew, modew, n, np1
-   real(wp) :: dznorm, qtol, rmax, rnorm, rscale, sc, total, wt, ynorm
+   real(wp) :: dznorm, qtol, rmax, rnorm, rscale, sc, total, wt, x1norm, ynorm
    real(wp),dimension(m) :: q, r
    real(wp),dimension(n2) :: dz, z
    logical :: found !! if a solution was found
+   logical :: infeas !! if no `z` was found with the smallest tolerance
 
    real(wp),parameter :: zero = 0.0_wp
    real(wp),parameter :: one = 1.0_wp
@@ -2398,20 +2399,30 @@ module bspline_defc_module
          do i = 1, m
             q(i) = a(i,np1) - ddot(n1,a(i,1),mda,x,1_ip)
          end do
-         qtol = 10.0_wp*drelpr*(one + dnrm2(n1,x,1_ip))
+         x1norm = dnrm2(n1,x,1_ip)
+         qtol = 10.0_wp*drelpr
+         infeas = .false.
 
          do iter = 1, itmax
 
             if (n2 <= 0) exit
 
-            ! THE LARGEST AMOUNT THAT AN INEQUALITY IS NOT SATISFIED.
+            ! THE LARGEST AMOUNT THAT AN INEQUALITY IS NOT SATISFIED. THE TOLERANCE
+            ! IS RELATIVE TO THE SIZE OF THE TERMS IN EACH INEQUALITY, SO THAT A
+            ! VERY LOOSE ONE DOESN'T AFFECT THE OTHERS (UNLESS NO SOLUTION WAS FOUND
+            ! THAT WAY. THEN, IT IS ALSO RELATIVE TO THE LENGTH OF Y, WHICH IS ONE).
             do i = 1, m
-               r(i) = q(i) - ddot(n2,a(i,n1+1),mda,z,1_ip)
+               total = abs(a(i,np1)) + x1norm
+               if (infeas) total = total + one
+               do j = 1, n2
+                  total = total + abs(a(i,n1+j)*z(j))
+               end do
+               r(i) = q(i) - ddot(n2,a(i,n1+1),mda,z,1_ip) - qtol*total
             end do
             rmax = maxval(r)
-            if (rmax <= qtol) exit
+            if (rmax <= zero) exit
             rscale = max(rscale,rmax)
-            r = (r - qtol)/rscale
+            r = r/rscale
 
             ! COPY TRANSPOSE OF (H R) TO WORK ARRAY WS(*).
             iw = 0
@@ -2441,8 +2452,9 @@ module bspline_defc_module
             ! COMPUTE THE CHANGE IN Z.
             sc = one - ddot(m,r,1_ip,ws(ix),1_ip)
             if (one + fac*abs(sc) == one .or. rnorm <= zero) then
+               infeas = .true.
                qtol = 100.0_wp*qtol
-               found = qtol <= qtol_max*(one + dnrm2(n1,x,1_ip))
+               found = qtol <= qtol_max
                if (.not. found) exit
             else
                do j = 1, n2

@@ -10,6 +10,8 @@
 !  * Constraints that contradict each other: there is no solution (`mode=2`).
 !  * Equality constraints, where one of them is redundant (always true, or
 !    specified twice): the others must still be satisfied.
+!  * A very loose bound (i.e., a large number used to mean "no limit") doesn't
+!    affect the accuracy of the other constraints.
 
     program bspline_dfc_constraints_test
 
@@ -30,6 +32,7 @@
     call test_consistent()
     call test_contradictory()
     call test_redundant()
+    call test_loose_bound()
 
     write(*,*) ''
     write(*,*) ncheck, ' checks'
@@ -436,6 +439,49 @@
     call check('dfc: an equality constraint that is specified twice', ok_twice)
 
     end subroutine test_redundant
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Two bounds where there is no data, and a very loose one on the value or the
+!  second derivative. The other two must be satisfied to within rounding error.
+
+    subroutine test_loose_bound()
+
+    integer(ip),parameter :: nord = 4  !! spline order
+    integer(ip),parameter :: nint = 5  !! number of intervals
+    real(wp),parameter :: tol = 100.0_wp*epsilon(1.0_wp)
+    real(wp),dimension(3),parameter :: loose = [1.0e3_wp, 1.0_wp/sqrt(epsilon(1.0_wp)), &
+                                                0.01_wp/epsilon(1.0_wp)]
+    real(wp),dimension(3),parameter :: xc = [0.1_wp, 0.35_wp, 0.25_wp]
+    real(wp),dimension(:),allocatable :: bkpt, coeff, x, y
+    integer(ip) :: i, j, nd, ider, mode
+    real(wp) :: err
+    logical :: ok
+
+    bkpt = knots(nord, nint)
+    ok = .true.
+    do nd = 0, 30, 15  ! number of data points (in the last two intervals)
+        x = [(1.0_wp - 0.4_wp*(real(i,wp)-0.5_wp)/real(max(nd,1_ip),wp), i = 1, nd)]
+        y = sin(3.0_wp*x)
+        do ider = 0, 2, 2
+            do j = 1, size(loose)
+                ! f(xc(1))<=0.5, f(xc(2))>=1
+                call fit(nord, bkpt, x, y, xc, [0.5_wp,1.0_wp,loose(j)], &
+                         [0_ip,1_ip,4*ider], coeff, mode)
+                if (mode == 0) then
+                    err = max(val(xc(1),0_ip,nord,bkpt,coeff) - 0.5_wp, &
+                              1.0_wp - val(xc(2),0_ip,nord,bkpt,coeff))
+                    if (err > tol) ok = .false.
+                else
+                    ok = .false.
+                end if
+            end do
+        end do
+    end do
+    call check('dfc: a very loose bound', ok)
+
+    end subroutine test_loose_bound
 !*****************************************************************************************
 
     end program bspline_dfc_constraints_test
