@@ -78,7 +78,13 @@
         contains
         private
         generic,public :: initialize => initialize_1d_auto_knots,initialize_1d_specify_knots,&
-                                        initialize_1d_auto_knots_multi,initialize_1d_specify_knots_multi
+                                        initialize_1d_auto_knots_multi,initialize_1d_specify_knots_multi,&
+                                        initialize_1d_bcs,initialize_1d_bcs_knots,&
+                                        initialize_1d_bcs_multi,initialize_1d_bcs_knots_multi
+        procedure :: initialize_1d_bcs
+        procedure :: initialize_1d_bcs_knots
+        procedure :: initialize_1d_bcs_multi
+        procedure :: initialize_1d_bcs_knots_multi
         procedure :: initialize_1d_auto_knots_multi
         procedure :: initialize_1d_specify_knots_multi
         procedure :: initialize_1d_auto_knots
@@ -365,7 +371,9 @@
         !! Constructor for [[bspline_1d(type)]]
         procedure :: bspline_1d_constructor_empty,&
                      bspline_1d_constructor_auto_knots,&
-                     bspline_1d_constructor_specify_knots
+                     bspline_1d_constructor_specify_knots,&
+                     bspline_1d_constructor_bcs,&
+                     bspline_1d_constructor_bcs_knots
     end interface
     interface bspline_2d
         !! Constructor for [[bspline_2d(type)]]
@@ -4083,6 +4091,250 @@
     me%iflag = iflag
 
     end subroutine initialize_1d_specify_knots_multi
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Initialize a [[bspline_1d]] type (user-specified derivatives at the ends).
+!  This is a wrapper for [[db1ink_alt_bcs]].
+!
+!  The `ibcl(i)`-th derivative at `x(1)` is `fbcl(i)`, and the `ibcr(i)`-th
+!  derivative at `x(nx)` is `fbcr(i)`. The number of conditions can be different
+!  at the two ends, including none, and at most `(kx-1)/2` are allowed at each end.
+!  The spline has `nx+size(ibcl)+size(ibcr)` coefficients.
+
+    pure subroutine initialize_1d_bcs(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:),intent(in)    :: fcn    !! `(nx)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl   !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr   !! derivative values at `x(nx)` (same size as `ibcr`)
+    integer(ip),intent(in)              :: kntopt !! knot selection parameter (1 or 2, see [[db1ink_alt_bcs]])
+    integer(ip),intent(out)             :: iflag  !! status flag (see [[db1ink_alt_bcs]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    call allocate_1d_bcs(me,x,kx,ibcl,ibcr,1_ip)
+    call db1ink(x,size(x,kind=ip),fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,me%tx,me%bcoef(:,1),iflag)
+    call finish_1d_bcs(me,1_ip,iflag,extrap)
+
+    end subroutine initialize_1d_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Initialize a [[bspline_1d]] type (user-specified derivatives at the ends,
+!  and user-specified end knots). This is a wrapper for [[db1ink_alt_2_bcs]].
+
+    pure subroutine initialize_1d_bcs_knots(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:),intent(in)    :: fcn    !! `(nx)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl   !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr   !! derivative values at `x(nx)` (same size as `ibcr`)
+    real(wp),dimension(:),intent(in)    :: tleft  !! the first `kx-1` knots (to the left of `x(1)`),
+                                                  !! in increasing order
+    real(wp),dimension(:),intent(in)    :: tright !! the last `kx-1` knots (to the right of `x(nx)`),
+                                                  !! in increasing order
+    integer(ip),intent(out)             :: iflag  !! status flag (see [[db1ink_alt_2_bcs]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    call allocate_1d_bcs(me,x,kx,ibcl,ibcr,1_ip)
+    call db1ink(x,size(x,kind=ip),fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,me%tx,me%bcoef(:,1),iflag)
+    call finish_1d_bcs(me,1_ip,iflag,extrap)
+
+    end subroutine initialize_1d_bcs_knots
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Initialize a [[bspline_1d]] type with multiple outputs (user-specified
+!  derivatives at the ends). This is a wrapper for [[db1ink_alt_bcs_multi]].
+!  The derivative orders are the same for all of the outputs, but the values
+!  are separate: the last dimension of `fcn`, `fbcl`, and `fbcr` is the output index.
+
+    pure subroutine initialize_1d_bcs_multi(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:,:),intent(in)  :: fcn    !! `(nx,nf)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:,:),intent(in)  :: fbcl   !! `(nl,nf)` derivative values at `x(1)`
+    real(wp),dimension(:,:),intent(in)  :: fbcr   !! `(nr,nf)` derivative values at `x(nx)`
+    integer(ip),intent(in)              :: kntopt !! knot selection parameter (1 or 2, see [[db1ink_alt_bcs]])
+    integer(ip),intent(out)             :: iflag  !! status flag (see [[db1ink_alt_bcs_multi]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    integer(ip) :: nf  !! number of outputs
+
+    nf = size(fcn,2,kind=ip)
+    call allocate_1d_bcs(me,x,kx,ibcl,ibcr,nf)
+    call db1ink(x,size(x,kind=ip),fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,me%tx,me%bcoef,iflag)
+    call finish_1d_bcs(me,nf,iflag,extrap)
+
+    end subroutine initialize_1d_bcs_multi
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Initialize a [[bspline_1d]] type with multiple outputs (user-specified
+!  derivatives at the ends, and user-specified end knots).
+!  This is a wrapper for [[db1ink_alt_2_bcs_multi]].
+
+    pure subroutine initialize_1d_bcs_knots_multi(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:,:),intent(in)  :: fcn    !! `(nx,nf)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:,:),intent(in)  :: fbcl   !! `(nl,nf)` derivative values at `x(1)`
+    real(wp),dimension(:,:),intent(in)  :: fbcr   !! `(nr,nf)` derivative values at `x(nx)`
+    real(wp),dimension(:),intent(in)    :: tleft  !! the first `kx-1` knots (to the left of `x(1)`),
+                                                  !! in increasing order
+    real(wp),dimension(:),intent(in)    :: tright !! the last `kx-1` knots (to the right of `x(nx)`),
+                                                  !! in increasing order
+    integer(ip),intent(out)             :: iflag  !! status flag (see [[db1ink_alt_2_bcs_multi]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    integer(ip) :: nf  !! number of outputs
+
+    nf = size(fcn,2,kind=ip)
+    call allocate_1d_bcs(me,x,kx,ibcl,ibcr,nf)
+    call db1ink(x,size(x,kind=ip),fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,me%tx,me%bcoef,iflag)
+    call finish_1d_bcs(me,nf,iflag,extrap)
+
+    end subroutine initialize_1d_bcs_knots_multi
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Destroy a [[bspline_1d]] and allocate its arrays for a spline with
+!  derivative boundary conditions, which has `nx+size(ibcl)+size(ibcr)`
+!  coefficients. Used by [[initialize_1d_bcs]] and the related routines.
+
+    pure subroutine allocate_1d_bcs(me,x,kx,ibcl,ibcr,nf)
+
+    implicit none
+
+    class(bspline_1d),intent(inout)     :: me
+    real(wp),dimension(:),intent(in)    :: x     !! `(nx)` array of \(x\) abcissae
+    integer(ip),intent(in)              :: kx    !! The order of spline pieces in \(x\)
+    integer(ip),dimension(:),intent(in) :: ibcl  !! derivative orders at `x(1)`
+    integer(ip),dimension(:),intent(in) :: ibcr  !! derivative orders at `x(nx)`
+    integer(ip),intent(in)              :: nf    !! number of outputs
+
+    integer(ip) :: n  !! number of coefficients
+
+    call me%destroy()
+
+    n = size(x,kind=ip) + size(ibcl,kind=ip) + size(ibcr,kind=ip)
+    me%nx = n
+    me%kx = kx
+    allocate(me%tx(n+kx))
+    allocate(me%bcoef(n,nf))
+    allocate(me%work_val_1(3_ip*kx))
+
+    end subroutine allocate_1d_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Set the state of a [[bspline_1d]] after it is initialized with
+!  derivative boundary conditions (see [[allocate_1d_bcs]]).
+
+    pure subroutine finish_1d_bcs(me,nf,iflag,extrap)
+
+    implicit none
+
+    class(bspline_1d),intent(inout) :: me
+    integer(ip),intent(in)          :: nf     !! number of outputs
+    integer(ip),intent(in)          :: iflag  !! status flag from the initialization
+    logical,intent(in),optional     :: extrap !! if true, then extrapolation is allowed
+
+    if (iflag==0_ip) then
+        me%nf = nf
+        call me%set_extrap_flag(extrap)
+    end if
+    me%initialized = iflag==0_ip
+    me%iflag = iflag
+
+    end subroutine finish_1d_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Constructor for a [[bspline_1d]] type (user-specified derivatives at the ends).
+!  This is a wrapper for [[initialize_1d_bcs]].
+
+    pure function bspline_1d_constructor_bcs(x,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,extrap) result(me)
+
+    implicit none
+
+    type(bspline_1d)                    :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:),intent(in)    :: fcn    !! `(nx)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl   !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr   !! derivative values at `x(nx)` (same size as `ibcr`)
+    integer(ip),intent(in)              :: kntopt !! knot selection parameter (1 or 2, see [[db1ink_alt_bcs]])
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    call initialize_1d_bcs(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,kntopt,me%iflag,extrap)
+
+    end function bspline_1d_constructor_bcs
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Constructor for a [[bspline_1d]] type (user-specified derivatives at the ends,
+!  and user-specified end knots). This is a wrapper for [[initialize_1d_bcs_knots]].
+
+    pure function bspline_1d_constructor_bcs_knots(x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,extrap) result(me)
+
+    implicit none
+
+    type(bspline_1d)                    :: me
+    real(wp),dimension(:),intent(in)    :: x      !! `(nx)` array of \(x\) abcissae. Must be strictly increasing.
+    real(wp),dimension(:),intent(in)    :: fcn    !! `(nx)` array of function values to interpolate
+    integer(ip),intent(in)              :: kx     !! The order of spline pieces in \(x\) (`kx >= 3`)
+    integer(ip),dimension(:),intent(in) :: ibcl   !! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])
+    integer(ip),dimension(:),intent(in) :: ibcr   !! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])
+    real(wp),dimension(:),intent(in)    :: fbcl   !! derivative values at `x(1)` (same size as `ibcl`)
+    real(wp),dimension(:),intent(in)    :: fbcr   !! derivative values at `x(nx)` (same size as `ibcr`)
+    real(wp),dimension(:),intent(in)    :: tleft  !! the first `kx-1` knots (to the left of `x(1)`)
+    real(wp),dimension(:),intent(in)    :: tright !! the last `kx-1` knots (to the right of `x(nx)`)
+    logical,intent(in),optional         :: extrap !! if true, then extrapolation is allowed
+                                                  !! (default is false)
+
+    call initialize_1d_bcs_knots(me,x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,me%iflag,extrap)
+
+    end function bspline_1d_constructor_bcs_knots
 !*****************************************************************************************
 
 !*****************************************************************************************

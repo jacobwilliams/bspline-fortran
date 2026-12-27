@@ -140,6 +140,39 @@ call db2val(xval,yval,idx,idy,tx,ty,nx,ny,kx,ky,bcoef,f,iflag,inbvx,iloy,w1)
 
 The `number_of_outputs` method returns `nf`. The methods that require a single output (e.g., `integral` and `roots` in 1D) return an error for a spline with more than one output.
 
+## Derivative end conditions (1D)
+
+By default, the splines use "not-a-knot" end conditions. In 1D, derivatives can be specified at the ends instead: `ibcl` and `ibcr` are the orders of the derivatives at `x(1)` and `x(nx)`, and `fbcl` and `fbcr` are their values. For example, a quintic spline (`kx=6`) with the 1st and 2nd derivatives specified at both ends:
+
+```fortran
+integer(ip),parameter :: n = nx + 4         ! number of coefficients: nx + size(ibcl) + size(ibcr)
+real(wp),dimension(n) :: bcoef
+real(wp),dimension(n+6) :: tx
+real(wp),dimension(3*6) :: w0
+call db1ink(x,nx,fcn,6_ip,[1_ip,2_ip],[1_ip,2_ip],[df1,d2f1],[dfn,d2fn],1_ip,tx,bcoef,iflag)
+call db1val(xval,idx,tx,n,6_ip,bcoef,f,iflag,inbvx,w0)  ! note: n, not nx
+```
+
+The integer arguments are `integer(ip)`, so literals need the `_ip` kind for the generic interface to resolve. The rules are:
+
+* The orders at each end are distinct and in the range `1` to `kx-1`, and there are at most `(kx-1)/2` of them at each end. A spline of even order `kx` with a knot at each interior data point takes `kx/2-1` conditions at each end (one for a cubic spline, two for a quintic). The number can be different at the two ends, including none (use the zero-size arrays `[integer(ip)::]` and `[real(wp)::]`). For example, a "natural" quintic spline has `ibcl = ibcr = [3_ip,4_ip]`, with zero values.
+* The spline has `n = nx + size(ibcl) + size(ibcr)` coefficients and `n + kx` knots. Use `n` in place of `nx` when evaluating it. `kx >= 3`, `nx >= 2`, and `n >= kx` are required.
+* The knot option is `1` (`kx`-fold knots at the end points) or `2` (knots placed symmetrically about the end points). Alternatively, the first and last `kx-1` knots can be given in the `tleft` and `tright` arrays (in place of the knot option).
+* The error codes include 2003 and 2004 (an order is out of range or repeated), 2007 (the system is singular, e.g., the derivative of order `kx-1`, which is constant in a single polynomial piece, given at both ends), 2009 (`fbcl` or `fbcr` does not match `ibcl` or `ibcr`), and 2010 (more than `(kx-1)/2` conditions at one end).
+
+There are also versions with scalar `ibcl`, `ibcr`, `fbcl`, `fbcr` (one condition at each end), which take `tx` of size `nx+kx+2` and `bcoef` of size `nx+2`.
+
+In the object-oriented interface, `bspline_1d` has the same `initialize` methods and constructors:
+
+```fortran
+type(bspline_1d) :: s
+call s%initialize(x,fcn,6_ip,[1_ip,2_ip],[1_ip,2_ip],[df1,d2f1],[dfn,d2fn],1_ip,iflag)
+s = bspline_1d(x,fcn,6_ip,[3_ip,4_ip],[3_ip,4_ip],[0.0_wp,0.0_wp],[0.0_wp,0.0_wp],1_ip)  ! natural quintic
+call s%initialize(x,fcn,kx,ibcl,ibcr,fbcl,fbcr,tleft,tright,iflag)  ! with the end knots
+```
+
+For multiple outputs, `fcn` is `(nx,nf)`, `bcoef` is `(n,nf)`, and `fbcl` and `fbcr` are `(size(ibcl),nf)` and `(size(ibcr),nf)`: the orders are the same for all the outputs, but each output has its own derivative values.
+
 ## Least squares fitting
 
 The BSpline-Fortran library also exports the `defc` subroutine, which can be used to fit B-spline polynomials to 1D data using a weighted least squares method. The `dfc` subroutine also allows for equality and inequality constraints to be imposed on the fitted curve. These procedures are not yet available in the object oriented interface.
