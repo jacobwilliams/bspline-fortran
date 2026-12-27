@@ -128,6 +128,7 @@ if(BSPLINE_BUILD_TESTING)
           bspline_bcs_test
           bspline_control_points_test
           bspline_defc_rows_test
+          bspline_dfc_constraints_test
           bspline_parametric_curve_test
           bspline_multi_output_test
           bspline_test_2

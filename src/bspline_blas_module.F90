@@ -81,21 +81,15 @@ module bspline_blas_module
          integer(ip) :: incx, incy, n
          real(wp) :: dparam(5), dx(*), dy(*)
       end subroutine drotm
-      subroutine drotmg(d1, d2, x1, y1, dparam)
-         import
-         implicit none
-         real(wp) :: d1, d2, x1, y1
-         real(wp) :: dparam(5)
-      end subroutine drotmg
    end interface
 
-   public :: daxpy,dcopy,dscal,dswap,ddot,dnrm2,dasum,idamax,drotm,drotmg
-
-#else
+#endif
 
    public :: daxpy,dcopy,dscal,dswap,ddot,dnrm2,dasum,idamax,drotm,drotmg
 
 contains
+
+#ifndef HAS_BLAS
 
     subroutine daxpy(n, da, dx, incx, dy, incy)
          !! DAXPY constant times a vector plus a vector.
@@ -603,8 +597,15 @@ contains
 
    end subroutine drotm
 
+#endif
+
    subroutine drotmg(dd1,dd2,dx1,dy1,dparam)
       !! construct the modified givens transformation matrix H
+      !!
+      !!@note This one is always used, even if linking with an external BLAS library.
+      !!      In the reference BLAS version, `H` is wrong if `dd1` or `dd2` has to be
+      !!      rescaled more than once (which is common in [[dfc]], since the
+      !!      constraints have very large weights).
 
       real(wp) :: dd1,dd2,dx1,dy1
       real(wp) :: dparam(5)
@@ -694,7 +695,7 @@ contains
                      dh11 = one
                      dh22 = one
                      dflag = -one
-                  else
+                  else if (dflag==one) then
                      dh21 = -one
                      dh12 = one
                      dflag = -one
@@ -719,7 +720,7 @@ contains
                      dh11 = one
                      dh22 = one
                      dflag = -one
-                  else
+                  else if (dflag==one) then
                      dh21 = -one
                      dh12 = one
                      dflag = -one
@@ -754,7 +755,5 @@ contains
          dparam(1) = dflag
 
       end subroutine drotmg
-
-#endif
 
    end module bspline_blas_module

@@ -259,7 +259,7 @@ The library requires some [BLAS](https://netlib.org/blas/) routines, which are i
 fpm build --compiler gfortran --flag "-DHAS_BLAS -lblas"
 ```
 
-However, note that an external BLAS can only be used if the library is compiled with double precision (`real64`) reals.
+However, note that an external BLAS can only be used if the library is compiled with double precision (`real64`) reals. The included version of `drotmg` is always used, since the reference BLAS version has a bug that affects `dfc`.
 
 ## Documentation
 
