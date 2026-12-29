@@ -5536,8 +5536,11 @@
             kmj = k - j
             ilo = kmj
             do jj=1_ip,kmj
+                ! the denominator is work(kpk+ilo)+work(k+jj), but computed from the
+                ! knots, since those terms can cancel if x is far outside of the
+                ! knots (with extrapolation). it is always > 0, since t(i)<t(i+1).
                 work(jj) = (work(jj+1_ip)*work(kpk+ilo)+work(jj)*&
-                            work(k+jj))/(work(kpk+ilo)+work(k+jj))
+                            work(k+jj))/(t(i+jj)-t(i+1_ip-ilo))
                 ilo = ilo - 1
             end do
         end do
@@ -5651,7 +5654,8 @@
         dl(j) = x - t(i+1_ip-j)
         saved = 0.0_wp
         do jj=1_ip,j
-            term = b(jj)/(dr(jj)+dl(j+1_ip-jj))
+            ! (the denominator is dr(jj)+dl(j+1-jj). see the note in [[dbvalu]])
+            term = b(jj)/(t(i+jj)-t(i+jj-j))
             b(jj) = saved + dr(jj)*term
             saved = dl(j+1_ip-jj)*term
         end do
