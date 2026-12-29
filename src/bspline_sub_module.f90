@@ -5418,16 +5418,12 @@
                                                 !! * 404: `x` is not greater than or equal to `t(k)`
                                                 !! * 405: `x` is not less than or equal to `t(n+1)`
                                                 !! * 406: a left limiting value cannot be obtained at `t(k)`
-                                                !! * 407: zero denominator in the de Boor recursion
-                                                !!   (`x` is too far outside the knot interval for
-                                                !!   extrapolation to be evaluated in floating point)
     logical,intent(in),optional :: extrap   !! if extrapolation is allowed
                                             !! (if not present, default is False)
 
     integer(ip) :: i,iderp1,ihi,ihmkmj,ilo,imk,imkpj,ipj,&
                ip1,ip1mj,j,jj,j1,j2,kmider,kmj,km1,kpk,mflag
     real(wp) :: fkmj
-    real(wp) :: den  !! denominator in the de Boor recursion
     real(wp) :: xt
     logical :: extrapolation_allowed  !! if extrapolation is allowed
 
@@ -5540,18 +5536,11 @@
             kmj = k - j
             ilo = kmj
             do jj=1_ip,kmj
-                ! for x far outside the knot interval (with extrapolation),
-                ! the two terms can cancel to exactly zero in floating point
-                ! even though the exact denominator is a positive knot
-                ! difference. return an error flag instead of dividing.
-                den = work(kpk+ilo)+work(k+jj)
-                if (den==0.0_wp) then
-                    iflag = 407_ip  ! dbvalu - zero denominator in the de boor recursion
-                    val = 0.0_wp
-                    return
-                end if
+                ! the denominator is work(kpk+ilo)+work(k+jj), but computed from the
+                ! knots, since those terms can cancel if x is far outside of the
+                ! knots (with extrapolation). it is always > 0, since t(i)<t(i+1).
                 work(jj) = (work(jj+1_ip)*work(kpk+ilo)+work(jj)*&
-                            work(k+jj))/den
+                            work(k+jj))/(t(i+jj)-t(i+1_ip-ilo))
                 ilo = ilo - 1
             end do
         end do
@@ -5665,7 +5654,8 @@
         dl(j) = x - t(i+1_ip-j)
         saved = 0.0_wp
         do jj=1_ip,j
-            term = b(jj)/(dr(jj)+dl(j+1_ip-jj))
+            ! (the denominator is dr(jj)+dl(j+1-jj). see the note in [[dbvalu]])
+            term = b(jj)/(t(i+jj)-t(i+jj-j))
             b(jj) = saved + dr(jj)*term
             saved = dl(j+1_ip-jj)*term
         end do
@@ -7260,8 +7250,6 @@
     case(404_ip); msg='Error in dbvalu: x is not greater than or equal to t(k)'
     case(405_ip); msg='Error in dbvalu: x is not less than or equal to t(n+1)'
     case(406_ip); msg='Error in dbvalu: a left limiting value cannot be obtained at t(k)'
-    case(407_ip); msg='Error in dbvalu: zero denominator in the de Boor recursion '//&
-                      '(x too far outside the knot interval for extrapolation)'
 
     case(501_ip); msg='Error in initialize_*d_specify_knots: tx is not the correct size (kx+nx)'
     case(502_ip); msg='Error in initialize_*d_specify_knots: ty is not the correct size (ky+ny)'

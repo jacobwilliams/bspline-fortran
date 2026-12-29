@@ -15,6 +15,8 @@
 !    ([[dbfqad]], which used the midpoint rule for these)
 !  * [[db1ink]] alt mode with very uneven data spacing near an end
 !    (reported as singular, 2007)
+!  * extrapolation far from the knots (cancellation in the denominators in
+!    [[dbvalu]] and [[dbvalu_weights]] gave inaccurate, infinite, or NaN values)
 
     program bspline_regression_test
 
@@ -48,6 +50,7 @@
     call test_destroy()
     call test_integral_narrow_knot_intervals()
     call test_db1ink_alt_uneven_spacing()
+    call test_far_extrapolation()
 
     write(*,*) ''
     if (nfail > 0) then
@@ -520,6 +523,78 @@
     call check('alt mode, huge values', iflag==0 .and. all(abs(bcoef(1:4)/1.0e308_wp-1.0_wp)<1.0e-14_wp))
 
     end subroutine test_db1ink_alt_uneven_spacing
+!*****************************************************************************************
+
+!*****************************************************************************************
+!>
+!  Extrapolation far from the knots: `x**2` with cubic splines (1D with single
+!  and multiple outputs, and 2D), and a straight line, which is exact even if
+!  `x` is so large that the denominators used to be zero.
+
+    subroutine test_far_extrapolation()
+
+    integer(ip),parameter :: nx = 6  !! number of points
+    real(wp),dimension(4),parameter :: xe = [1.0e6_wp, -1.0e6_wp, 1.0e8_wp, -1.0e8_wp]
+    type(bspline_1d) :: s1, sm
+    type(bspline_2d) :: s2
+    real(wp),dimension(nx) :: xd        !! data abscissae
+    real(wp),dimension(nx,2) :: fm      !! data for two outputs: `x**2` and `1-x**2`
+    real(wp),dimension(nx,nx) :: f2     !! data for 2D: `x**2`
+    real(wp),dimension(2,2) :: cm       !! coefficients of the lines `1+2x` and `3-x`
+    real(wp),dimension(4) :: tl         !! knots for the lines
+    real(wp),dimension(6) :: w0         !! work array
+    real(wp),dimension(2) :: fv         !! spline values
+    real(wp) :: f, xl
+    integer(ip) :: i, iflag, inbvx
+    logical :: ok1, okm, ok2
+
+    xd = [(real(i-1,wp)/5.0_wp, i=1,nx)]
+    fm(:,1) = xd**2
+    fm(:,2) = 1.0_wp - xd**2
+    f2 = spread(xd**2, 2, nx)
+    call s1%initialize(xd,fm(:,1),4_ip,iflag,.true.)
+    call check('far extrapolation: initialize 1D', iflag==0)
+    call sm%initialize(xd,fm,4_ip,iflag,.true.)
+    call check('far extrapolation: initialize 1D, multiple outputs', iflag==0)
+    call s2%initialize(xd,xd,f2,4_ip,4_ip,iflag,.true.)
+    call check('far extrapolation: initialize 2D', iflag==0)
+
+    ok1 = .true.
+    okm = .true.
+    ok2 = .true.
+    do i = 1, size(xe)
+        call s1%evaluate(xe(i),0_ip,f,iflag)
+        if (.not. (iflag==0 .and. abs(f/xe(i)**2-1.0_wp)<1.0e-4_wp)) ok1 = .false.
+        call sm%evaluate(xe(i),0_ip,fv,iflag)
+        if (.not. (iflag==0 .and. abs(fv(1)/xe(i)**2-1.0_wp)<1.0e-4_wp &
+                            .and. abs(fv(2)/xe(i)**2+1.0_wp)<1.0e-4_wp)) okm = .false.
+        call s2%evaluate(xe(i),0.5_wp,0_ip,0_ip,f,iflag)
+        if (.not. (iflag==0 .and. abs(f/xe(i)**2-1.0_wp)<1.0e-4_wp)) ok2 = .false.
+    end do
+    call check('far extrapolation: 1D', ok1)
+    call check('far extrapolation: 1D, multiple outputs', okm)
+    call check('far extrapolation: 2D', ok2)
+
+    ! straight lines
+    tl = [0.0_wp,0.0_wp,1.0_wp,1.0_wp]
+    cm(:,1) = [1.0_wp,3.0_wp]
+    cm(:,2) = [3.0_wp,2.0_wp]
+    ok1 = .true.
+    okm = .true.
+    do i = -1, 1, 2
+        xl = real(i,wp)*8.0_wp/epsilon(1.0_wp)
+        inbvx = 1
+        call db1val(xl,0_ip,tl,2_ip,2_ip,cm(:,1),f,iflag,inbvx,w0,.true.)
+        if (.not. (iflag==0 .and. abs(f/(2.0_wp*xl)-1.0_wp)<1.0e-14_wp)) ok1 = .false.
+        inbvx = 1
+        call db1val(xl,0_ip,tl,2_ip,2_ip,cm,fv,iflag,inbvx,.true.)
+        if (.not. (iflag==0 .and. abs(fv(1)/(2.0_wp*xl)-1.0_wp)<1.0e-14_wp &
+                            .and. abs(fv(2)/xl+1.0_wp)<1.0e-14_wp)) okm = .false.
+    end do
+    call check('far extrapolation: line', ok1)
+    call check('far extrapolation: line, multiple outputs', okm)
+
+    end subroutine test_far_extrapolation
 !*****************************************************************************************
 
     end program bspline_regression_test
