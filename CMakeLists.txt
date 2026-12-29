@@ -62,6 +62,13 @@ set(INSTALL_LIB_DIR "${INSTALL_MOD_DIR}")
 set(ABS_LIB_INSTALL_DIR "\${CMAKE_INSTALL_PREFIX}/${INSTALL_LIB_DIR}")
 set(MODULE_DIR "${CMAKE_BINARY_DIR}/lib")
 
+# if both libraries are built, they can't write their .mod files to the same place
+if(BSPLINE_BUILD_STATIC_LIBS)
+  set(SHARED_MODULE_DIR "${CMAKE_BINARY_DIR}")
+else()
+  set(SHARED_MODULE_DIR "${MODULE_DIR}")
+endif()
+
 if( "${CMAKE_SYSTEM_NAME}" MATCHES "Darwin" )
   set( ENABLE_DYLIBS_USE_RPATH TRUE CACHE BOOL
     "Enable @rpath install name for dylibs" )
@@ -85,7 +92,10 @@ if(BSPLINE_BUILD_SHARED_LIBS)
       PREFIX lib
     endif()
     LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib
-    Fortran_MODULE_DIRECTORY ${CMAKE_BINARY_DIR})
+    Fortran_MODULE_DIRECTORY ${SHARED_MODULE_DIR})
+
+  # so that targets linking to this one can find the .mod files:
+  target_include_directories(${LIB_NAME} PUBLIC $<BUILD_INTERFACE:${SHARED_MODULE_DIR}>)
 
   # install library:
   install( TARGETS ${LIB_NAME}
@@ -105,6 +115,9 @@ if(BSPLINE_BUILD_STATIC_LIBS)
     endif()
     ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib
     Fortran_MODULE_DIRECTORY ${MODULE_DIR})
+
+  # so that targets linking to this one can find the .mod files:
+  target_include_directories(${LIB_NAME}-static PUBLIC $<BUILD_INTERFACE:${MODULE_DIR}>)
 
   # install library:
   install( TARGETS ${LIB_NAME}-static
@@ -144,7 +157,6 @@ if(BSPLINE_BUILD_TESTING)
       add_executable(${prog_name} test/${prog_name}.f90)
       if(BSPLINE_BUILD_STATIC_LIBS)
         target_link_libraries(${prog_name} ${LIB_NAME}-static)
-        target_include_directories(${prog_name} PRIVATE ${MODULE_DIR})
       elseif(BSPLINE_BUILD_SHARED_LIBS)
         target_link_libraries(${prog_name} ${LIB_NAME})
       else()
