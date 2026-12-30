@@ -102,6 +102,18 @@
 
     end function istr
 
+    pure function rtol(dtol, neps) result(t)
+
+    !! tolerance: `dtol`, or `neps*epsilon` if that is larger (for single precision)
+
+    real(wp),intent(in) :: dtol
+    real(wp),intent(in) :: neps
+    real(wp) :: t
+
+    t = max(dtol, neps*epsilon(1.0_wp))
+
+    end function rtol
+
     subroutine make_spline(x, y, k, tx, bcoef)
 
     !! interpolate `y(x)` with the default (not-a-knot) end conditions
@@ -161,7 +173,7 @@
         call make_spline(x, cubic(x), k, tx, bcoef)
         call db1root(tx,15_ip,k,bcoef,0.0_wp,roots,iflag)
         call check('cubic roots k='//istr(k)//': iflag', iflag==0)
-        call check_roots('cubic roots k='//istr(k), roots, [-0.7_wp, 0.3_wp, 1.9_wp], 1.0e-12_wp)
+        call check_roots('cubic roots k='//istr(k), roots, [-0.7_wp, 0.3_wp, 1.9_wp], rtol(1.0e-12_wp,1000.0_wp))
     end do
 
     end subroutine test_cubic_roots
@@ -189,11 +201,11 @@
     do k = 3, 6
         call make_spline(x, x**2, k, tx, bcoef)
         call db1root(tx,9_ip,k,bcoef,2.0_wp,roots,iflag)
-        call check_roots('x**2=2 k='//istr(k), roots, [-sqrt(2.0_wp), sqrt(2.0_wp)], 1.0e-12_wp)
+        call check_roots('x**2=2 k='//istr(k), roots, [-sqrt(2.0_wp), sqrt(2.0_wp)], rtol(1.0e-12_wp,1000.0_wp))
         call db1root(tx,9_ip,k,bcoef,-1.0_wp,roots,iflag)
         call check('x**2=-1 k='//istr(k)//': no roots', iflag==0 .and. size(roots)==0)
         call db1root(tx,9_ip,k,bcoef,4.0_wp,roots,iflag)
-        call check_roots('x**2=4 k='//istr(k)//' (roots at the ends)', roots, [-2.0_wp, 2.0_wp], 1.0e-12_wp)
+        call check_roots('x**2=4 k='//istr(k)//' (roots at the ends)', roots, [-2.0_wp, 2.0_wp], rtol(1.0e-12_wp,1000.0_wp))
     end do
 
     end subroutine test_level
@@ -216,7 +228,7 @@
         call db1root(tx,60_ip,k,bcoef,0.0_wp,roots,iflag)
         call check_roots('sin k='//istr(k), roots, [pi, 2.0_wp*pi, 3.0_wp*pi], 1.0e-4_wp)
         do i = 1, size(roots)
-            call check('sin k='//istr(k)//': s(root)=0', abs(spline_value(tx,bcoef,k,roots(i)))<1.0e-14_wp)
+            call check('sin k='//istr(k)//': s(root)=0', abs(spline_value(tx,bcoef,k,roots(i)))<rtol(1.0e-14_wp,40.0_wp))
         end do
     end do
 
@@ -234,17 +246,17 @@
 
     call make_spline([0.0_wp,1.0_wp,2.0_wp,3.0_wp,4.0_wp], [1.0_wp,-1.0_wp,-3.0_wp,1.0_wp,2.0_wp], 2_ip, tx, bcoef)
     call db1root(tx,5_ip,2_ip,bcoef,0.0_wp,roots,iflag)
-    call check_roots('linear', roots, [0.5_wp, 2.75_wp], 1.0e-14_wp)
+    call check_roots('linear', roots, [0.5_wp, 2.75_wp], rtol(1.0e-14_wp,40.0_wp))
 
     call db1min(tx,5_ip,2_ip,bcoef,0.0_wp,4.0_wp,xmin,fmin,iflag)
-    call check('linear min', iflag==0 .and. xmin==2.0_wp .and. abs(fmin+3.0_wp)<1.0e-14_wp)
+    call check('linear min', iflag==0 .and. xmin==2.0_wp .and. abs(fmin+3.0_wp)<rtol(1.0e-14_wp,40.0_wp))
     call db1max(tx,5_ip,2_ip,bcoef,0.0_wp,4.0_wp,xmax,fmax,iflag)
-    call check('linear max', iflag==0 .and. xmax==4.0_wp .and. abs(fmax-2.0_wp)<1.0e-14_wp)
+    call check('linear max', iflag==0 .and. xmax==4.0_wp .and. abs(fmax-2.0_wp)<rtol(1.0e-14_wp,40.0_wp))
 
     ! the polygon touches the level at a corner (a knot)
     call make_spline([0.0_wp,1.0_wp,2.0_wp,3.0_wp], [0.0_wp,0.3_wp,0.1_wp,0.2_wp], 2_ip, tx, bcoef)
     call db1root(tx,4_ip,2_ip,bcoef,0.3_wp,roots,iflag)
-    call check_roots('linear corner', roots, [1.0_wp], 1.0e-14_wp)
+    call check_roots('linear corner', roots, [1.0_wp], rtol(1.0e-14_wp,40.0_wp))
 
     end subroutine test_linear
 
@@ -266,13 +278,13 @@
         ! double root at 1.3, simple root at 3
         call make_spline(x, (x-1.3_wp)**2*(x-3.0_wp), k, tx, bcoef)
         call db1root(tx,11_ip,k,bcoef,0.0_wp,roots,iflag)
-        call check_roots('double root k='//istr(k), roots, [1.3_wp, 3.0_wp], 1.0e-12_wp)
+        call check_roots('double root k='//istr(k), roots, [1.3_wp, 3.0_wp], rtol(1.0e-12_wp,1000.0_wp))
 
         ! triple root at 1.3 (conditioning limits the accuracy to about eps**(1/3))
         call make_spline(x, (x-1.3_wp)**3, k, tx, bcoef)
         call db1root(tx,11_ip,k,bcoef,0.0_wp,roots,iflag)
         call check('triple root k='//istr(k)//': found', size(roots)>=1)
-        if (size(roots)>=1) call check('triple root k='//istr(k)//': values', all(abs(roots-1.3_wp)<1.0e-4_wp))
+        if (size(roots)>=1) call check('triple root k='//istr(k)//': values', all(abs(roots-1.3_wp)<max(1.0e-4_wp,10.0_wp*epsilon(1.0_wp)**(1.0_wp/3.0_wp))))
     end do
 
     ! a touching root at a level a /= 0 must be accurate to about eps
@@ -282,7 +294,7 @@
             c = centers(i)
             call make_spline(x, (x-c)**2*(1.0_wp+0.1_wp*x) + 0.25_wp, k, tx, bcoef)
             call db1root(tx,11_ip,k,bcoef,0.25_wp,roots,iflag)
-            call check_roots('touching root k='//istr(k)//' c='//istr(i), roots, [c], 1.0e-12_wp)
+            call check_roots('touching root k='//istr(k)//' c='//istr(i), roots, [c], rtol(1.0e-12_wp,1000.0_wp))
         end do
     end do
 
@@ -303,17 +315,17 @@
     do k = 2, 6
         call make_spline(x, x-4.0_wp, k, tx, bcoef)
         call db1root(tx,9_ip,k,bcoef,0.0_wp,roots,iflag)
-        call check_roots('root at knot k='//istr(k), roots, [4.0_wp], 1.0e-13_wp)
+        call check_roots('root at knot k='//istr(k), roots, [4.0_wp], rtol(1.0e-13_wp,400.0_wp))
 
         call make_spline(x, x*(x-8.0_wp)*(x-3.0_wp)/10.0_wp, k, tx, bcoef)
         call db1root(tx,9_ip,k,bcoef,0.0_wp,roots,iflag)
         if (k>=4) then
-            call check_roots('roots at ends k='//istr(k), roots, [0.0_wp, 3.0_wp, 8.0_wp], 1.0e-12_wp)
+            call check_roots('roots at ends k='//istr(k), roots, [0.0_wp, 3.0_wp, 8.0_wp], rtol(1.0e-12_wp,1000.0_wp))
         else
             ! not reproduced exactly, but the end roots are at data points
             call check('roots at ends k='//istr(k), size(roots)==3)
             if (size(roots)==3) call check('roots at ends k='//istr(k)//': values', &
-                abs(roots(1))<1.0e-13_wp .and. abs(roots(3)-8.0_wp)<1.0e-13_wp)
+                abs(roots(1))<rtol(1.0e-13_wp,400.0_wp) .and. abs(roots(3)-8.0_wp)<rtol(1.0e-13_wp,400.0_wp))
         end if
     end do
 
@@ -335,10 +347,10 @@
     call check('flat: iflag=4004', iflag==4004)
     call check('flat: only the ends of the flat segment', all(roots==1.0_wp .or. roots==3.0_wp))
     call db1root(tx,5_ip,2_ip,bcoef,0.5_wp,roots,iflag)
-    call check_roots('flat: below', roots, [0.5_wp], 1.0e-14_wp)
+    call check_roots('flat: below', roots, [0.5_wp], rtol(1.0e-14_wp,40.0_wp))
     call check('flat: below iflag', iflag==0)
     call db1root(tx,5_ip,2_ip,bcoef,1.5_wp,roots,iflag)
-    call check_roots('flat: above', roots, [3.5_wp], 1.0e-14_wp)
+    call check_roots('flat: above', roots, [3.5_wp], rtol(1.0e-14_wp,40.0_wp))
 
     ! constant cubic spline
     call make_spline(linspace(0.0_wp,1.0_wp,6_ip), [(2.0_wp, iflag=1,6)], 4_ip, tc, bc)
@@ -374,15 +386,15 @@
 
         ! on [-0.6,1.8] the extrema are the critical points
         call db1min(tx,15_ip,k,bcoef,-0.6_wp,1.8_wp,xmin,fmin,iflag)
-        call check('cubic min k='//istr(k), iflag==0 .and. abs(xmin-xc2)<1.0e-10_wp .and. &
-                                             abs(fmin-cubic(xc2))<1.0e-13_wp)
+        call check('cubic min k='//istr(k), iflag==0 .and. abs(xmin-xc2)<rtol(1.0e-10_wp,1000.0_wp) .and. &
+                                             abs(fmin-cubic(xc2))<rtol(1.0e-13_wp,400.0_wp))
         call db1max(tx,15_ip,k,bcoef,-0.6_wp,1.8_wp,xmax,fmax,iflag)
-        call check('cubic max k='//istr(k), iflag==0 .and. abs(xmax-xc1)<1.0e-10_wp .and. &
-                                             abs(fmax-cubic(xc1))<1.0e-13_wp)
+        call check('cubic max k='//istr(k), iflag==0 .and. abs(xmax-xc1)<rtol(1.0e-10_wp,1000.0_wp) .and. &
+                                             abs(fmax-cubic(xc1))<rtol(1.0e-13_wp,400.0_wp))
 
         ! on the whole domain the minimum is still interior, but the maximum is at the end
         call db1min(tx,15_ip,k,bcoef,-1.0_wp,2.5_wp,xmin,fmin,iflag)
-        call check('cubic min (domain) k='//istr(k), iflag==0 .and. abs(xmin-xc2)<1.0e-10_wp)
+        call check('cubic min (domain) k='//istr(k), iflag==0 .and. abs(xmin-xc2)<rtol(1.0e-10_wp,1000.0_wp))
         call db1min(tx,15_ip,k,bcoef,-1.0_wp,0.0_wp,xmin,fmin,iflag)
         call check('cubic min (end) k='//istr(k), iflag==0 .and. xmin==-1.0_wp)
         call db1max(tx,15_ip,k,bcoef,2.5_wp,-1.0_wp,xmax,fmax,iflag)  ! reversed limits
@@ -418,8 +430,8 @@
             smin = min(smin,f)
             smax = max(smax,f)
         end do
-        call check('sin min k='//istr(k), fmin<=smin+1.0e-15_wp .and. abs(xmin-1.5_wp*pi)<1.0e-3_wp)
-        call check('sin max k='//istr(k), fmax>=smax-1.0e-15_wp .and. abs(xmax-0.5_wp*pi)<1.0e-3_wp)
+        call check('sin min k='//istr(k), fmin<=smin+rtol(1.0e-15_wp,4.0_wp) .and. abs(xmin-1.5_wp*pi)<1.0e-3_wp)
+        call check('sin max k='//istr(k), fmax>=smax-rtol(1.0e-15_wp,4.0_wp) .and. abs(xmax-0.5_wp*pi)<1.0e-3_wp)
         call check('sin min value k='//istr(k), abs(fmin-spline_value(tx,bcoef,k,xmin))==0.0_wp)
     end do
 
@@ -437,6 +449,10 @@
 
     integer(ip),parameter :: n = 20
     integer(ip),parameter :: nsamp = 4001
+    logical,parameter :: single = epsilon(1.0_wp)>1.0e-10_wp !! if using single precision
+    real(wp),parameter :: dx = merge(1.0e5_wp*epsilon(1.0_wp),0.0_wp,single) !! for single precision, a root near an
+                                                                             !! extremum can be this far outside
+                                                                             !! the samples that bracket it
 
     real(wp),dimension(:),allocatable :: tx, bcoef, roots
     real(wp),dimension(nsamp) :: xs, fs
@@ -476,12 +492,12 @@
             call db1root(tx,n,k,bcoef,a,roots,iflag)
             if (iflag/=0) nbad = nbad + 1
             if (mod(itrial,2)==0) then
-                if (.not. any(abs(roots-tx(l))<1.0e-12_wp*tx(l))) nmissed = nmissed + 1
+                if (.not. any(abs(roots-tx(l))<max(1.0e-12_wp*tx(l),dx))) nmissed = nmissed + 1
             end if
 
             ! every root returned is a root
             do i = 1, size(roots)
-                if (abs(spline_value(tx,bcoef,k,roots(i))-a)>1.0e-12_wp*scale) nbad = nbad + 1
+                if (abs(spline_value(tx,bcoef,k,roots(i))-a)>rtol(1.0e-12_wp,1000.0_wp)*scale) nbad = nbad + 1
             end do
 
             ! every sign change in a dense sampling is found
@@ -492,21 +508,21 @@
             end do
             do i = 1, nsamp-1
                 if (fs(i)*fs(i+1)<0.0_wp) then
-                    if (.not. any(roots>=xs(i) .and. roots<=xs(i+1))) nmissed = nmissed + 1
+                    if (.not. any(roots>=xs(i)-dx .and. roots<=xs(i+1)+dx)) nmissed = nmissed + 1
                 end if
             end do
 
             ! the extrema are at least as good as every sample
             call db1min(tx,n,k,bcoef,tx(k),tx(n+1),xmin,fmin,iflag)
-            if (iflag/=0 .or. fmin>minval(fs)+a+1.0e-14_wp) nbad = nbad + 1
+            if (iflag/=0 .or. fmin>minval(fs)+a+rtol(1.0e-14_wp,40.0_wp)) nbad = nbad + 1
             call db1max(tx,n,k,bcoef,tx(k),tx(n+1),xmax,fmax,iflag)
-            if (iflag/=0 .or. fmax<maxval(fs)+a-1.0e-14_wp) nbad = nbad + 1
+            if (iflag/=0 .or. fmax<maxval(fs)+a-rtol(1.0e-14_wp,40.0_wp)) nbad = nbad + 1
 
             ! a random interior point is a root of s(x)=s(xr)
             call random_number(xr)
             xr = tx(k) + xr*(tx(n+1)-tx(k))
             call db1root(tx,n,k,bcoef,spline_value(tx,bcoef,k,xr),roots,iflag)
-            if (.not. any(abs(roots-xr)<1.0e-9_wp)) nbad = nbad + 1
+            if (.not. any(abs(roots-xr)<rtol(1.0e-9_wp,1.0e5_wp))) nbad = nbad + 1
 
             deallocate(tx, bcoef)
         end do
@@ -563,12 +579,12 @@
     call check('oo inverse: iflag', iflag==0 .and. s%status_ok())
     call check('oo inverse: value', abs(xr-1.0_wp)<1.0e-6_wp)
     call s%evaluate(xr, 0_ip, f, iflag)
-    call check('oo inverse: s(x)=y', abs(f-exp(1.0_wp))<1.0e-14_wp)
+    call check('oo inverse: s(x)=y', abs(f-exp(1.0_wp))<rtol(1.0e-14_wp,40.0_wp))
     call s%inverse(100.0_wp, xr, iflag)
     call check('oo inverse: no solution returns 4005', iflag==4005 .and. .not. s%status_ok())
 
     call s%minimum(xmin, fmin, iflag)
-    call check('oo minimum (domain)', iflag==0 .and. xmin==0.0_wp .and. abs(fmin-1.0_wp)<1.0e-14_wp)
+    call check('oo minimum (domain)', iflag==0 .and. xmin==0.0_wp .and. abs(fmin-1.0_wp)<rtol(1.0e-14_wp,40.0_wp))
     call s%maximum(xmax, fmax, iflag, xa=0.5_wp, xb=1.5_wp)
     call check('oo maximum (interval)', iflag==0 .and. xmax==1.5_wp)
 
@@ -598,7 +614,9 @@
     subroutine test_review_cases()
 
     real(wp),dimension(:),allocatable :: roots
-    real(wp) :: z, xmin, fmin, xmax, fmax
+    real(wp),parameter :: small = tiny(1.0_wp)**0.65_wp !! about 1e-200 for double precision (underflows when squared)
+    real(wp),parameter :: large = huge(1.0_wp)**0.65_wp !! about 1e200 for double precision (overflows when squared)
+    real(wp) :: z, h, xmin, fmin, xmax, fmax
     integer(ip) :: iflag
 
     ! the left end of a flat region is a root, even if the spline reaches
@@ -625,34 +643,35 @@
     call check('discontinuous quadratic: left limit is not a root', size(roots)==0)
 
     ! narrow domain far from zero: the roots z+2 and z+6 are distinct
-    z = 1.0e16_wp
+    z = 2.25_wp/epsilon(1.0_wp)  ! 1e16 for double precision (where the spacing is 2)
     call db1root([z,z,z+4,z+8,z+8], 3_ip, 2_ip, [1,-1,1]*1.0_wp, 0.0_wp, roots, iflag)
     call check_roots('narrow domain far from zero', roots, [z+2.0_wp, z+6.0_wp], 0.0_wp)
     z = 1.0e6_wp
-    call db1root([z,z,z+1.0e-9_wp,z+2.0e-9_wp,z+2.0e-9_wp], 3_ip, 2_ip, [1,-1,1]*1.0_wp, 0.0_wp, roots, iflag)
+    h = 8.0_wp*spacing(z)  ! about 1e-9 for double precision
+    call db1root([z,z,z+h,z+2.0_wp*h,z+2.0_wp*h], 3_ip, 2_ip, [1,-1,1]*1.0_wp, 0.0_wp, roots, iflag)
     call check('narrow domain far from zero (2): two roots', size(roots)==2)
 
-    ! tiny coefficients: 1e-200*(x-0.25)*(x-0.75) on [0,1] (Bernstein form)
-    call db1root([0,0,0,1,1,1]*1.0_wp, 3_ip, 3_ip, 1.0e-200_wp*[0.1875_wp,-0.3125_wp,0.1875_wp], &
+    ! tiny coefficients: small*(x-0.25)*(x-0.75) on [0,1] (Bernstein form)
+    call db1root([0,0,0,1,1,1]*1.0_wp, 3_ip, 3_ip, small*[0.1875_wp,-0.3125_wp,0.1875_wp], &
                  0.0_wp, roots, iflag)
-    call check_roots('tiny quadratic', roots, [0.25_wp, 0.75_wp], 1.0e-15_wp)
+    call check_roots('tiny quadratic', roots, [0.25_wp, 0.75_wp], rtol(1.0e-15_wp,4.0_wp))
     ! huge coefficients
-    call db1root([0,0,0,1,1,1]*1.0_wp, 3_ip, 3_ip, 1.0e200_wp*[0.1875_wp,-0.3125_wp,0.1875_wp], &
+    call db1root([0,0,0,1,1,1]*1.0_wp, 3_ip, 3_ip, large*[0.1875_wp,-0.3125_wp,0.1875_wp], &
                  0.0_wp, roots, iflag)
-    call check_roots('huge quadratic', roots, [0.25_wp, 0.75_wp], 1.0e-15_wp)
-    ! extrema of a tiny cubic (quadratic derivative): Bernstein [0,1,-1,0]*1e-200,
-    ! minimum -sqrt(3)/6*1e-200 at (3+sqrt(3))/6, maximum at (3-sqrt(3))/6
-    call db1min([0,0,0,0,1,1,1,1]*1.0_wp, 4_ip, 4_ip, 1.0e-200_wp*[0,1,-1,0], 0.0_wp, 1.0_wp, xmin, fmin, iflag)
-    call check('tiny cubic minimum', iflag==0 .and. abs(xmin-(3.0_wp+sqrt(3.0_wp))/6.0_wp)<1.0e-14_wp .and. &
-               abs(fmin/1.0e-200_wp+sqrt(3.0_wp)/6.0_wp)<1.0e-14_wp)
-    call db1max([0,0,0,0,1,1,1,1]*1.0_wp, 4_ip, 4_ip, 1.0e-200_wp*[0,1,-1,0], 0.0_wp, 1.0_wp, xmax, fmax, iflag)
-    call check('tiny cubic maximum', iflag==0 .and. abs(xmax-(3.0_wp-sqrt(3.0_wp))/6.0_wp)<1.0e-14_wp .and. &
-               abs(fmax/1.0e-200_wp-sqrt(3.0_wp)/6.0_wp)<1.0e-14_wp)
+    call check_roots('huge quadratic', roots, [0.25_wp, 0.75_wp], rtol(1.0e-15_wp,4.0_wp))
+    ! extrema of a tiny cubic (quadratic derivative): Bernstein [0,1,-1,0]*small,
+    ! minimum -sqrt(3)/6*small at (3+sqrt(3))/6, maximum at (3-sqrt(3))/6
+    call db1min([0,0,0,0,1,1,1,1]*1.0_wp, 4_ip, 4_ip, small*[0,1,-1,0], 0.0_wp, 1.0_wp, xmin, fmin, iflag)
+    call check('tiny cubic minimum', iflag==0 .and. abs(xmin-(3.0_wp+sqrt(3.0_wp))/6.0_wp)<rtol(1.0e-14_wp,40.0_wp) .and. &
+               abs(fmin/small+sqrt(3.0_wp)/6.0_wp)<rtol(1.0e-14_wp,40.0_wp))
+    call db1max([0,0,0,0,1,1,1,1]*1.0_wp, 4_ip, 4_ip, small*[0,1,-1,0], 0.0_wp, 1.0_wp, xmax, fmax, iflag)
+    call check('tiny cubic maximum', iflag==0 .and. abs(xmax-(3.0_wp-sqrt(3.0_wp))/6.0_wp)<rtol(1.0e-14_wp,40.0_wp) .and. &
+               abs(fmax/small-sqrt(3.0_wp)/6.0_wp)<rtol(1.0e-14_wp,40.0_wp))
 
     ! double root at 1/3 and simple root at 0.75: no extra root near 1/3
     ! (Bernstein coefficients [-9,13,-16,12] are 108*(x-1/3)**2*(x-3/4) on [0,1])
     call db1root([0,0,0,0,1,1,1,1]*1.0_wp, 4_ip, 4_ip, [-9,13,-16,12]*1.0_wp, 0.0_wp, roots, iflag)
-    call check_roots('double and simple root', roots, [1.0_wp/3.0_wp, 0.75_wp], 1.0e-14_wp)
+    call check_roots('double and simple root', roots, [1.0_wp/3.0_wp, 0.75_wp], rtol(1.0e-14_wp,40.0_wp))
 
     end subroutine test_review_cases
 
@@ -663,6 +682,8 @@
     subroutine test_review_cases_2()
 
     real(wp),dimension(:),allocatable :: roots
+    real(wp),parameter :: big = 0.55_wp*huge(1.0_wp)   !! about 1e308 for double precision
+    real(wp),parameter :: scl = 1.0e-8_wp*huge(1.0_wp) !! about 1e300 for double precision
     real(wp) :: xmin, fmin, xmax, fmax, xref, fref
     integer(ip) :: iflag
 
@@ -687,21 +708,21 @@
     ! overflowed. The minimum is the same as for the unscaled spline.
     call db1min([0,0,0,0,1,1,1,1]*1.0_wp, 4_ip, 4_ip, [1.0_wp,-0.2_wp,-0.6_wp,1.0_wp], &
                 0.0_wp, 1.0_wp, xref, fref, iflag)
-    call db1min([0,0,0,0,1,1,1,1]*1.0e-10_wp, 4_ip, 4_ip, [1.0_wp,-0.2_wp,-0.6_wp,1.0_wp]*1.0e300_wp, &
+    call db1min([0,0,0,0,1,1,1,1]*1.0e-10_wp, 4_ip, 4_ip, [1.0_wp,-0.2_wp,-0.6_wp,1.0_wp]*scl, &
                 0.0_wp, 1.0e-10_wp, xmin, fmin, iflag)
     call check('scaled minimum: iflag', iflag==0)
-    call check('scaled minimum: location', abs(xmin-xref*1.0e-10_wp)<=1.0e-12_wp*1.0e-10_wp)
-    call check('scaled minimum: value', abs(fmin-fref*1.0e300_wp)<=1.0e-12_wp*abs(fref)*1.0e300_wp)
+    call check('scaled minimum: location', abs(xmin-xref*1.0e-10_wp)<=rtol(1.0e-12_wp,1000.0_wp)*1.0e-10_wp)
+    call check('scaled minimum: value', abs(fmin-fref*scl)<=rtol(1.0e-12_wp,1000.0_wp)*abs(fref)*scl)
 
-    ! coefficients near the largest double: the derivative scale factor overflowed
-    call db1min([0,0,0,1,1,1]*1.0_wp, 3_ip, 3_ip, [1.0e308_wp,9.0e307_wp,1.0e308_wp], &
+    ! coefficients near the largest real: the derivative scale factor overflowed
+    call db1min([0,0,0,1,1,1]*1.0_wp, 3_ip, 3_ip, [1.0_wp,0.9_wp,1.0_wp]*big, &
                 0.0_wp, 1.0_wp, xmin, fmin, iflag)
-    call check('huge coefficients minimum', iflag==0 .and. abs(xmin-0.5_wp)<1.0e-14_wp .and. &
-               abs(fmin/9.5e307_wp-1.0_wp)<1.0e-14_wp)
+    call check('huge coefficients minimum', iflag==0 .and. abs(xmin-0.5_wp)<rtol(1.0e-14_wp,40.0_wp) .and. &
+               abs(fmin/(0.95_wp*big)-1.0_wp)<rtol(1.0e-14_wp,40.0_wp))
 
     ! a domain wider than huge(): the duplicate tolerance overflowed
-    call db1root([-1,-1,0,1,1]*1.0e308_wp, 3_ip, 2_ip, [1,-1,1]*1.0_wp, 0.0_wp, roots, iflag)
-    call check_roots('domain wider than huge()', roots, [-0.5e308_wp, 0.5e308_wp], 1.0e294_wp)
+    call db1root([-1,-1,0,1,1]*big, 3_ip, 2_ip, [1,-1,1]*1.0_wp, 0.0_wp, roots, iflag)
+    call check_roots('domain wider than huge()', roots, [-0.5_wp, 0.5_wp]*big, rtol(1.0e-14_wp,40.0_wp)*big)
 
     end subroutine test_review_cases_2
 

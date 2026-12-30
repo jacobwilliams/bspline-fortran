@@ -25,15 +25,13 @@ elseif(${BSPLINE_REAL_KIND} MATCHES "REAL128")
   add_definitions(-DREAL128)
 endif()
 SET(BSPLINE_INT_KIND "INT32" CACHE STRING "Integer kind parameter")
-SET_PROPERTY(CACHE BSPLINE_INT_KIND PROPERTY STRINGS INT8 INT16 INT32 INT64)
-if(${BSPLINE_INT_KIND} MATCHES "INT8")
-  add_definitions(-DINT8)
-elseif(${BSPLINE_INT_KIND} MATCHES "INT16")
-  add_definitions(-DINT16)
-elseif(${BSPLINE_INT_KIND} MATCHES "INT32")
+SET_PROPERTY(CACHE BSPLINE_INT_KIND PROPERTY STRINGS INT32 INT64)
+if(${BSPLINE_INT_KIND} MATCHES "INT32")
   add_definitions(-DINT32)
 elseif(${BSPLINE_INT_KIND} MATCHES "INT64")
   add_definitions(-DINT64)
+else()
+  message(FATAL_ERROR "Invalid BSPLINE_INT_KIND: ${BSPLINE_INT_KIND}. It must be INT32 or INT64.")
 endif()
 
 # Use MSVS folders to organize projects on windows
@@ -133,19 +131,24 @@ if(MSVC_IDE)
 endif()
 
 if(BSPLINE_BUILD_TESTING)
-  # Add ctest commands, to build all test programs (that do not depend on pyplot_module)
+  # Add ctest commands, to build all test programs (that do not depend on pyplot_module or polyroots_module)
   # Thus, tests can all be run with `make test`
   enable_testing()
   foreach(prog_name
           # bspline_extrap_test
           bspline_bcs_test
           bspline_control_points_test
+          bspline_defc_high_order_test
           bspline_defc_rows_test
           bspline_dfc_constraints_test
           bspline_parametric_curve_test
           bspline_multi_output_test
+          bspline_regression_test
+          # bspline_roots_polyroots_test
+          bspline_roots_test
           bspline_test_2
           bspline_test
+          dbint4_order_test
           # dbint4_test
           # knot_tests
           # speed_test

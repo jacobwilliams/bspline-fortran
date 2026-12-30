@@ -203,8 +203,6 @@ Preprocessor flag | Kind  | Number of bytes
 
 Preprocessor flag | Kind  | Number of bytes
 ----------------- | ----- | ---------------
-`INT8`  | `integer(kind=int8)`  | 1
-`INT16`  | `integer(kind=int16)`  | 2
 `INT32` | `integer(kind=int32)` | 4
 `INT64` | `integer(kind=int64)` | 8
 
