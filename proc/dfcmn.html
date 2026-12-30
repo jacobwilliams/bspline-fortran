@@ -1,0 +1,1810 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="BSPLINE-FORTRAN -- Multidimensional B-Spline Interpolation of Data on a Regular Grid">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>dfcmn &ndash; bspline-fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">bspline-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>dfcmn
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 2.4% of total for procedures.">235 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/bspline_defc_module.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/bspline_defc_module.f90.html'>bspline_defc_module.F90</a></li>
+                <li class="breadcrumb-item"><a href='../module/bspline_defc_module.html'>bspline_defc_module</a></li>
+            <li class="breadcrumb-item active" aria-current="page">dfcmn</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/dfcmn.html#src">dfcmn</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>private  subroutine dfcmn(ndata, xdata, ydata, sddata, nord, nbkpt, bkptin, nconst, xconst, yconst, nderiv, mode, coeff, bf, xtemp, ptemp, bkpt, g, mdg, w, mdw, work, iwork)  
+</h2>
+    
+
+    <p>This is a companion subprogram to <a href="../proc/dfc.html">dfc</a>.
+  The documentation for <a href="../proc/dfc.html">dfc</a> has complete usage instructions.</p>
+<h3>Revision history</h3>
+<ul>
+<li>780801  DATE WRITTEN</li>
+<li>890531  Changed all specific intrinsics to generic.  (WRB)</li>
+<li>890618  Completely restructured and extensively revised (WRB &amp; RWC)</li>
+<li>891214  Prologue converted to Version 4.0 format.  (BAB)</li>
+<li>900315  CALLs to XERROR changed to CALLs to XERMSG.  (THJ)</li>
+<li>900328  Added TYPE section.  (WRB)</li>
+<li>900510  Convert XERRWV calls to XERMSG calls.  (RWC)</li>
+<li>900604  DP version created from SP version.  (RWC)</li>
+</ul>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndata~2"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ndata</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xdata~2"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xdata</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ydata~2"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ydata</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sddata~2"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>sddata</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nord~2"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nord</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nbkpt"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nbkpt</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bkptin"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bkptin</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nconst~2"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nconst</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xconst~2"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xconst</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-yconst~2"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>yconst</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nderiv~2"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nderiv</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mode~2"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>mode</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coeff~2"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>coeff</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bf"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bf</strong>(nord,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xtemp"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xtemp</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ptemp"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ptemp</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bkpt"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>bkpt</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-g~4"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>g</strong>(mdg,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mdg~3"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>mdg</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w~4"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>w</strong>(mdw,*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mdw~3"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>mdw</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-work"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>work</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iwork"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iwork</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~dfcmn~~CallsGraph Pages: 1 -->
+<svg id="procdfcmnCallsGraph" width="641pt" height="1004pt"
+ viewBox="0.00 0.00 641.00 1004.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~dfcmn~~CallsGraph" class="graph" transform="scale(0.781927 0.781927) rotate(0) translate(4 1280.21)">
+<title>proc~~dfcmn~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1280.21 815.77,-1280.21 815.77,4 -4,4"/>
+<!-- proc~dfcmn -->
+<g id="proc~~dfcmn~~CallsGraph_node1" class="node">
+<title>proc~dfcmn</title>
+<polygon fill="none" stroke="black" points="54,-1136.27 0,-1136.27 0,-1112 54,-1112 54,-1136.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-1120.54" font-family="Helvetica,sans-Serif" font-size="10.50">dfcmn</text>
+</g>
+<!-- proc~daxpy -->
+<g id="proc~~dfcmn~~CallsGraph_node2" class="node">
+<title>proc~daxpy</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node2"><a xlink:href="../proc/daxpy.html" xlink:title="daxpy">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-947.27 757.77,-947.27 757.77,-923 811.77,-923 811.77,-947.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-931.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">daxpy</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~daxpy -->
+<g id="proc~~dfcmn~~CallsGraph_edge1" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M54.39,-1135.94C106.61,-1158.19 227.32,-1204.13 333.77,-1204.13 333.77,-1204.13 333.77,-1204.13 605.77,-1204.13 675.61,-1204.13 682.51,-1155.9 721.77,-1098.13 752.24,-1053.31 770.41,-991.47 778.59,-958.33"/>
+<polygon fill="#000000" stroke="#000000" points="781.9,-959.51 780.8,-948.98 775.09,-957.9 781.9,-959.51"/>
+</g>
+<!-- proc~dbndac -->
+<g id="proc~~dfcmn~~CallsGraph_node3" class="node">
+<title>proc~dbndac</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node3"><a xlink:href="../proc/dbndac.html" xlink:title="dbndac">
+<polygon fill="#d9534f" stroke="#d9534f" points="451.77,-1062.27 397.77,-1062.27 397.77,-1038 451.77,-1038 451.77,-1062.27"/>
+<text xml:space="preserve" text-anchor="middle" x="424.77" y="-1046.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbndac</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dbndac -->
+<g id="proc~~dfcmn~~CallsGraph_edge2" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dbndac</title>
+<path fill="none" stroke="#000000" d="M54.41,-1119.3C110.85,-1108.95 247.41,-1083.82 361.77,-1062.13 369.75,-1060.62 378.3,-1058.98 386.43,-1057.41"/>
+<polygon fill="#000000" stroke="#000000" points="386.89,-1060.88 396.05,-1055.55 385.56,-1054.01 386.89,-1060.88"/>
+</g>
+<!-- proc~dbndsl -->
+<g id="proc~~dfcmn~~CallsGraph_node4" class="node">
+<title>proc~dbndsl</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node4"><a xlink:href="../proc/dbndsl.html" xlink:title="dbndsl">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-1214.27 90,-1214.27 90,-1190 144,-1190 144,-1214.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1198.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbndsl</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dbndsl -->
+<g id="proc~~dfcmn~~CallsGraph_edge3" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dbndsl</title>
+<path fill="none" stroke="#000000" d="M42.14,-1136.67C55.99,-1148.95 77.33,-1167.86 93.52,-1182.21"/>
+<polygon fill="#000000" stroke="#000000" points="90.96,-1184.62 100.76,-1188.63 95.6,-1179.38 90.96,-1184.62"/>
+</g>
+<!-- proc~dcopy -->
+<g id="proc~~dfcmn~~CallsGraph_node5" class="node">
+<title>proc~dcopy</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node5"><a xlink:href="../proc/dcopy.html" xlink:title="dcopy">
+<polygon fill="#d9534f" stroke="#d9534f" points="721.77,-350.27 667.77,-350.27 667.77,-326 721.77,-326 721.77,-350.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-334.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dcopy</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dcopy -->
+<g id="proc~~dfcmn~~CallsGraph_edge4" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M28.4,-1111.72C31.71,-1017.8 57.44,-419.35 180,-299.13 294.91,-186.42 382.09,-261.81 541.77,-282.13 582.15,-287.28 593.88,-284.26 631.77,-299.13 644.55,-304.15 657.57,-311.87 668.37,-319.12"/>
+<polygon fill="#000000" stroke="#000000" points="666.14,-321.84 676.34,-324.7 670.15,-316.1 666.14,-321.84"/>
+</g>
+<!-- proc~dfspvd -->
+<g id="proc~~dfcmn~~CallsGraph_node6" class="node">
+<title>proc~dfspvd</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node6"><a xlink:href="../proc/dfspvd.html" xlink:title="dfspvd">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-1256.27 90,-1256.27 90,-1232 144,-1232 144,-1256.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1240.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfspvd</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dfspvd -->
+<g id="proc~~dfcmn~~CallsGraph_edge5" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dfspvd</title>
+<path fill="none" stroke="#000000" d="M34.08,-1136.6C44.04,-1156.29 65.24,-1195.22 90,-1223.13 90.16,-1223.32 90.33,-1223.5 90.5,-1223.69"/>
+<polygon fill="#000000" stroke="#000000" points="88.02,-1226.16 97.67,-1230.52 92.85,-1221.09 88.02,-1226.16"/>
+</g>
+<!-- proc~dfspvn -->
+<g id="proc~~dfcmn~~CallsGraph_node7" class="node">
+<title>proc~dfspvn</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node7"><a xlink:href="../proc/dfspvn.html" xlink:title="dfspvn">
+<polygon fill="#d9534f" stroke="#d9534f" points="252.88,-1256.27 198.88,-1256.27 198.88,-1232 252.88,-1232 252.88,-1256.27"/>
+<text xml:space="preserve" text-anchor="middle" x="225.88" y="-1240.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfspvn</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dfspvn -->
+<g id="proc~~dfcmn~~CallsGraph_edge6" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dfspvn</title>
+<path fill="none" stroke="#000000" d="M29.07,-1136.37C32.31,-1164.89 44.77,-1235.61 90,-1265.13 120.18,-1284.83 162.1,-1273.72 191.17,-1261.45"/>
+<polygon fill="#000000" stroke="#000000" points="192.56,-1264.66 200.24,-1257.37 189.69,-1258.27 192.56,-1264.66"/>
+</g>
+<!-- proc~dlsei -->
+<g id="proc~~dfcmn~~CallsGraph_node8" class="node">
+<title>proc~dlsei</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node8"><a xlink:href="../proc/dlsei.html" xlink:title="dlsei">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-908.27 90,-908.27 90,-884 144,-884 144,-908.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-892.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlsei</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dlsei -->
+<g id="proc~~dfcmn~~CallsGraph_edge7" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dlsei</title>
+<path fill="none" stroke="#000000" d="M32.86,-1111.55C47.07,-1074.73 88.74,-966.77 107.12,-919.15"/>
+<polygon fill="#000000" stroke="#000000" points="110.28,-920.68 110.61,-910.09 103.75,-918.16 110.28,-920.68"/>
+</g>
+<!-- proc~dscal -->
+<g id="proc~~dfcmn~~CallsGraph_node9" class="node">
+<title>proc~dscal</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node9"><a xlink:href="../proc/dscal.html" xlink:title="dscal">
+<polygon fill="#d9534f" stroke="#d9534f" points="721.77,-303.27 667.77,-303.27 667.77,-279 721.77,-279 721.77,-303.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-287.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dscal</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dscal -->
+<g id="proc~~dfcmn~~CallsGraph_edge8" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M27.99,-1111.78C28.06,-1024.21 30.96,-496.75 90,-350.13 141.39,-222.51 181.04,-183.68 307.77,-130.13 381.75,-98.88 407.53,-117.69 487.77,-114.13 552.74,-111.25 583.36,-96.71 631.77,-140.13 669.55,-174.03 684.82,-234.42 690.58,-267.63"/>
+<polygon fill="#000000" stroke="#000000" points="687.1,-268.08 692.11,-277.42 694.02,-267 687.1,-268.08"/>
+</g>
+<!-- proc~dsort -->
+<g id="proc~~dfcmn~~CallsGraph_node10" class="node">
+<title>proc~dsort</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node10"><a xlink:href="../proc/dsort.html" xlink:title="dsort">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-24.27 90,-24.27 90,0 144,0 144,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dsort</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dsort -->
+<g id="proc~~dfcmn~~CallsGraph_edge9" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dsort</title>
+<path fill="none" stroke="#000000" d="M28.17,-1111.77C29.83,-998.37 43.86,-141.11 90,-38.13 90.77,-36.41 91.71,-34.74 92.77,-33.13"/>
+<polygon fill="#000000" stroke="#000000" points="95.13,-35.77 98.83,-25.84 89.75,-31.29 95.13,-35.77"/>
+</g>
+<!-- proc~dh12 -->
+<g id="proc~~dfcmn~~CallsGraph_node13" class="node">
+<title>proc~dh12</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node13"><a xlink:href="../proc/dh12.html" xlink:title="dh12">
+<polygon fill="#d9534f" stroke="#d9534f" points="721.77,-947.27 667.77,-947.27 667.77,-923 721.77,-923 721.77,-947.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-931.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dh12</text>
+</a>
+</g>
+</g>
+<!-- proc~dbndac&#45;&gt;proc~dh12 -->
+<g id="proc~~dfcmn~~CallsGraph_edge10" class="edge">
+<title>proc~dbndac&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M452.06,-1054.03C493.51,-1058.79 575.16,-1062.42 631.77,-1028.13 658.2,-1012.13 675.74,-980.05 685.22,-958.09"/>
+<polygon fill="#000000" stroke="#000000" points="688.37,-959.65 688.88,-949.07 681.88,-957.02 688.37,-959.65"/>
+</g>
+<!-- proc~dfspvd&#45;&gt;proc~dfspvn -->
+<g id="proc~~dfcmn~~CallsGraph_edge11" class="edge">
+<title>proc~dfspvd&#45;&gt;proc~dfspvn</title>
+<path fill="none" stroke="#000000" d="M144.42,-1244.13C157.27,-1244.13 172.94,-1244.13 187.03,-1244.13"/>
+<polygon fill="#000000" stroke="#000000" points="186.88,-1247.64 196.88,-1244.14 186.88,-1240.64 186.88,-1247.64"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~daxpy -->
+<g id="proc~~dfcmn~~CallsGraph_edge13" class="edge">
+<title>proc~dlsei&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M125.74,-908.61C156.72,-956.8 277.17,-1128.13 423.77,-1128.13 423.77,-1128.13 423.77,-1128.13 605.77,-1128.13 697.32,-1128.13 754.79,-1009.33 775.29,-958.14"/>
+<polygon fill="#000000" stroke="#000000" points="778.52,-959.5 778.87,-948.91 771.99,-956.98 778.52,-959.5"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dcopy -->
+<g id="proc~~dfcmn~~CallsGraph_edge14" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M117.85,-883.64C117.21,-812.3 117.28,-456.78 180,-372.13 290.2,-223.43 558.22,-293.03 656.69,-325.08"/>
+<polygon fill="#000000" stroke="#000000" points="655.54,-328.38 666.13,-328.22 657.75,-321.74 655.54,-328.38"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dscal -->
+<g id="proc~~dfcmn~~CallsGraph_edge19" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M117.92,-883.64C117.6,-807.24 118.89,-403.12 180,-299.13 247.05,-185.04 291.43,-128.14 423.77,-128.13 423.77,-128.13 423.77,-128.13 515.77,-128.13 574.23,-128.13 589.22,-150.05 631.77,-190.13 655.62,-212.6 673.79,-246.2 684.11,-268.38"/>
+<polygon fill="#000000" stroke="#000000" points="680.89,-269.75 688.17,-277.45 687.28,-266.89 680.89,-269.75"/>
+</g>
+<!-- proc~dasum -->
+<g id="proc~~dfcmn~~CallsGraph_node11" class="node">
+<title>proc~dasum</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node11"><a xlink:href="../proc/dasum.html" xlink:title="dasum">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="631.77,-948.27 577.77,-948.27 577.77,-924 631.77,-924 631.77,-948.27"/>
+<text xml:space="preserve" text-anchor="middle" x="604.77" y="-932.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dasum</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dasum -->
+<g id="proc~~dfcmn~~CallsGraph_edge12" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dasum</title>
+<path fill="none" stroke="#000000" d="M144.46,-898.31C225.63,-905 471.3,-925.23 565.99,-933.02"/>
+<polygon fill="#000000" stroke="#000000" points="565.52,-936.5 575.78,-933.83 566.1,-929.52 565.52,-936.5"/>
+</g>
+<!-- proc~ddot -->
+<g id="proc~~dfcmn~~CallsGraph_node12" class="node">
+<title>proc~ddot</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node12"><a xlink:href="../proc/ddot.html" xlink:title="ddot">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="811.77,-1064.27 757.77,-1064.27 757.77,-1040 811.77,-1040 811.77,-1064.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-1048.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ddot</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~ddot -->
+<g id="proc~~dfcmn~~CallsGraph_edge15" class="edge">
+<title>proc~dlsei&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M121.16,-908.44C135.54,-961.26 199.96,-1166.13 333.77,-1166.13 333.77,-1166.13 333.77,-1166.13 605.77,-1166.13 674.2,-1166.13 737.38,-1105.65 766.65,-1072.8"/>
+<polygon fill="#000000" stroke="#000000" points="769.09,-1075.33 773,-1065.48 763.8,-1070.74 769.09,-1075.33"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dh12 -->
+<g id="proc~~dfcmn~~CallsGraph_edge16" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M144.38,-908.71C210.4,-938.77 388.48,-1011.14 541.77,-995.13 582.43,-990.89 594.05,-991.91 631.77,-976.13 645.03,-970.59 658.49,-962.11 669.46,-954.3"/>
+<polygon fill="#000000" stroke="#000000" points="671.22,-957.35 677.18,-948.59 667.06,-951.72 671.22,-957.35"/>
+</g>
+<!-- proc~dlsi -->
+<g id="proc~~dfcmn~~CallsGraph_node14" class="node">
+<title>proc~dlsi</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node14"><a xlink:href="../proc/dlsi.html" xlink:title="dlsi">
+<polygon fill="#d9534f" stroke="#d9534f" points="252.88,-832.27 198.88,-832.27 198.88,-808 252.88,-808 252.88,-832.27"/>
+<text xml:space="preserve" text-anchor="middle" x="225.88" y="-816.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlsi</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dlsi -->
+<g id="proc~~dfcmn~~CallsGraph_edge17" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dlsi</title>
+<path fill="none" stroke="#000000" d="M135.65,-883.59C152.59,-871.54 178.41,-853.18 197.93,-839.3"/>
+<polygon fill="#000000" stroke="#000000" points="199.85,-842.23 205.98,-833.58 195.8,-836.52 199.85,-842.23"/>
+</g>
+<!-- proc~dnrm2 -->
+<g id="proc~~dfcmn~~CallsGraph_node15" class="node">
+<title>proc~dnrm2</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node15"><a xlink:href="../proc/dnrm2.html" xlink:title="dnrm2">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="631.77,-370.27 577.77,-370.27 577.77,-346 631.77,-346 631.77,-370.27"/>
+<text xml:space="preserve" text-anchor="middle" x="604.77" y="-354.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dnrm2</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dnrm2 -->
+<g id="proc~~dfcmn~~CallsGraph_edge18" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dnrm2</title>
+<path fill="none" stroke="#000000" d="M117.58,-883.51C116.07,-814.27 118.87,-478.94 307.77,-344.13 385.63,-288.57 506.53,-321.1 566.88,-343.07"/>
+<polygon fill="#000000" stroke="#000000" points="565.41,-346.26 576,-346.5 567.87,-339.71 565.41,-346.26"/>
+</g>
+<!-- proc~dswap -->
+<g id="proc~~dfcmn~~CallsGraph_node16" class="node">
+<title>proc~dswap</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node16"><a xlink:href="../proc/dswap.html" xlink:title="dswap">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-416.27 757.77,-416.27 757.77,-392 811.77,-392 811.77,-416.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-400.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dswap</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dswap -->
+<g id="proc~~dfcmn~~CallsGraph_edge20" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M118.27,-883.5C120.34,-791.86 134.82,-230.89 180,-172.13 276.09,-47.17 356.13,-52.14 513.77,-52.13 513.77,-52.13 513.77,-52.13 605.77,-52.13 753.33,-52.13 778.59,-301.51 782.89,-380.46"/>
+<polygon fill="#000000" stroke="#000000" points="779.38,-380.27 783.35,-390.1 786.37,-379.94 779.38,-380.27"/>
+</g>
+<!-- proc~sort_ascending -->
+<g id="proc~~dfcmn~~CallsGraph_node17" class="node">
+<title>proc~sort_ascending</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node17"><a xlink:href="../proc/sort_ascending.html" xlink:title="sort_ascending">
+<polygon fill="#d9534f" stroke="#d9534f" points="271.77,-24.27 180,-24.27 180,0 271.77,0 271.77,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="225.88" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">sort_ascending</text>
+</a>
+</g>
+</g>
+<!-- proc~dsort&#45;&gt;proc~sort_ascending -->
+<g id="proc~~dfcmn~~CallsGraph_edge21" class="edge">
+<title>proc~dsort&#45;&gt;proc~sort_ascending</title>
+<path fill="none" stroke="#000000" d="M144.42,-12.13C151.73,-12.13 159.96,-12.13 168.28,-12.13"/>
+<polygon fill="#000000" stroke="#000000" points="168.12,-15.64 178.12,-12.14 168.12,-8.64 168.12,-15.64"/>
+</g>
+<!-- proc~dh12&#45;&gt;proc~daxpy -->
+<g id="proc~~dfcmn~~CallsGraph_edge22" class="edge">
+<title>proc~dh12&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M722.17,-935.13C729.66,-935.13 737.95,-935.13 745.97,-935.13"/>
+<polygon fill="#000000" stroke="#000000" points="745.87,-938.64 755.87,-935.14 745.87,-931.64 745.87,-938.64"/>
+</g>
+<!-- proc~dh12&#45;&gt;proc~ddot -->
+<g id="proc~~dfcmn~~CallsGraph_edge23" class="edge">
+<title>proc~dh12&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M705.19,-947.66C720.07,-967.45 749.23,-1006.21 767.54,-1030.55"/>
+<polygon fill="#000000" stroke="#000000" points="764.7,-1032.61 773.51,-1038.49 770.3,-1028.4 764.7,-1032.61"/>
+</g>
+<!-- proc~dh12&#45;&gt;proc~dswap -->
+<g id="proc~~dfcmn~~CallsGraph_edge24" class="edge">
+<title>proc~dh12&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M697.86,-922.53C709.32,-853.38 764.6,-519.81 779.86,-427.72"/>
+<polygon fill="#000000" stroke="#000000" points="783.31,-428.32 781.49,-417.88 776.4,-427.17 783.31,-428.32"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~daxpy -->
+<g id="proc~~dfcmn~~CallsGraph_edge26" class="edge">
+<title>proc~dlsi&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M253.32,-820.13C291.11,-820.13 362.76,-820.13 423.77,-820.13 423.77,-820.13 423.77,-820.13 605.77,-820.13 674.37,-820.13 737.48,-881.15 766.69,-914.29"/>
+<polygon fill="#000000" stroke="#000000" points="763.86,-916.37 773.03,-921.68 769.17,-911.81 763.86,-916.37"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dcopy -->
+<g id="proc~~dfcmn~~CallsGraph_edge27" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M228.25,-807.81C234.78,-750.46 264.37,-510.04 307.77,-450.13 389.02,-337.97 576.32,-332.41 656.38,-335.57"/>
+<polygon fill="#000000" stroke="#000000" points="655.72,-339.04 665.88,-336.02 656.05,-332.05 655.72,-339.04"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dscal -->
+<g id="proc~~dfcmn~~CallsGraph_edge33" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M227.75,-807.63C232.34,-744.72 255.53,-463.26 307.77,-396.13 392.16,-287.7 576.65,-284.16 656.12,-288.14"/>
+<polygon fill="#000000" stroke="#000000" points="655.81,-291.63 665.99,-288.71 656.21,-284.64 655.81,-291.63"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dasum -->
+<g id="proc~~dfcmn~~CallsGraph_edge25" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dasum</title>
+<path fill="none" stroke="#000000" d="M242.33,-832.56C257.94,-844.49 283.19,-862.12 307.77,-872.13 406.09,-912.19 438.34,-896.2 541.77,-920.13 549.72,-921.97 558.21,-924.08 566.27,-926.14"/>
+<polygon fill="#000000" stroke="#000000" points="565.27,-929.49 575.83,-928.61 567.02,-922.71 565.27,-929.49"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~ddot -->
+<g id="proc~~dfcmn~~CallsGraph_edge28" class="edge">
+<title>proc~dlsi&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M231.28,-832.7C246.63,-874.57 302.21,-1010.19 397.77,-1071.13 441.82,-1099.23 461.53,-1090.13 513.77,-1090.13 513.77,-1090.13 513.77,-1090.13 605.77,-1090.13 655.24,-1090.13 710.77,-1075.92 746.45,-1064.88"/>
+<polygon fill="#000000" stroke="#000000" points="747.4,-1068.26 755.87,-1061.89 745.27,-1061.58 747.4,-1068.26"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dh12 -->
+<g id="proc~~dfcmn~~CallsGraph_edge29" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M253.13,-825.52C317.86,-838.96 490.21,-875.77 631.77,-915.13 639.86,-917.39 648.47,-920.01 656.63,-922.61"/>
+<polygon fill="#000000" stroke="#000000" points="655.33,-925.87 665.92,-925.62 657.49,-919.21 655.33,-925.87"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dnrm2 -->
+<g id="proc~~dfcmn~~CallsGraph_edge32" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dnrm2</title>
+<path fill="none" stroke="#000000" d="M228.08,-807.72C232.6,-765.36 251.34,-623.52 307.77,-523.13 336.27,-472.44 348.8,-459.52 397.77,-428.13 451.22,-393.87 523.29,-374.43 566.49,-365.11"/>
+<polygon fill="#000000" stroke="#000000" points="567.04,-368.57 576.12,-363.11 565.62,-361.71 567.04,-368.57"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dswap -->
+<g id="proc~~dfcmn~~CallsGraph_edge34" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M227.42,-807.89C230.55,-740.95 248.54,-419.66 307.77,-344.13 402.16,-223.79 482.45,-195.01 631.77,-228.13 674.86,-237.7 690.61,-238.87 721.77,-270.13 753.1,-301.57 770.41,-351.78 778.34,-380.99"/>
+<polygon fill="#000000" stroke="#000000" points="774.85,-381.47 780.71,-390.3 781.63,-379.74 774.85,-381.47"/>
+</g>
+<!-- proc~dhfti -->
+<g id="proc~~dfcmn~~CallsGraph_node18" class="node">
+<title>proc~dhfti</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node18"><a xlink:href="../proc/dhfti.html" xlink:title="dhfti">
+<polygon fill="#d9534f" stroke="#d9534f" points="541.77,-986.27 487.77,-986.27 487.77,-962 541.77,-962 541.77,-986.27"/>
+<text xml:space="preserve" text-anchor="middle" x="514.77" y="-970.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dhfti</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dhfti -->
+<g id="proc~~dfcmn~~CallsGraph_edge30" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dhfti</title>
+<path fill="none" stroke="#000000" d="M234.76,-832.54C247.68,-851.91 275.23,-889.28 307.77,-910.13 360.77,-944.1 432.98,-961.06 476.33,-968.69"/>
+<polygon fill="#000000" stroke="#000000" points="475.55,-972.11 485.99,-970.32 476.71,-965.21 475.55,-972.11"/>
+</g>
+<!-- proc~dlpdp -->
+<g id="proc~~dfcmn~~CallsGraph_node19" class="node">
+<title>proc~dlpdp</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node19"><a xlink:href="../proc/dlpdp.html" xlink:title="dlpdp">
+<polygon fill="#d9534f" stroke="#d9534f" points="361.77,-556.27 307.77,-556.27 307.77,-532 361.77,-532 361.77,-556.27"/>
+<text xml:space="preserve" text-anchor="middle" x="334.77" y="-540.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlpdp</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dlpdp -->
+<g id="proc~~dfcmn~~CallsGraph_edge31" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dlpdp</title>
+<path fill="none" stroke="#000000" d="M231.76,-807.56C248.42,-764.53 303.3,-622.82 324.91,-567.01"/>
+<polygon fill="#000000" stroke="#000000" points="328.1,-568.47 328.45,-557.88 321.57,-565.94 328.1,-568.47"/>
+</g>
+<!-- proc~dhfti&#45;&gt;proc~dh12 -->
+<g id="proc~~dfcmn~~CallsGraph_edge35" class="edge">
+<title>proc~dhfti&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M541.85,-971.78C565.55,-969.3 601.35,-964.68 631.77,-957.13 640,-955.09 648.67,-952.38 656.84,-949.57"/>
+<polygon fill="#000000" stroke="#000000" points="657.92,-952.9 666.14,-946.22 655.55,-946.31 657.92,-952.9"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dcopy -->
+<g id="proc~~dfcmn~~CallsGraph_edge36" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M362.04,-539.89C402.44,-532.62 481.44,-515.47 541.77,-484.13 600.92,-453.41 652.85,-392.49 677.89,-359.9"/>
+<polygon fill="#000000" stroke="#000000" points="680.64,-362.06 683.86,-351.97 675.05,-357.85 680.64,-362.06"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dscal -->
+<g id="proc~~dfcmn~~CallsGraph_edge39" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M358.97,-531.65C426.82,-495.08 620.79,-390.1 631.77,-379.13 654.33,-356.63 648.34,-342.39 667.77,-317.13 669.11,-315.39 670.57,-313.64 672.08,-311.93"/>
+<polygon fill="#000000" stroke="#000000" points="674.45,-314.5 678.8,-304.84 669.37,-309.69 674.45,-314.5"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~ddot -->
+<g id="proc~~dfcmn~~CallsGraph_edge37" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M349.18,-556.42C413.85,-615.73 691.54,-871.28 721.77,-914.13 747.74,-950.94 766.74,-1000.37 776.45,-1028.99"/>
+<polygon fill="#000000" stroke="#000000" points="773.11,-1030.04 779.57,-1038.44 779.76,-1027.85 773.11,-1030.04"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dnrm2 -->
+<g id="proc~~dfcmn~~CallsGraph_edge38" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dnrm2</title>
+<path fill="none" stroke="#000000" d="M341.32,-531.73C350.44,-512.74 370.33,-476.54 397.77,-456.13 451.91,-415.88 482.57,-440.49 541.77,-408.13 556.51,-400.08 571.23,-388.4 582.62,-378.36"/>
+<polygon fill="#000000" stroke="#000000" points="584.82,-381.09 589.86,-371.78 580.11,-375.91 584.82,-381.09"/>
+</g>
+<!-- proc~dwnnls -->
+<g id="proc~~dfcmn~~CallsGraph_node20" class="node">
+<title>proc~dwnnls</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node20"><a xlink:href="../proc/dwnnls.html" xlink:title="dwnnls">
+<polygon fill="#d9534f" stroke="#d9534f" points="451.77,-591.27 397.77,-591.27 397.77,-567 451.77,-567 451.77,-591.27"/>
+<text xml:space="preserve" text-anchor="middle" x="424.77" y="-575.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnnls</text>
+</a>
+</g>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dwnnls -->
+<g id="proc~~dfcmn~~CallsGraph_edge40" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dwnnls</title>
+<path fill="none" stroke="#000000" d="M362.17,-554.64C369.92,-557.72 378.53,-561.14 386.81,-564.43"/>
+<polygon fill="#000000" stroke="#000000" points="385.39,-567.64 395.98,-568.08 387.98,-561.13 385.39,-567.64"/>
+</g>
+<!-- proc~dwnlsm -->
+<g id="proc~~dfcmn~~CallsGraph_node21" class="node">
+<title>proc~dwnlsm</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node21"><a xlink:href="../proc/dwnlsm.html" xlink:title="dwnlsm">
+<polygon fill="#d9534f" stroke="#d9534f" points="541.77,-622.27 487.77,-622.27 487.77,-598 541.77,-598 541.77,-622.27"/>
+<text xml:space="preserve" text-anchor="middle" x="514.77" y="-606.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlsm</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnnls&#45;&gt;proc~dwnlsm -->
+<g id="proc~~dfcmn~~CallsGraph_edge41" class="edge">
+<title>proc~dwnnls&#45;&gt;proc~dwnlsm</title>
+<path fill="none" stroke="#000000" d="M452.17,-588.44C459.83,-591.13 468.34,-594.13 476.53,-597.02"/>
+<polygon fill="#000000" stroke="#000000" points="475.36,-600.32 485.96,-600.34 477.69,-593.71 475.36,-600.32"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~daxpy -->
+<g id="proc~~dfcmn~~CallsGraph_edge43" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M523.95,-622.68C535.07,-639.27 556.08,-669 577.77,-691.13 635.09,-749.64 670.75,-742.06 721.77,-806.13 747.93,-838.98 766.57,-884.68 776.22,-911.94"/>
+<polygon fill="#000000" stroke="#000000" points="772.87,-912.97 779.42,-921.3 779.49,-910.71 772.87,-912.97"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dcopy -->
+<g id="proc~~dfcmn~~CallsGraph_edge44" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M525.34,-597.61C537.09,-582.5 557.92,-556.57 577.77,-536.13 600.14,-513.1 614.44,-515.17 631.77,-488.13 661.36,-441.98 642,-418.53 667.77,-370.13 669.68,-366.55 672.02,-362.98 674.5,-359.6"/>
+<polygon fill="#000000" stroke="#000000" points="677.17,-361.87 680.71,-351.89 671.71,-357.49 677.17,-361.87"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dscal -->
+<g id="proc~~dfcmn~~CallsGraph_edge49" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M521.35,-597.69C531.57,-575.25 554.41,-526.76 577.77,-488.13 599.21,-452.68 612.27,-448.7 631.77,-412.13 653.02,-372.3 643.26,-355.06 667.77,-317.13 668.94,-315.33 670.25,-313.54 671.65,-311.81"/>
+<polygon fill="#000000" stroke="#000000" points="673.9,-314.53 678.06,-304.79 668.74,-309.81 673.9,-314.53"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dasum -->
+<g id="proc~~dfcmn~~CallsGraph_edge42" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dasum</title>
+<path fill="none" stroke="#000000" d="M519.11,-622.52C532.21,-671.03 580.15,-848.65 597.47,-912.81"/>
+<polygon fill="#000000" stroke="#000000" points="594.04,-913.54 600.03,-922.28 600.8,-911.71 594.04,-913.54"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dh12 -->
+<g id="proc~~dfcmn~~CallsGraph_edge45" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M520.17,-622.77C529.42,-648.78 552.15,-709.92 577.77,-758.13 609.02,-816.94 654.17,-881.2 677.87,-913.72"/>
+<polygon fill="#000000" stroke="#000000" points="674.86,-915.54 683.6,-921.53 680.5,-911.39 674.86,-915.54"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dnrm2 -->
+<g id="proc~~dfcmn~~CallsGraph_edge46" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dnrm2</title>
+<path fill="none" stroke="#000000" d="M520.13,-597.64C534.03,-557.84 577.42,-433.59 595.61,-381.49"/>
+<polygon fill="#000000" stroke="#000000" points="598.89,-382.73 598.88,-372.14 592.28,-380.42 598.89,-382.73"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dswap -->
+<g id="proc~~dfcmn~~CallsGraph_edge50" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M534.55,-597.52C565.63,-576.51 625.03,-535.68 631.77,-526.13 664.61,-479.59 622.19,-437.29 667.77,-403.13 689.89,-386.56 721.64,-388.05 746.33,-392.99"/>
+<polygon fill="#000000" stroke="#000000" points="745.46,-396.38 755.99,-395.2 747.03,-389.56 745.46,-396.38"/>
+</g>
+<!-- proc~drotm -->
+<g id="proc~~dfcmn~~CallsGraph_node22" class="node">
+<title>proc~drotm</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node22"><a xlink:href="../proc/drotm.html" xlink:title="drotm">
+<polygon fill="#d9534f" stroke="#d9534f" points="721.77,-680.27 667.77,-680.27 667.77,-656 721.77,-656 721.77,-680.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-664.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">drotm</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~drotm -->
+<g id="proc~~dfcmn~~CallsGraph_edge47" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~drotm</title>
+<path fill="none" stroke="#000000" d="M542.24,-619.79C553.2,-623.72 566.06,-628.24 577.77,-632.13 603.96,-640.84 633.69,-650.06 656.5,-656.98"/>
+<polygon fill="#000000" stroke="#000000" points="655.38,-660.3 665.97,-659.85 657.41,-653.6 655.38,-660.3"/>
+</g>
+<!-- proc~drotmg -->
+<g id="proc~~dfcmn~~CallsGraph_node23" class="node">
+<title>proc~drotmg</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node23"><a xlink:href="../proc/drotmg.html" xlink:title="drotmg">
+<polygon fill="#d9534f" stroke="#d9534f" points="721.77,-638.27 667.77,-638.27 667.77,-614 721.77,-614 721.77,-638.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-622.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">drotmg</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~drotmg -->
+<g id="proc~~dfcmn~~CallsGraph_edge48" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~drotmg</title>
+<path fill="none" stroke="#000000" d="M542.03,-612.5C572.14,-615.2 621.73,-619.66 655.98,-622.74"/>
+<polygon fill="#000000" stroke="#000000" points="655.62,-626.22 665.89,-623.63 656.24,-619.25 655.62,-626.22"/>
+</g>
+<!-- proc~dwnlit -->
+<g id="proc~~dfcmn~~CallsGraph_node24" class="node">
+<title>proc~dwnlit</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node24"><a xlink:href="../proc/dwnlit.html" xlink:title="dwnlit">
+<polygon fill="#d9534f" stroke="#d9534f" points="631.77,-602.27 577.77,-602.27 577.77,-578 631.77,-578 631.77,-602.27"/>
+<text xml:space="preserve" text-anchor="middle" x="604.77" y="-586.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlit</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dwnlit -->
+<g id="proc~~dfcmn~~CallsGraph_edge51" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dwnlit</title>
+<path fill="none" stroke="#000000" d="M542.17,-604.13C549.74,-602.41 558.15,-600.5 566.25,-598.66"/>
+<polygon fill="#000000" stroke="#000000" points="566.93,-602.1 575.91,-596.47 565.38,-595.27 566.93,-602.1"/>
+</g>
+<!-- proc~idamax -->
+<g id="proc~~dfcmn~~CallsGraph_node25" class="node">
+<title>proc~idamax</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node25"><a xlink:href="../proc/idamax.html" xlink:title="idamax">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="811.77,-598.27 757.77,-598.27 757.77,-574 811.77,-574 811.77,-598.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-582.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">idamax</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~idamax -->
+<g id="proc~~dfcmn~~CallsGraph_edge52" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~idamax</title>
+<path fill="none" stroke="#000000" d="M528.41,-622.44C561.55,-653.15 653.08,-727.96 721.77,-689.13 751.75,-672.19 768.84,-634.3 777.2,-609.5"/>
+<polygon fill="#000000" stroke="#000000" points="780.54,-610.56 780.17,-599.98 773.85,-608.48 780.54,-610.56"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dcopy -->
+<g id="proc~~dfcmn~~CallsGraph_edge53" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M611.33,-577.53C616.88,-564.73 625.46,-544.26 631.77,-526.13 650.51,-472.35 649.17,-456.97 667.77,-403.13 672.69,-388.89 678.95,-373.19 684.09,-360.79"/>
+<polygon fill="#000000" stroke="#000000" points="687.19,-362.43 687.84,-351.86 680.74,-359.72 687.19,-362.43"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dscal -->
+<g id="proc~~dfcmn~~CallsGraph_edge57" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M609.14,-577.61C614.27,-558.42 624.23,-520.53 631.77,-488.13 649.37,-412.49 630.78,-385.43 667.77,-317.13 668.69,-315.44 669.76,-313.78 670.92,-312.17"/>
+<polygon fill="#000000" stroke="#000000" points="673.42,-314.63 677.34,-304.79 668.13,-310.04 673.42,-314.63"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dh12 -->
+<g id="proc~~dfcmn~~CallsGraph_edge54" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M608.9,-602.41C621.76,-652.81 670.6,-844.3 687.76,-911.59"/>
+<polygon fill="#000000" stroke="#000000" points="684.35,-912.35 690.21,-921.18 691.13,-910.62 684.35,-912.35"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dswap -->
+<g id="proc~~dfcmn~~CallsGraph_edge58" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M620.02,-577.76C624.15,-573.7 628.45,-568.98 631.77,-564.13 654.07,-531.66 642.52,-513.38 667.77,-483.13 671.13,-479.11 722.35,-444.83 755.59,-422.76"/>
+<polygon fill="#000000" stroke="#000000" points="757.19,-425.91 763.59,-417.46 753.32,-420.07 757.19,-425.91"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~drotm -->
+<g id="proc~~dfcmn~~CallsGraph_edge55" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~drotm</title>
+<path fill="none" stroke="#000000" d="M618.85,-602.62C631.25,-614.33 650.49,-632.24 667.77,-647.13 668.28,-647.57 668.79,-648.01 669.31,-648.46"/>
+<polygon fill="#000000" stroke="#000000" points="666.87,-650.98 676.8,-654.67 671.34,-645.59 666.87,-650.98"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~drotmg -->
+<g id="proc~~dfcmn~~CallsGraph_edge56" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~drotmg</title>
+<path fill="none" stroke="#000000" d="M632.17,-600.94C639.92,-604.1 648.53,-607.63 656.81,-611.01"/>
+<polygon fill="#000000" stroke="#000000" points="655.4,-614.22 665.98,-614.77 658.05,-607.74 655.4,-614.22"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~idamax -->
+<g id="proc~~dfcmn~~CallsGraph_edge62" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~idamax</title>
+<path fill="none" stroke="#000000" d="M632.03,-589.54C662.14,-588.87 711.73,-587.75 745.98,-586.98"/>
+<polygon fill="#000000" stroke="#000000" points="745.97,-590.49 755.88,-586.76 745.81,-583.49 745.97,-590.49"/>
+</g>
+<!-- proc~dwnlt1 -->
+<g id="proc~~dfcmn~~CallsGraph_node26" class="node">
+<title>proc~dwnlt1</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node26"><a xlink:href="../proc/dwnlt1.html" xlink:title="dwnlt1">
+<polygon fill="#d9534f" stroke="#d9534f" points="721.77,-516.27 667.77,-516.27 667.77,-492 721.77,-492 721.77,-516.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-500.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlt1</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dwnlt1 -->
+<g id="proc~~dfcmn~~CallsGraph_edge59" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dwnlt1</title>
+<path fill="none" stroke="#000000" d="M618.57,-577.54C622.81,-573.32 627.52,-568.55 631.77,-564.13 648.11,-547.12 650.55,-541.26 667.77,-525.13 668.15,-524.78 668.54,-524.42 668.93,-524.06"/>
+<polygon fill="#000000" stroke="#000000" points="671.08,-526.83 676.36,-517.65 666.51,-521.53 671.08,-526.83"/>
+</g>
+<!-- proc~dwnlt2 -->
+<g id="proc~~dfcmn~~CallsGraph_node27" class="node">
+<title>proc~dwnlt2</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node27"><a xlink:href="../proc/dwnlt2.html" xlink:title="dwnlt2">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="721.77,-558.27 667.77,-558.27 667.77,-534 721.77,-534 721.77,-558.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-542.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlt2</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dwnlt2 -->
+<g id="proc~~dfcmn~~CallsGraph_edge60" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dwnlt2</title>
+<path fill="none" stroke="#000000" d="M630.75,-577.64C639.39,-573.32 649.24,-568.4 658.55,-563.75"/>
+<polygon fill="#000000" stroke="#000000" points="659.99,-566.94 667.37,-559.33 656.86,-560.68 659.99,-566.94"/>
+</g>
+<!-- proc~dwnlt3 -->
+<g id="proc~~dfcmn~~CallsGraph_node28" class="node">
+<title>proc~dwnlt3</title>
+<g id="a_proc~~dfcmn~~CallsGraph_node28"><a xlink:href="../proc/dwnlt3.html" xlink:title="dwnlt3">
+<polygon fill="#d9534f" stroke="#d9534f" points="721.77,-436.27 667.77,-436.27 667.77,-412 721.77,-412 721.77,-436.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-420.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlt3</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dwnlt3 -->
+<g id="proc~~dfcmn~~CallsGraph_edge61" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dwnlt3</title>
+<path fill="none" stroke="#000000" d="M620.63,-577.71C624.69,-573.72 628.79,-569.05 631.77,-564.13 659.34,-518.72 640.2,-495.55 667.77,-450.13 668.89,-448.29 670.16,-446.49 671.53,-444.73"/>
+<polygon fill="#000000" stroke="#000000" points="673.8,-447.45 677.9,-437.68 668.6,-442.76 673.8,-447.45"/>
+</g>
+<!-- proc~dwnlt1&#45;&gt;proc~idamax -->
+<g id="proc~~dfcmn~~CallsGraph_edge63" class="edge">
+<title>proc~dwnlt1&#45;&gt;proc~idamax</title>
+<path fill="none" stroke="#000000" d="M711.65,-516.55C715.04,-519.32 718.57,-522.28 721.77,-525.13 736.28,-538.08 751.88,-553.43 763.8,-565.5"/>
+<polygon fill="#000000" stroke="#000000" points="761.2,-567.85 770.7,-572.54 766.2,-562.95 761.2,-567.85"/>
+</g>
+<!-- proc~dwnlt3&#45;&gt;proc~dswap -->
+<g id="proc~~dfcmn~~CallsGraph_edge64" class="edge">
+<title>proc~dwnlt3&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M722.17,-418.13C729.74,-416.41 738.15,-414.5 746.25,-412.66"/>
+<polygon fill="#000000" stroke="#000000" points="746.93,-416.1 755.91,-410.47 745.38,-409.27 746.93,-416.1"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocdfcmnCallsGraph = svgPanZoom('#procdfcmnCallsGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~dfcmn~~CalledByGraph Pages: 1 -->
+<svg id="procdfcmnCalledByGraph" width="152pt" height="32pt"
+ viewBox="0.00 0.00 152.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~dfcmn~~CalledByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>proc~~dfcmn~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 148,-28.27 148,4 -4,4"/>
+<!-- proc~dfcmn -->
+<g id="proc~~dfcmn~~CalledByGraph_node1" class="node">
+<title>proc~dfcmn</title>
+<polygon fill="none" stroke="black" points="144,-24.27 90,-24.27 90,0 144,0 144,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">dfcmn</text>
+</g>
+<!-- proc~dfc -->
+<g id="proc~~dfcmn~~CalledByGraph_node2" class="node">
+<title>proc~dfc</title>
+<g id="a_proc~~dfcmn~~CalledByGraph_node2"><a xlink:href="../proc/dfc.html" xlink:title="dfc">
+<polygon fill="#d9534f" stroke="#d9534f" points="54,-24.27 0,-24.27 0,0 54,0 54,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfc</text>
+</a>
+</g>
+</g>
+<!-- proc~dfc&#45;&gt;proc~dfcmn -->
+<g id="proc~~dfcmn~~CalledByGraph_edge1" class="edge">
+<title>proc~dfc&#45;&gt;proc~dfcmn</title>
+<path fill="none" stroke="#000000" d="M54.4,-12.13C61.89,-12.13 70.18,-12.13 78.2,-12.13"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-15.64 88.1,-12.14 78.1,-8.64 78.1,-15.64"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">   </span><span class="k">subroutine </span><span class="n">dfcmn</span><span class="w"> </span><span class="p">(</span><span class="n">ndata</span><span class="p">,</span><span class="w"> </span><span class="n">xdata</span><span class="p">,</span><span class="w"> </span><span class="n">ydata</span><span class="p">,</span><span class="w"> </span><span class="n">sddata</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">nbkpt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="n">bkptin</span><span class="p">,</span><span class="w"> </span><span class="n">nconst</span><span class="p">,</span><span class="w"> </span><span class="n">xconst</span><span class="p">,</span><span class="w"> </span><span class="n">yconst</span><span class="p">,</span><span class="w"> </span><span class="n">nderiv</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="n">coeff</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">,</span><span class="w"> </span><span class="n">xtemp</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="n">ptemp</span><span class="p">,</span><span class="w"> </span><span class="n">bkpt</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">mdw</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">iwork</span><span class="p">)</span>
+
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iwork</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">mdw</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="n">nbkpt</span><span class="p">,</span><span class="w"> </span><span class="n">nconst</span><span class="p">,</span><span class="w"> </span><span class="n">ndata</span><span class="p">,</span><span class="w"> </span><span class="n">nderiv</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">              </span><span class="n">nord</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bf</span><span class="p">(</span><span class="n">nord</span><span class="p">,</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">bkpt</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">bkptin</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">coeff</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">g</span><span class="p">(</span><span class="n">mdg</span><span class="p">,</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">ptemp</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">sddata</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">mdw</span><span class="p">,</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">work</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">xconst</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">xdata</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">xtemp</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">yconst</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">ydata</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">13</span><span class="p">),</span><span class="w"> </span><span class="n">rnorm</span><span class="p">,</span><span class="w"> </span><span class="n">rnorme</span><span class="p">,</span><span class="w"> </span><span class="n">rnorml</span><span class="p">,</span><span class="w"> </span><span class="n">xmax</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">               </span><span class="n">xmin</span><span class="p">,</span><span class="w"> </span><span class="n">xval</span><span class="p">,</span><span class="w"> </span><span class="n">yval</span>
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">idata</span><span class="p">,</span><span class="w"> </span><span class="n">ideriv</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="p">,</span><span class="w"> </span><span class="n">intrvl</span><span class="p">,</span><span class="w"> </span><span class="n">intw1</span><span class="p">,</span><span class="w"> </span><span class="n">ipp</span><span class="p">,</span><span class="w"> </span><span class="n">ir</span><span class="p">,</span><span class="w"> </span><span class="n">irow</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">              </span><span class="n">itype</span><span class="p">,</span><span class="w"> </span><span class="n">iw1</span><span class="p">,</span><span class="w"> </span><span class="n">iw2</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">lw</span><span class="p">,</span><span class="w"> </span><span class="n">mt</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">nb</span><span class="p">,</span><span class="w"> </span><span class="n">neqcon</span><span class="p">,</span><span class="w"> </span><span class="n">nincon</span><span class="p">,</span><span class="w"> </span><span class="n">nordm1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">              </span><span class="n">nordp1</span><span class="p">,</span><span class="w"> </span><span class="n">np1</span>
+<span class="w">   </span><span class="kt">logical</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">band</span><span class="p">,</span><span class="w"> </span><span class="n">new</span><span class="p">,</span><span class="w"> </span><span class="n">var</span>
+<span class="w">   </span><span class="kt">character</span><span class="p">(</span><span class="nb">len</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">xern1</span>
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dfspvn_j</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="w"> </span><span class="k">dimension</span><span class="p">(</span><span class="n">nord</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dfspvn_deltam</span><span class="p">,</span><span class="w"> </span><span class="n">dfspvn_deltap</span>
+
+<span class="w">   </span><span class="c">! Analyze input.</span>
+
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">nord</span><span class="o">&lt;</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">'IN DFC, THE ORDER OF THE B-SPLINE MUST BE AT LEAST 1.'</span>
+<span class="w">      </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">return</span>
+<span class="k">   else if</span><span class="w"> </span><span class="p">(</span><span class="n">nbkpt</span><span class="o">&lt;</span><span class="mi">2</span><span class="o">*</span><span class="n">nord</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">'IN DFC, THE NUMBER OF KNOTS MUST BE AT LEAST TWICE '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                 </span><span class="s1">'THE B-SPLINE ORDER.'</span>
+<span class="w">      </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">return</span>
+<span class="k">   end if</span>
+<span class="k">   if</span><span class="w"> </span><span class="p">(</span><span class="n">ndata</span><span class="o">&lt;</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">'IN DFC, THE NUMBER OF DATA POINTS MUST BE NONNEGATIVE.'</span>
+<span class="w">      </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">return</span>
+<span class="k">   end if</span>
+
+<span class="w">   </span><span class="c">! Amount of storage allocated for W(*), IW(*).</span>
+
+<span class="w">   </span><span class="n">iw1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iwork</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">iw2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">iwork</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">   </span><span class="n">nb</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">nbkpt</span><span class="o">-</span><span class="n">nord</span><span class="o">+</span><span class="mi">3</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">nord</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="nb">max</span><span class="p">(</span><span class="n">ndata</span><span class="p">,</span><span class="n">nbkpt</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nbkpt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">        </span><span class="n">nord</span><span class="o">**</span><span class="mi">2</span>
+
+<span class="w">   </span><span class="c">! See if sufficient storage has been allocated.</span>
+
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">iw1</span><span class="o">&lt;</span><span class="n">nb</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      write</span><span class="w"> </span><span class="p">(</span><span class="n">xern1</span><span class="p">,</span><span class="w"> </span><span class="s1">'(I8)'</span><span class="p">)</span><span class="w"> </span><span class="n">nb</span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">'IN DFC, INSUFFICIENT STORAGE FOR W(*).  CHECK NB = '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">xern1</span>
+<span class="w">      </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">return</span>
+<span class="k">   end if</span>
+
+<span class="k">   select case</span><span class="w"> </span><span class="p">(</span><span class="n">mode</span><span class="p">)</span>
+<span class="w">   </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">      </span><span class="n">band</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">      </span><span class="n">var</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+<span class="w">      </span><span class="n">new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">   </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="w">      </span><span class="n">band</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+<span class="w">      </span><span class="n">var</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">      </span><span class="n">new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">   </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="w">      </span><span class="n">band</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">      </span><span class="n">var</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+<span class="w">      </span><span class="n">new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+<span class="w">   </span><span class="k">case</span><span class="w"> </span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">      </span><span class="n">band</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+<span class="w">      </span><span class="n">var</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">      </span><span class="n">new</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">false</span><span class="p">.</span>
+<span class="w">   </span><span class="k">case </span><span class="n">default</span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">'IN DFC, INPUT VALUE OF MODE MUST BE 1-4.'</span>
+<span class="w">      </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">return</span>
+<span class="k">   end select</span>
+<span class="k">   </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">! Sort the breakpoints.</span>
+
+<span class="w">   </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">nbkpt</span><span class="p">,</span><span class="w"> </span><span class="n">bkptin</span><span class="p">,</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">bkpt</span><span class="p">,</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">)</span>
+<span class="w">   </span><span class="k">call </span><span class="n">dsort</span><span class="w"> </span><span class="p">(</span><span class="n">nbkpt</span><span class="p">,</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">bkpt</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">! Initialize variables.</span>
+
+<span class="w">   </span><span class="n">neqcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">nincon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">nconst</span>
+<span class="w">      </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nderiv</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">      </span><span class="n">itype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">itype</span><span class="o">&lt;</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">         </span><span class="n">nincon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nincon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">else</span>
+<span class="k">         </span><span class="n">neqcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">neqcon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="k">end if</span>
+<span class="k">   end do</span>
+<span class="w">   </span><span class="c">! set up variables for dfspvn</span>
+<span class="w">   </span><span class="n">dfspvn_j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">dfspvn_deltam</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_wp</span>
+<span class="w">   </span><span class="n">dfspvn_deltap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.0_wp</span>
+
+<span class="w">   </span><span class="c">! Compute the number of variables.</span>
+
+<span class="w">   </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nbkpt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">nord</span>
+<span class="w">   </span><span class="n">np1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">lw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nb</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">np1</span><span class="o">+</span><span class="n">nconst</span><span class="p">)</span><span class="o">*</span><span class="n">np1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="p">(</span><span class="n">neqcon</span><span class="o">+</span><span class="n">np1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">nincon</span><span class="o">+</span><span class="n">np1</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">        </span><span class="p">(</span><span class="n">nincon</span><span class="o">+</span><span class="mi">2</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">np1</span><span class="o">+</span><span class="mi">6</span><span class="p">)</span>
+<span class="w">   </span><span class="n">intw1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nincon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span><span class="o">*</span><span class="n">np1</span>
+
+<span class="w">   </span><span class="c">! Save interval containing knots.</span>
+
+<span class="w">   </span><span class="n">xmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bkpt</span><span class="p">(</span><span class="n">nord</span><span class="p">)</span>
+<span class="w">   </span><span class="n">xmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bkpt</span><span class="p">(</span><span class="n">np1</span><span class="p">)</span>
+
+<span class="w">   </span><span class="c">! Find the smallest referenced independent variable value in any</span>
+<span class="w">   </span><span class="c">! constraint.</span>
+
+<span class="w">   </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">nconst</span>
+<span class="w">      </span><span class="n">xmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">xmin</span><span class="p">,</span><span class="n">xconst</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<span class="w">      </span><span class="n">xmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">xmax</span><span class="p">,</span><span class="n">xconst</span><span class="p">(</span><span class="n">i</span><span class="p">))</span>
+<span class="w">   </span><span class="k">end do</span>
+<span class="k">   </span><span class="n">nordm1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nord</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">nordp1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nord</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">! Define the option vector PRGOPT(1-13) for use in [[DLSEI]].</span>
+
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+
+<span class="w">   </span><span class="c">! Set the covariance matrix computation flag.</span>
+
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">var</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="k">else</span>
+<span class="k">      </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">end if</span>
+
+<span class="w">   </span><span class="c">! Increase the rank determination tolerances for both equality</span>
+<span class="w">   </span><span class="c">! constraint equations and least squares equations.</span>
+
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span>
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0e-4_wp</span>
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">8</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span>
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0e-4_wp</span>
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">13</span>
+
+<span class="w">   </span><span class="c">! Don't reject large components in [[DWNNLS]]. They can be necessary when the</span>
+<span class="w">   </span><span class="c">! inequality constraints are close to being inconsistent.</span>
+
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">9</span>
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">drelpr</span>
+<span class="w">   </span><span class="n">prgopt</span><span class="p">(</span><span class="mi">13</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+
+<span class="w">   </span><span class="c">! Turn off work array length checking in [[DLSEI]].</span>
+
+<span class="w">   </span><span class="n">iwork</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="n">iwork</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">   </span><span class="c">! Initialize variables and analyze input.</span>
+
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">new</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+
+<span class="w">      </span><span class="c">! To process least squares equations sort data and an array of</span>
+<span class="w">      </span><span class="c">! pointers.</span>
+
+<span class="w">      </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">ndata</span><span class="p">,</span><span class="w"> </span><span class="n">xdata</span><span class="p">,</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">xtemp</span><span class="p">,</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">)</span>
+<span class="w">      </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">ndata</span>
+<span class="w">         </span><span class="n">ptemp</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span>
+<span class="w">      </span><span class="k">end do</span>
+
+<span class="k">      if</span><span class="w"> </span><span class="p">(</span><span class="n">ndata</span><span class="o">&gt;</span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">         call </span><span class="n">dsort</span><span class="w"> </span><span class="p">(</span><span class="n">ndata</span><span class="p">,</span><span class="w"> </span><span class="mi">2_ip</span><span class="p">,</span><span class="w"> </span><span class="n">xtemp</span><span class="p">,</span><span class="w"> </span><span class="n">ptemp</span><span class="p">)</span>
+<span class="w">         </span><span class="n">xmin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">xmin</span><span class="p">,</span><span class="n">xtemp</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="w">         </span><span class="n">xmax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">xmax</span><span class="p">,</span><span class="n">xtemp</span><span class="p">(</span><span class="n">ndata</span><span class="p">))</span>
+<span class="w">      </span><span class="k">end if</span>
+
+<span class="w">      </span><span class="c">! Fix breakpoint array if needed.</span>
+
+<span class="w">      </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">nord</span>
+<span class="w">         </span><span class="n">bkpt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">min</span><span class="p">(</span><span class="n">bkpt</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="n">xmin</span><span class="p">)</span>
+<span class="w">      </span><span class="k">end do</span>
+
+<span class="k">      do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">np1</span><span class="p">,</span><span class="n">nbkpt</span>
+<span class="w">         </span><span class="n">bkpt</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">bkpt</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="n">xmax</span><span class="p">)</span>
+<span class="w">      </span><span class="k">end do</span>
+
+<span class="w">      </span><span class="c">! Initialize parameters of banded matrix processor, DBNDAC( ).</span>
+
+<span class="w">      </span><span class="n">mt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">      </span><span class="n">ipp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">ir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">      </span><span class="n">ileft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nord</span>
+<span class="w">      </span><span class="k">do </span><span class="n">idata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">ndata</span>
+
+<span class="w">         </span><span class="c">! Sorted indices are in PTEMP(*).</span>
+
+<span class="w">         </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ptemp</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+<span class="w">         </span><span class="n">xval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xdata</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">! When interval changes, process equations in the last block.</span>
+
+<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">xval</span><span class="o">&gt;=</span><span class="n">bkpt</span><span class="p">(</span><span class="n">ileft</span><span class="o">+</span><span class="mi">1</span><span class="p">))</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            call </span><span class="n">dbndac</span><span class="w"> </span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">ipp</span><span class="p">,</span><span class="w"> </span><span class="n">ir</span><span class="p">,</span><span class="w"> </span><span class="n">mt</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="o">-</span><span class="n">nordm1</span><span class="p">)</span>
+<span class="w">            </span><span class="n">mt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+
+<span class="w">            </span><span class="c">! Move pointer up to have BKPT(ILEFT)&lt;=XVAL,</span>
+<span class="w">            </span><span class="c">! ILEFT&lt;NP1.</span>
+
+<span class="w">            </span><span class="k">do</span>
+<span class="k">               if</span><span class="w"> </span><span class="p">(</span><span class="n">xval</span><span class="o">&gt;=</span><span class="n">bkpt</span><span class="p">(</span><span class="n">ileft</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">ileft</span><span class="o">&lt;</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                  </span><span class="n">ileft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ileft</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">               </span><span class="k">else</span>
+<span class="k">                  exit</span>
+<span class="k">               end if</span>
+<span class="k">            end do</span>
+
+<span class="k">         end if</span>
+
+<span class="w">         </span><span class="c">! Obtain B-spline function value.</span>
+
+<span class="w">         </span><span class="k">call </span><span class="n">dfspvn</span><span class="w"> </span><span class="p">(</span><span class="n">bkpt</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">xval</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                      </span><span class="n">dfspvn_j</span><span class="p">,</span><span class="w"> </span><span class="n">dfspvn_deltam</span><span class="p">,</span><span class="w"> </span><span class="n">dfspvn_deltap</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">! Move row into place.</span>
+
+<span class="w">         </span><span class="n">irow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ir</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mt</span>
+<span class="w">         </span><span class="n">mt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mt</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">,</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">mdg</span><span class="p">)</span>
+<span class="w">         </span><span class="n">g</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="n">nordp1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ydata</span><span class="p">(</span><span class="n">l</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">! Scale data if uncertainty is nonzero.</span>
+
+<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">sddata</span><span class="p">(</span><span class="n">l</span><span class="p">)</span><span class="o">/=</span><span class="mf">0.0_wp</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">dscal</span><span class="w"> </span><span class="p">(</span><span class="n">nordp1</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0_wp</span><span class="o">/</span><span class="n">sddata</span><span class="p">(</span><span class="n">l</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                                            </span><span class="n">g</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">mdg</span><span class="p">)</span>
+
+<span class="w">         </span><span class="c">! When staging work area is exhausted, process rows.</span>
+<span class="w">         </span><span class="c">! (the last row is counted from ILEFT-NORDM1 if that is larger than IR,</span>
+<span class="w">         </span><span class="c">! since DBNDAC first moves the rows down to there)</span>
+
+<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">ir</span><span class="p">,</span><span class="n">ileft</span><span class="o">-</span><span class="n">nordm1</span><span class="p">)</span><span class="o">+</span><span class="n">mt</span><span class="o">-</span><span class="mi">1</span><span class="o">&gt;=</span><span class="n">mdg</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            call </span><span class="n">dbndac</span><span class="w"> </span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">ipp</span><span class="p">,</span><span class="w"> </span><span class="n">ir</span><span class="p">,</span><span class="w"> </span><span class="n">mt</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="o">-</span><span class="n">nordm1</span><span class="p">)</span>
+<span class="w">            </span><span class="n">mt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">         </span><span class="k">end if</span>
+<span class="k">      end do</span>
+
+<span class="w">      </span><span class="c">! Process last block of equations.</span>
+
+<span class="w">      </span><span class="k">call </span><span class="n">dbndac</span><span class="w"> </span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">ipp</span><span class="p">,</span><span class="w"> </span><span class="n">ir</span><span class="p">,</span><span class="w"> </span><span class="n">mt</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="o">-</span><span class="n">nordm1</span><span class="p">)</span>
+
+<span class="w">      </span><span class="c">! Last call to adjust block positioning.</span>
+
+<span class="w">      </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">nordp1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_wp</span><span class="p">],</span><span class="w"> </span><span class="mi">0_ip</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="n">ir</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">mdg</span><span class="p">)</span>
+<span class="w">      </span><span class="k">call </span><span class="n">dbndac</span><span class="w"> </span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">ipp</span><span class="p">,</span><span class="w"> </span><span class="n">ir</span><span class="p">,</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">np1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">end if</span>
+
+<span class="k">   </span><span class="n">band</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">band</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">nconst</span><span class="o">==</span><span class="mi">0</span>
+<span class="w">   </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">n</span>
+<span class="w">      </span><span class="n">band</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">band</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">)</span><span class="o">/=</span><span class="mf">0.0_wp</span>
+<span class="w">   </span><span class="k">end do</span>
+
+<span class="w">   </span><span class="c">! Process banded least squares equations.</span>
+
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">band</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      call </span><span class="n">dbndsl</span><span class="w"> </span><span class="p">(</span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">ipp</span><span class="p">,</span><span class="w"> </span><span class="n">ir</span><span class="p">,</span><span class="w"> </span><span class="n">coeff</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">rnorm</span><span class="p">)</span>
+<span class="w">      </span><span class="k">return</span>
+<span class="k">   end if</span>
+
+<span class="w">   </span><span class="c">! Check further for sufficient storage in working arrays.</span>
+
+<span class="w">   </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">iw1</span><span class="o">&lt;</span><span class="n">lw</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      write</span><span class="w"> </span><span class="p">(</span><span class="n">xern1</span><span class="p">,</span><span class="w"> </span><span class="s1">'(I8)'</span><span class="p">)</span><span class="w"> </span><span class="n">lw</span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">'IN DFC, INSUFFICIENT STORAGE FOR W(*).  CHECK LW = '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">xern1</span>
+<span class="w">      </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">return</span>
+<span class="k">   end if</span>
+
+<span class="k">   if</span><span class="w"> </span><span class="p">(</span><span class="n">iw2</span><span class="o">&lt;</span><span class="n">intw1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">      write</span><span class="w"> </span><span class="p">(</span><span class="n">xern1</span><span class="p">,</span><span class="w"> </span><span class="s1">'(I8)'</span><span class="p">)</span><span class="w"> </span><span class="n">intw1</span>
+<span class="w">      </span><span class="k">write</span><span class="p">(</span><span class="o">*</span><span class="p">,</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="s1">'IN DFC, INSUFFICIENT STORAGE FOR IW(*).  CHECK IW1 = '</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">xern1</span>
+<span class="w">      </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="mi">1</span>
+<span class="w">      </span><span class="k">return</span>
+<span class="k">   end if</span>
+
+<span class="w">   </span><span class="c">! Write equality constraints.</span>
+<span class="w">   </span><span class="c">! Analyze constraint indicators for an equality constraint.</span>
+
+<span class="w">   </span><span class="n">neqcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">do </span><span class="n">idata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">nconst</span>
+<span class="w">      </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nderiv</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+<span class="w">      </span><span class="n">itype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">itype</span><span class="o">&gt;</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">         </span><span class="n">ideriv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="o">/</span><span class="mi">4</span>
+<span class="w">         </span><span class="n">neqcon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">neqcon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">ileft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nord</span>
+<span class="w">         </span><span class="n">xval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xconst</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+
+<span class="w">         </span><span class="k">do</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">xval</span><span class="o">&lt;</span><span class="n">bkpt</span><span class="p">(</span><span class="n">ileft</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">ileft</span><span class="o">&gt;=</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+<span class="k">            </span><span class="n">ileft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ileft</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">end do</span>
+
+<span class="k">         call </span><span class="n">dfspvd</span><span class="w"> </span><span class="p">(</span><span class="n">bkpt</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">xval</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">,</span><span class="w"> </span><span class="n">ideriv</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">np1</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_wp</span><span class="p">],</span><span class="w"> </span><span class="mi">0_ip</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">neqcon</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">mdw</span><span class="p">)</span>
+<span class="w">         </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">ideriv</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">neqcon</span><span class="p">,</span><span class="n">ileft</span><span class="o">-</span><span class="n">nordm1</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                     </span><span class="n">mdw</span><span class="p">)</span>
+
+<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">itype</span><span class="o">==</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">w</span><span class="p">(</span><span class="n">neqcon</span><span class="p">,</span><span class="n">np1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">yconst</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+<span class="w">         </span><span class="k">else</span>
+<span class="k">            </span><span class="n">ileft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nord</span>
+<span class="w">            </span><span class="n">yval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">yconst</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+
+<span class="w">            </span><span class="k">do</span>
+<span class="k">               if</span><span class="w"> </span><span class="p">(</span><span class="n">yval</span><span class="o">&lt;</span><span class="n">bkpt</span><span class="p">(</span><span class="n">ileft</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">ileft</span><span class="o">&gt;=</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+<span class="k">               </span><span class="n">ileft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ileft</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">            </span><span class="k">end do</span>
+
+<span class="k">            call </span><span class="n">dfspvd</span><span class="w"> </span><span class="p">(</span><span class="n">bkpt</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">yval</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">,</span><span class="w"> </span><span class="n">ideriv</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">            </span><span class="k">call </span><span class="n">daxpy</span><span class="w"> </span><span class="p">(</span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0_wp</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">(</span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">ideriv</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                        </span><span class="n">w</span><span class="p">(</span><span class="n">neqcon</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="o">-</span><span class="n">nordm1</span><span class="p">),</span><span class="w"> </span><span class="n">mdw</span><span class="p">)</span>
+<span class="w">         </span><span class="k">end if</span>
+<span class="k">      end if</span>
+<span class="k">   end do</span>
+
+<span class="w">   </span><span class="c">! Transfer least squares data.</span>
+
+<span class="w">   </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">np1</span>
+<span class="w">      </span><span class="n">irow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">neqcon</span>
+<span class="w">      </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_wp</span><span class="p">],</span><span class="w"> </span><span class="mi">0_ip</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">mdw</span><span class="p">)</span>
+<span class="w">      </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">np1</span><span class="o">-</span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">),</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">mdw</span><span class="p">)</span>
+<span class="w">      </span><span class="n">w</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="n">np1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="p">(</span><span class="n">i</span><span class="p">,</span><span class="n">nordp1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">end do</span>
+
+<span class="w">   </span><span class="c">! Write inequality constraints.</span>
+<span class="w">   </span><span class="c">! Analyze constraint indicators for inequality constraints.</span>
+
+<span class="w">   </span><span class="n">nincon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">   </span><span class="k">do </span><span class="n">idata</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="n">nconst</span>
+<span class="w">      </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nderiv</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+<span class="w">      </span><span class="n">itype</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">mod</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="mi">4</span><span class="p">)</span>
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">itype</span><span class="o">&lt;</span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">         </span><span class="n">ideriv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="o">/</span><span class="mi">4</span>
+<span class="w">         </span><span class="n">nincon</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nincon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="n">ileft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nord</span>
+<span class="w">         </span><span class="n">xval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">xconst</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+
+<span class="w">         </span><span class="k">do</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">xval</span><span class="o">&lt;</span><span class="n">bkpt</span><span class="p">(</span><span class="n">ileft</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="p">.</span><span class="nb">or</span><span class="p">.</span><span class="w"> </span><span class="n">ileft</span><span class="o">&gt;=</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="k">exit</span>
+<span class="k">            </span><span class="n">ileft</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ileft</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">         </span><span class="k">end do</span>
+
+<span class="k">         call </span><span class="n">dfspvd</span><span class="w"> </span><span class="p">(</span><span class="n">bkpt</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">xval</span><span class="p">,</span><span class="w"> </span><span class="n">ileft</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">,</span><span class="w"> </span><span class="n">ideriv</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">         </span><span class="n">irow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">neqcon</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">np1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nincon</span>
+<span class="w">         </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="mf">0.0_wp</span><span class="p">],</span><span class="w"> </span><span class="mi">0_ip</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="n">mdw</span><span class="p">)</span>
+<span class="w">         </span><span class="n">intrvl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ileft</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">nordm1</span>
+<span class="w">         </span><span class="k">call </span><span class="n">dcopy</span><span class="w"> </span><span class="p">(</span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">bf</span><span class="p">(</span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">ideriv</span><span class="o">+</span><span class="mi">1</span><span class="p">),</span><span class="w"> </span><span class="mi">1_ip</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="w"> </span><span class="n">intrvl</span><span class="p">),</span><span class="w"> </span><span class="n">mdw</span><span class="p">)</span>
+
+<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">itype</span><span class="o">==</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">w</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="n">np1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">yconst</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+<span class="w">         </span><span class="k">else</span>
+<span class="k">            </span><span class="n">w</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="n">np1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">yconst</span><span class="p">(</span><span class="n">idata</span><span class="p">)</span>
+<span class="w">            </span><span class="k">call </span><span class="n">dscal</span><span class="w"> </span><span class="p">(</span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="o">-</span><span class="mf">1.0_wp</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">irow</span><span class="p">,</span><span class="w"> </span><span class="n">intrvl</span><span class="p">),</span><span class="w"> </span><span class="n">mdw</span><span class="p">)</span>
+<span class="w">         </span><span class="k">end if</span>
+<span class="k">      end if</span>
+<span class="k">   end do</span>
+
+<span class="w">   </span><span class="c">! Solve constrained least squares equations.</span>
+
+<span class="w">   </span><span class="k">call </span><span class="n">dlsei</span><span class="p">(</span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">mdw</span><span class="p">,</span><span class="w"> </span><span class="n">neqcon</span><span class="p">,</span><span class="w"> </span><span class="n">np1</span><span class="p">,</span><span class="w"> </span><span class="n">nincon</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">prgopt</span><span class="p">,</span><span class="w"> </span><span class="n">coeff</span><span class="p">,</span><span class="w"> </span><span class="n">rnorme</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">              </span><span class="n">rnorml</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="n">work</span><span class="p">,</span><span class="w"> </span><span class="n">iwork</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">end subroutine </span><span class="n">dfcmn</span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              bspline-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

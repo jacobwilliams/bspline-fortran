@@ -1,0 +1,988 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="BSPLINE-FORTRAN -- Multidimensional B-Spline Interpolation of Data on a Regular Grid">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>dh12 &ndash; bspline-fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">bspline-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>dh12
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.9% of total for procedures.">84 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/bspline_defc_module.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/bspline_defc_module.f90.html'>bspline_defc_module.F90</a></li>
+                <li class="breadcrumb-item"><a href='../module/bspline_defc_module.html'>bspline_defc_module</a></li>
+            <li class="breadcrumb-item active" aria-current="page">dh12</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/dh12.html#src">dh12</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>private  subroutine dh12(Mode, Lpivot, l1, m, u, Iue, Up, c, Ice, Icv, Ncv)  
+</h2>
+    
+
+    <p>Construction and/or application of a single
+  Householder transformation. <code>Q = I + U*(U**T)/B</code></p>
+<h3>Reference</h3>
+<ul>
+<li>C.L.Lawson and R.J.Hanson, Jet Propulsion Laboratory, 1973 Jun 12
+    to appear in 'Solving Least Squares Problems', Prentice-Hall, 1974</li>
+</ul>
+<h3>Revision history</h3>
+<ul>
+<li>790101  DATE WRITTEN</li>
+<li>890531  Changed all specific intrinsics to generic.  (WRB)</li>
+<li>890831  Modified array declarations.  (WRB)</li>
+<li>891214  Prologue converted to Version 4.0 format.  (BAB)</li>
+<li>900328  Added TYPE section.  (WRB)</li>
+<li>900911  Added DDOT to real(wp) statement.  (WRB)</li>
+</ul>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mode~2"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Mode</strong></td>
+            <td>
+                <p>1 or 2   to select algorithm  H1  or  H2 .</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-lpivot"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Lpivot</strong></td>
+            <td>
+                <p>the index of the pivot element.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-l1"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>l1</strong></td>
+            <td>
+                <p>If <code>L1 &lt;= M</code> the transformation will be constructed to
+zero elements indexed from <code>L1</code> through <code>M</code>. If <code>L1 &gt; M</code>
+the subroutine does an identity transformation.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-m"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>m</strong></td>
+            <td>
+                <p>see <code>l1</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-u"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>u</strong>(Iue,*)</td>
+            <td>
+                <p>On entry to H1 <code>U()</code> contains the pivot vector.
+On exit from H1 <code>U()</code> and <code>UP</code>
+contain quantities defining the vector <code>U</code> of the
+Householder transformation.   On entry to H2 <code>U()</code>
+and <code>UP</code> should contain quantities previously computed
+by H1.  These will not be modified by H2.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iue"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Iue</strong></td>
+            <td>
+                <p>the storage increment between elements of <code>U</code>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-up"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Up</strong></td>
+            <td>
+                <p>see <code>u</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-c"></span>
+              real(kind=wp),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>c</strong>(*)</td>
+            <td>
+                <p>On entry to H1 or H2 <code>C()</code> contains a matrix which will be
+regarded as a set of vectors to which the Householder
+transformation is to be applied.  On exit <code>C()</code> contains the
+set of transformed vectors.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ice"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Ice</strong></td>
+            <td>
+                <p>Storage increment between elements of vectors in <code>C()</code>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-icv"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Icv</strong></td>
+            <td>
+                <p>Storage increment between vectors in <code>C()</code>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ncv"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Ncv</strong></td>
+            <td>
+                <p>Number of vectors in <code>C()</code> to be transformed. If <code>NCV &lt;= 0</code>
+no operations will be done on <code>C()</code>.</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~dh12~~CallsGraph Pages: 1 -->
+<svg id="procdh12CallsGraph" width="152pt" height="116pt"
+ viewBox="0.00 0.00 152.00 116.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~dh12~~CallsGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 112.27)">
+<title>proc~~dh12~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-112.27 148,-112.27 148,4 -4,4"/>
+<!-- proc~dh12 -->
+<g id="proc~~dh12~~CallsGraph_node1" class="node">
+<title>proc~dh12</title>
+<polygon fill="none" stroke="black" points="54,-66.27 0,-66.27 0,-42 54,-42 54,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50">dh12</text>
+</g>
+<!-- proc~daxpy -->
+<g id="proc~~dh12~~CallsGraph_node2" class="node">
+<title>proc~daxpy</title>
+<g id="a_proc~~dh12~~CallsGraph_node2"><a xlink:href="../proc/daxpy.html" xlink:title="daxpy">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-108.27 90,-108.27 90,-84 144,-84 144,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-92.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">daxpy</text>
+</a>
+</g>
+</g>
+<!-- proc~dh12&#45;&gt;proc~daxpy -->
+<g id="proc~~dh12~~CallsGraph_edge1" class="edge">
+<title>proc~dh12&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M54.4,-66.74C62.23,-70.47 70.96,-74.64 79.32,-78.63"/>
+<polygon fill="#000000" stroke="#000000" points="77.72,-81.74 88.25,-82.89 80.73,-75.42 77.72,-81.74"/>
+</g>
+<!-- proc~ddot -->
+<g id="proc~~dh12~~CallsGraph_node3" class="node">
+<title>proc~ddot</title>
+<g id="a_proc~~dh12~~CallsGraph_node3"><a xlink:href="../proc/ddot.html" xlink:title="ddot">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="144,-66.27 90,-66.27 90,-42 144,-42 144,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ddot</text>
+</a>
+</g>
+</g>
+<!-- proc~dh12&#45;&gt;proc~ddot -->
+<g id="proc~~dh12~~CallsGraph_edge2" class="edge">
+<title>proc~dh12&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M54.4,-54.13C61.89,-54.13 70.18,-54.13 78.2,-54.13"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-57.64 88.1,-54.14 78.1,-50.64 78.1,-57.64"/>
+</g>
+<!-- proc~dswap -->
+<g id="proc~~dh12~~CallsGraph_node4" class="node">
+<title>proc~dswap</title>
+<g id="a_proc~~dh12~~CallsGraph_node4"><a xlink:href="../proc/dswap.html" xlink:title="dswap">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-24.27 90,-24.27 90,0 144,0 144,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dswap</text>
+</a>
+</g>
+</g>
+<!-- proc~dh12&#45;&gt;proc~dswap -->
+<g id="proc~~dh12~~CallsGraph_edge3" class="edge">
+<title>proc~dh12&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M54.4,-41.53C62.23,-37.8 70.96,-33.63 79.32,-29.64"/>
+<polygon fill="#000000" stroke="#000000" points="80.73,-32.85 88.25,-25.38 77.72,-26.53 80.73,-32.85"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~dh12~~CalledByGraph Pages: 1 -->
+<svg id="procdh12CalledByGraph" width="641pt" height="184pt"
+ viewBox="0.00 0.00 641.00 184.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~dh12~~CalledByGraph" class="graph" transform="scale(0.819693 0.819693) rotate(0) translate(4 220.27)">
+<title>proc~~dh12~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-220.27 778,-220.27 778,4 -4,4"/>
+<!-- proc~dh12 -->
+<g id="proc~~dh12~~CalledByGraph_node1" class="node">
+<title>proc~dh12</title>
+<polygon fill="none" stroke="black" points="774,-121.27 720,-121.27 720,-97 774,-97 774,-121.27"/>
+<text xml:space="preserve" text-anchor="middle" x="747" y="-105.53" font-family="Helvetica,sans-Serif" font-size="10.50">dh12</text>
+</g>
+<!-- proc~dbndac -->
+<g id="proc~~dh12~~CalledByGraph_node2" class="node">
+<title>proc~dbndac</title>
+<g id="a_proc~~dh12~~CalledByGraph_node2"><a xlink:href="../proc/dbndac.html" xlink:title="dbndac">
+<polygon fill="#d9534f" stroke="#d9534f" points="234,-216.27 180,-216.27 180,-192 234,-192 234,-216.27"/>
+<text xml:space="preserve" text-anchor="middle" x="207" y="-200.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbndac</text>
+</a>
+</g>
+</g>
+<!-- proc~dbndac&#45;&gt;proc~dh12 -->
+<g id="proc~~dh12~~CalledByGraph_edge1" class="edge">
+<title>proc~dbndac&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M234.24,-204.13C268.96,-204.13 332.07,-204.13 386,-204.13 386,-204.13 386,-204.13 568,-204.13 622.68,-204.13 636.77,-190.69 684,-163.13 699.72,-153.96 715.16,-140.53 726.7,-129.36"/>
+<polygon fill="#000000" stroke="#000000" points="729.03,-131.98 733.63,-122.44 724.09,-127.03 729.03,-131.98"/>
+</g>
+<!-- proc~dhfti -->
+<g id="proc~~dh12~~CalledByGraph_node3" class="node">
+<title>proc~dhfti</title>
+<g id="a_proc~~dh12~~CalledByGraph_node3"><a xlink:href="../proc/dhfti.html" xlink:title="dhfti">
+<polygon fill="#d9534f" stroke="#d9534f" points="504,-100.27 450,-100.27 450,-76 504,-76 504,-100.27"/>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-84.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dhfti</text>
+</a>
+</g>
+</g>
+<!-- proc~dhfti&#45;&gt;proc~dh12 -->
+<g id="proc~~dh12~~CalledByGraph_edge2" class="edge">
+<title>proc~dhfti&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M504.18,-90.19C551.92,-93.93 653.23,-101.87 708.36,-106.19"/>
+<polygon fill="#000000" stroke="#000000" points="707.96,-109.66 718.2,-106.96 708.5,-102.69 707.96,-109.66"/>
+</g>
+<!-- proc~dlsei -->
+<g id="proc~~dh12~~CalledByGraph_node4" class="node">
+<title>proc~dlsei</title>
+<g id="a_proc~~dh12~~CalledByGraph_node4"><a xlink:href="../proc/dlsei.html" xlink:title="dlsei">
+<polygon fill="#d9534f" stroke="#d9534f" points="234,-174.27 180,-174.27 180,-150 234,-150 234,-174.27"/>
+<text xml:space="preserve" text-anchor="middle" x="207" y="-158.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlsei</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dh12 -->
+<g id="proc~~dh12~~CalledByGraph_edge3" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M234.23,-163.09C268.95,-164.28 332.06,-166.13 386,-166.13 386,-166.13 386,-166.13 568,-166.13 620.49,-166.13 677.72,-143.38 712.74,-126.62"/>
+<polygon fill="#000000" stroke="#000000" points="714.07,-129.86 721.5,-122.31 710.99,-123.58 714.07,-129.86"/>
+</g>
+<!-- proc~dlsi -->
+<g id="proc~~dh12~~CalledByGraph_node5" class="node">
+<title>proc~dlsi</title>
+<g id="a_proc~~dh12~~CalledByGraph_node5"><a xlink:href="../proc/dlsi.html" xlink:title="dlsi">
+<polygon fill="#d9534f" stroke="#d9534f" points="324,-120.27 270,-120.27 270,-96 324,-96 324,-120.27"/>
+<text xml:space="preserve" text-anchor="middle" x="297" y="-104.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlsi</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dlsi -->
+<g id="proc~~dh12~~CalledByGraph_edge11" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dlsi</title>
+<path fill="none" stroke="#000000" d="M228.41,-149.61C239.63,-142.73 253.75,-134.06 266.18,-126.43"/>
+<polygon fill="#000000" stroke="#000000" points="267.72,-129.6 274.41,-121.38 264.06,-123.63 267.72,-129.6"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dh12 -->
+<g id="proc~~dh12~~CalledByGraph_edge4" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M324.43,-112.98C359.1,-118.9 421.89,-128.13 476,-128.13 476,-128.13 476,-128.13 568,-128.13 616.8,-128.13 672.69,-120.99 708.63,-115.46"/>
+<polygon fill="#000000" stroke="#000000" points="708.73,-118.99 718.06,-113.97 707.64,-112.07 708.73,-118.99"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dhfti -->
+<g id="proc~~dh12~~CalledByGraph_edge9" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dhfti</title>
+<path fill="none" stroke="#000000" d="M324.26,-105.18C354.37,-101.8 403.96,-96.23 438.21,-92.38"/>
+<polygon fill="#000000" stroke="#000000" points="438.58,-95.86 448.12,-91.27 437.8,-88.91 438.58,-95.86"/>
+</g>
+<!-- proc~dlpdp -->
+<g id="proc~~dh12~~CalledByGraph_node13" class="node">
+<title>proc~dlpdp</title>
+<g id="a_proc~~dh12~~CalledByGraph_node13"><a xlink:href="../proc/dlpdp.html" xlink:title="dlpdp">
+<polygon fill="#d9534f" stroke="#d9534f" points="414,-59.27 360,-59.27 360,-35 414,-35 414,-59.27"/>
+<text xml:space="preserve" text-anchor="middle" x="387" y="-43.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlpdp</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dlpdp -->
+<g id="proc~~dh12~~CalledByGraph_edge17" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dlpdp</title>
+<path fill="none" stroke="#000000" d="M315.81,-95.79C328.13,-87.25 344.76,-75.72 358.75,-66.03"/>
+<polygon fill="#000000" stroke="#000000" points="360.45,-69.11 366.67,-60.53 356.46,-63.35 360.45,-69.11"/>
+</g>
+<!-- proc~dwnlit -->
+<g id="proc~~dh12~~CalledByGraph_node6" class="node">
+<title>proc~dwnlit</title>
+<g id="a_proc~~dh12~~CalledByGraph_node6"><a xlink:href="../proc/dwnlit.html" xlink:title="dwnlit">
+<polygon fill="#d9534f" stroke="#d9534f" points="684,-24.27 630,-24.27 630,0 684,0 684,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="657" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlit</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dh12 -->
+<g id="proc~~dh12~~CalledByGraph_edge5" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M670.87,-24.66C675.11,-28.88 679.82,-33.66 684,-38.13 699.31,-54.51 715.99,-73.69 728.19,-87.99"/>
+<polygon fill="#000000" stroke="#000000" points="725.38,-90.09 734.52,-95.44 730.71,-85.56 725.38,-90.09"/>
+</g>
+<!-- proc~dwnlsm -->
+<g id="proc~~dh12~~CalledByGraph_node7" class="node">
+<title>proc~dwnlsm</title>
+<g id="a_proc~~dh12~~CalledByGraph_node7"><a xlink:href="../proc/dwnlsm.html" xlink:title="dwnlsm">
+<polygon fill="#d9534f" stroke="#d9534f" points="594,-58.27 540,-58.27 540,-34 594,-34 594,-58.27"/>
+<text xml:space="preserve" text-anchor="middle" x="567" y="-42.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlsm</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dh12 -->
+<g id="proc~~dh12~~CalledByGraph_edge6" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M594.35,-51.09C618.23,-56.02 654.15,-64.52 684,-76.13 694.51,-80.23 705.53,-85.67 715.31,-90.96"/>
+<polygon fill="#000000" stroke="#000000" points="713.59,-94.01 724.03,-95.82 717,-87.89 713.59,-94.01"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dwnlit -->
+<g id="proc~~dh12~~CalledByGraph_edge12" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dwnlit</title>
+<path fill="none" stroke="#000000" d="M594.4,-35.93C602.15,-32.94 610.76,-29.61 619.04,-26.42"/>
+<polygon fill="#000000" stroke="#000000" points="620.14,-29.74 628.2,-22.87 617.61,-23.21 620.14,-29.74"/>
+</g>
+<!-- proc~defcmn -->
+<g id="proc~~dh12~~CalledByGraph_node8" class="node">
+<title>proc~defcmn</title>
+<g id="a_proc~~dh12~~CalledByGraph_node8"><a xlink:href="../proc/defcmn.html" xlink:title="defcmn">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-216.27 90,-216.27 90,-192 144,-192 144,-216.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-200.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">defcmn</text>
+</a>
+</g>
+</g>
+<!-- proc~defcmn&#45;&gt;proc~dbndac -->
+<g id="proc~~dh12~~CalledByGraph_edge7" class="edge">
+<title>proc~defcmn&#45;&gt;proc~dbndac</title>
+<path fill="none" stroke="#000000" d="M144.4,-204.13C151.89,-204.13 160.18,-204.13 168.2,-204.13"/>
+<polygon fill="#000000" stroke="#000000" points="168.1,-207.64 178.1,-204.14 168.1,-200.64 168.1,-207.64"/>
+</g>
+<!-- proc~dfcmn -->
+<g id="proc~~dh12~~CalledByGraph_node9" class="node">
+<title>proc~dfcmn</title>
+<g id="a_proc~~dh12~~CalledByGraph_node9"><a xlink:href="../proc/dfcmn.html" xlink:title="dfcmn">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-174.27 90,-174.27 90,-150 144,-150 144,-174.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-158.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfcmn</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dbndac -->
+<g id="proc~~dh12~~CalledByGraph_edge8" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dbndac</title>
+<path fill="none" stroke="#000000" d="M144.4,-174.74C152.23,-178.47 160.96,-182.64 169.32,-186.63"/>
+<polygon fill="#000000" stroke="#000000" points="167.72,-189.74 178.25,-190.89 170.73,-183.42 167.72,-189.74"/>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dlsei -->
+<g id="proc~~dh12~~CalledByGraph_edge10" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dlsei</title>
+<path fill="none" stroke="#000000" d="M144.4,-162.13C151.89,-162.13 160.18,-162.13 168.2,-162.13"/>
+<polygon fill="#000000" stroke="#000000" points="168.1,-165.64 178.1,-162.14 168.1,-158.64 168.1,-165.64"/>
+</g>
+<!-- proc~dwnnls -->
+<g id="proc~~dh12~~CalledByGraph_node10" class="node">
+<title>proc~dwnnls</title>
+<g id="a_proc~~dh12~~CalledByGraph_node10"><a xlink:href="../proc/dwnnls.html" xlink:title="dwnnls">
+<polygon fill="#d9534f" stroke="#d9534f" points="504,-58.27 450,-58.27 450,-34 504,-34 504,-58.27"/>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-42.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnnls</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnnls&#45;&gt;proc~dwnlsm -->
+<g id="proc~~dh12~~CalledByGraph_edge13" class="edge">
+<title>proc~dwnnls&#45;&gt;proc~dwnlsm</title>
+<path fill="none" stroke="#000000" d="M504.4,-46.13C511.89,-46.13 520.18,-46.13 528.2,-46.13"/>
+<polygon fill="#000000" stroke="#000000" points="528.1,-49.64 538.1,-46.14 528.1,-42.64 528.1,-49.64"/>
+</g>
+<!-- proc~defc -->
+<g id="proc~~dh12~~CalledByGraph_node11" class="node">
+<title>proc~defc</title>
+<g id="a_proc~~dh12~~CalledByGraph_node11"><a xlink:href="../proc/defc.html" xlink:title="defc">
+<polygon fill="#d9534f" stroke="#d9534f" points="54,-216.27 0,-216.27 0,-192 54,-192 54,-216.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-200.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">defc</text>
+</a>
+</g>
+</g>
+<!-- proc~defc&#45;&gt;proc~defcmn -->
+<g id="proc~~dh12~~CalledByGraph_edge14" class="edge">
+<title>proc~defc&#45;&gt;proc~defcmn</title>
+<path fill="none" stroke="#000000" d="M54.4,-204.13C61.89,-204.13 70.18,-204.13 78.2,-204.13"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-207.64 88.1,-204.14 78.1,-200.64 78.1,-207.64"/>
+</g>
+<!-- proc~dfc -->
+<g id="proc~~dh12~~CalledByGraph_node12" class="node">
+<title>proc~dfc</title>
+<g id="a_proc~~dh12~~CalledByGraph_node12"><a xlink:href="../proc/dfc.html" xlink:title="dfc">
+<polygon fill="#d9534f" stroke="#d9534f" points="54,-174.27 0,-174.27 0,-150 54,-150 54,-174.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-158.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfc</text>
+</a>
+</g>
+</g>
+<!-- proc~dfc&#45;&gt;proc~dfcmn -->
+<g id="proc~~dh12~~CalledByGraph_edge15" class="edge">
+<title>proc~dfc&#45;&gt;proc~dfcmn</title>
+<path fill="none" stroke="#000000" d="M54.4,-162.13C61.89,-162.13 70.18,-162.13 78.2,-162.13"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-165.64 88.1,-162.14 78.1,-158.64 78.1,-165.64"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dwnnls -->
+<g id="proc~~dh12~~CalledByGraph_edge16" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dwnnls</title>
+<path fill="none" stroke="#000000" d="M414.4,-46.83C421.89,-46.75 430.18,-46.66 438.2,-46.56"/>
+<polygon fill="#000000" stroke="#000000" points="438.14,-50.07 448.1,-46.45 438.06,-43.07 438.14,-50.07"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocdh12CalledByGraph = svgPanZoom('#procdh12CalledByGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">    </span><span class="k">subroutine </span><span class="n">dh12</span><span class="p">(</span><span class="n">Mode</span><span class="p">,</span><span class="w"> </span><span class="n">Lpivot</span><span class="p">,</span><span class="w"> </span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">,</span><span class="w"> </span><span class="n">Iue</span><span class="p">,</span><span class="w"> </span><span class="n">Up</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">Ice</span><span class="p">,</span><span class="w"> </span><span class="n">Icv</span><span class="p">,</span><span class="w"> </span><span class="n">Ncv</span><span class="p">)</span>
+
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Mode</span><span class="w"> </span><span class="c">!! 1 or 2   to select algorithm  H1  or  H2 .</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Lpivot</span><span class="w"> </span><span class="c">!! the index of the pivot element.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">l1</span><span class="w"> </span><span class="c">!! If `L1 &lt;= M` the transformation will be constructed to</span>
+<span class="w">                             </span><span class="c">!! zero elements indexed from `L1` through `M`. If `L1 &gt; M`</span>
+<span class="w">                             </span><span class="c">!! the subroutine does an identity transformation.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="c">!! see `l1`</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Iue</span><span class="w"> </span><span class="c">!! the storage increment between elements of `U`.</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="n">Iue</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! On entry to H1 `U()` contains the pivot vector.</span>
+<span class="w">                                        </span><span class="c">!! On exit from H1 `U()` and `UP`</span>
+<span class="w">                                        </span><span class="c">!! contain quantities defining the vector `U` of the</span>
+<span class="w">                                        </span><span class="c">!! Householder transformation.   On entry to H2 `U()`</span>
+<span class="w">                                        </span><span class="c">!! and `UP` should contain quantities previously computed</span>
+<span class="w">                                        </span><span class="c">!! by H1.  These will not be modified by H2.</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w">  </span><span class="kd">::</span><span class="w"> </span><span class="n">Up</span><span class="w"> </span><span class="c">!! see `u`</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! On entry to H1 or H2 `C()` contains a matrix which will be</span>
+<span class="w">                                   </span><span class="c">!! regarded as a set of vectors to which the Householder</span>
+<span class="w">                                   </span><span class="c">!! transformation is to be applied.  On exit `C()` contains the</span>
+<span class="w">                                   </span><span class="c">!! set of transformed vectors.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ice</span><span class="w"> </span><span class="c">!! Storage increment between elements of vectors in `C()`.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Icv</span><span class="w"> </span><span class="c">!! Storage increment between vectors in `C()`.</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Ncv</span><span class="w"> </span><span class="c">!! Number of vectors in `C()` to be transformed. If `NCV &lt;= 0`</span>
+<span class="w">                              </span><span class="c">!! no operations will be done on `C()`.</span>
+
+<span class="w">      </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">incr</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">,</span><span class="w"> </span><span class="n">kl1</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                 </span><span class="n">kl2</span><span class="p">,</span><span class="w"> </span><span class="n">klp</span><span class="p">,</span><span class="w"> </span><span class="n">l1m1</span><span class="p">,</span><span class="w"> </span><span class="n">mml1p2</span>
+<span class="w">      </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="n">cl</span><span class="p">,</span><span class="w"> </span><span class="n">clinv</span><span class="p">,</span><span class="w"> </span><span class="n">ul1m1</span><span class="p">,</span><span class="w"> </span><span class="n">sm</span>
+
+<span class="w">      </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="w"> </span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">one</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0_wp</span>
+
+<span class="w">      </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">Lpivot</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">Lpivot</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">l1</span><span class="w"> </span><span class="p">.</span><span class="nb">and</span><span class="p">.</span><span class="w"> </span><span class="n">l1</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">         </span><span class="n">cl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Lpivot</span><span class="p">))</span>
+<span class="w">         </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Mode</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="w">            </span><span class="c">! ****** CONSTRUCT THE TRANSFORMATION. ******</span>
+<span class="w">            </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+<span class="w">               </span><span class="n">cl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)),</span><span class="w"> </span><span class="n">cl</span><span class="p">)</span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">            if</span><span class="w"> </span><span class="p">(</span><span class="n">cl</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0_wp</span><span class="p">)</span><span class="w"> </span><span class="k">return</span>
+<span class="k">            </span><span class="n">clinv</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">one</span><span class="o">/</span><span class="n">cl</span>
+<span class="w">            </span><span class="n">sm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Lpivot</span><span class="p">)</span><span class="o">*</span><span class="n">clinv</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+<span class="w">            </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+<span class="w">               </span><span class="n">sm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">j</span><span class="p">)</span><span class="o">*</span><span class="n">clinv</span><span class="p">)</span><span class="o">**</span><span class="mi">2</span>
+<span class="w">            </span><span class="k">end do</span>
+<span class="k">            </span><span class="n">cl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cl</span><span class="o">*</span><span class="nb">sqrt</span><span class="p">(</span><span class="n">sm</span><span class="p">)</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Lpivot</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mf">0.0_wp</span><span class="p">)</span><span class="w"> </span><span class="n">cl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">cl</span>
+<span class="w">            </span><span class="n">Up</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Lpivot</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">cl</span>
+<span class="w">            </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Lpivot</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cl</span>
+<span class="w">            </span><span class="c">! ****** APPLY THE TRANSFORMATION  I+U*(U**T)/B  TO C. ******</span>
+<span class="w">         </span><span class="k">else if</span><span class="w"> </span><span class="p">(</span><span class="n">cl</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mf">0.0_wp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            return</span>
+<span class="k">         end if</span>
+
+<span class="k">         if</span><span class="w"> </span><span class="p">(</span><span class="n">Ncv</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">            </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Up</span><span class="o">*</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Lpivot</span><span class="p">)</span>
+<span class="w">            </span><span class="c">! B  MUST BE NONPOSITIVE HERE.  IF B = 0., RETURN.</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">0.0_wp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">               </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">one</span><span class="o">/</span><span class="n">b</span>
+<span class="w">               </span><span class="n">mml1p2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">l1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">               </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">mml1p2</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">20</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                  </span><span class="n">i2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Icv</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ice</span><span class="o">*</span><span class="p">(</span><span class="n">Lpivot</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">incr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Ice</span><span class="o">*</span><span class="p">(</span><span class="n">l1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">Lpivot</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ncv</span>
+<span class="w">                     </span><span class="n">i2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Icv</span>
+<span class="w">                     </span><span class="n">i3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">incr</span>
+<span class="w">                     </span><span class="n">i4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i3</span>
+<span class="w">                     </span><span class="n">sm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">i2</span><span class="p">)</span><span class="o">*</span><span class="n">Up</span>
+<span class="w">                     </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+<span class="w">                        </span><span class="n">sm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sm</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">i3</span><span class="p">)</span><span class="o">*</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">                        </span><span class="n">i3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ice</span>
+<span class="w">                     </span><span class="k">end do</span>
+<span class="k">                     if</span><span class="w"> </span><span class="p">(</span><span class="n">sm</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="mf">0.0_wp</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                        </span><span class="n">sm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sm</span><span class="o">*</span><span class="n">b</span>
+<span class="w">                        </span><span class="n">c</span><span class="p">(</span><span class="n">i2</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">i2</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sm</span><span class="o">*</span><span class="n">Up</span>
+<span class="w">                        </span><span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l1</span><span class="p">,</span><span class="w"> </span><span class="n">m</span>
+<span class="w">                           </span><span class="n">c</span><span class="p">(</span><span class="n">i4</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">i4</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">sm</span><span class="o">*</span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">i</span><span class="p">)</span>
+<span class="w">                           </span><span class="n">i4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Ice</span>
+<span class="w">                        </span><span class="k">end do</span>
+<span class="k">                     end if</span>
+<span class="k">                  end do</span>
+<span class="k">               else</span>
+<span class="k">                  </span><span class="n">l1m1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">                  </span><span class="n">kl1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">l1m1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">Ice</span>
+<span class="w">                  </span><span class="n">kl2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kl1</span>
+<span class="w">                  </span><span class="n">klp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">Lpivot</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="n">Ice</span>
+<span class="w">                  </span><span class="n">ul1m1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">l1m1</span><span class="p">)</span>
+<span class="w">                  </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">l1m1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Up</span>
+<span class="w">                  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Lpivot</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">l1m1</span><span class="p">)</span><span class="w"> </span><span class="k">call </span><span class="n">dswap</span><span class="p">(</span><span class="n">Ncv</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">kl1</span><span class="p">),</span><span class="w"> </span><span class="n">Icv</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">klp</span><span class="p">),</span><span class="w"> </span><span class="n">Icv</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">do </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ncv</span>
+<span class="w">                     </span><span class="n">sm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ddot</span><span class="p">(</span><span class="n">mml1p2</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">l1m1</span><span class="p">),</span><span class="w"> </span><span class="n">Iue</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">kl1</span><span class="p">),</span><span class="w"> </span><span class="n">Ice</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">sm</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sm</span><span class="o">*</span><span class="n">b</span>
+<span class="w">                     </span><span class="k">call </span><span class="n">daxpy</span><span class="p">(</span><span class="n">mml1p2</span><span class="p">,</span><span class="w"> </span><span class="n">sm</span><span class="p">,</span><span class="w"> </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">l1m1</span><span class="p">),</span><span class="w"> </span><span class="n">Iue</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">kl1</span><span class="p">),</span><span class="w"> </span><span class="n">Ice</span><span class="p">)</span>
+<span class="w">                     </span><span class="n">kl1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kl1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">Icv</span>
+<span class="w">                  </span><span class="k">end do</span>
+<span class="k">                  </span><span class="n">u</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">l1m1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ul1m1</span>
+<span class="w">                  </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">Lpivot</span><span class="w"> </span><span class="o">/=</span><span class="w"> </span><span class="n">l1m1</span><span class="p">)</span><span class="w"> </span><span class="k">then</span>
+<span class="k">                     </span><span class="n">kl1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">kl2</span>
+<span class="w">                     </span><span class="k">call </span><span class="n">dswap</span><span class="p">(</span><span class="n">Ncv</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">kl1</span><span class="p">),</span><span class="w"> </span><span class="n">Icv</span><span class="p">,</span><span class="w"> </span><span class="n">c</span><span class="p">(</span><span class="n">klp</span><span class="p">),</span><span class="w"> </span><span class="n">Icv</span><span class="p">)</span>
+<span class="w">                  </span><span class="k">end if</span>
+<span class="k">               end if</span>
+<span class="k">            end if</span>
+<span class="k">         end if</span>
+<span class="k">      end if</span>
+
+<span class="k">   end subroutine </span><span class="n">dh12</span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              bspline-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

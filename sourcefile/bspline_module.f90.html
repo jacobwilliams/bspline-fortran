@@ -1,0 +1,405 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="BSPLINE-FORTRAN -- Multidimensional B-Spline Interpolation of Data on a Regular Grid">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>bspline_module.f90 &ndash; bspline-fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">bspline-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>bspline_module.f90
+      <small>Source File</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.1% of total for source files.">8 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/bspline_module.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+            <li class="breadcrumb-item active" aria-current="page">bspline_module.f90</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+        <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+      <div class="card mb-4">
+      <a data-bs-toggle="collapse" href="#mods-0"
+         aria-expanded="false" aria-controls="mods-0">
+         <h4 class="card-header bg-primary text-white">Modules</h4>
+      </a>
+      <div id="mods-0" class="collapse">
+        <div class="list-group list-group-flush">
+            <a class="list-group-item" href="../module/bspline_module.html">bspline_module</a>
+        </div>
+      </div>
+    </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../sourcefile/bspline_module.f90.html#src">bspline_module.f90</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    <div class="col-md-9" id='text'>
+      
+      <br>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">This file depends on</h3>
+          </div>
+          <div class="card-body">
+            <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: sourcefile~~bspline_module.f90~~EfferentGraph Pages: 1 -->
+<svg id="sourcefilebspline_modulef90EfferentGraph" width="641pt" height="136pt"
+ viewBox="0.00 0.00 641.00 136.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph" class="graph" transform="scale(0.950573 0.950573) rotate(0) translate(4 138.95)">
+<title>sourcefile~~bspline_module.f90~~EfferentGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-138.95 670.33,-138.95 670.33,4 -4,4"/>
+<!-- sourcefile~bspline_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_node1" class="node">
+<title>sourcefile~bspline_module.f90</title>
+<polygon fill="none" stroke="black" points="666.33,-60.27 550.56,-60.27 550.56,-36 666.33,-36 666.33,-60.27"/>
+<text xml:space="preserve" text-anchor="middle" x="608.45" y="-44.53" font-family="Helvetica,sans-Serif" font-size="10.50">bspline_module.f90</text>
+</g>
+<!-- sourcefile~bspline_defc_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_node2" class="node">
+<title>sourcefile~bspline_defc_module.f90</title>
+<g id="a_sourcefile~~bspline_module.f90~~EfferentGraph_node2"><a xlink:href="../sourcefile/bspline_defc_module.f90.html" xlink:title="bspline_defc_module.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="514.56,-120.27 368.04,-120.27 368.04,-96 514.56,-96 514.56,-120.27"/>
+<text xml:space="preserve" text-anchor="middle" x="441.3" y="-104.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_defc_module.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~bspline_module.f90&#45;&gt;sourcefile~bspline_defc_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge1" class="edge">
+<title>sourcefile~bspline_module.f90&#45;&gt;sourcefile~bspline_defc_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M573.49,-60.61C555.91,-67.06 534.09,-75.04 514.56,-82.13 505.92,-85.27 496.69,-88.6 487.81,-91.8"/>
+<polygon fill="#000000" stroke="#000000" points="486.88,-88.42 478.65,-95.1 489.25,-95 486.88,-88.42"/>
+</g>
+<!-- sourcefile~bspline_kinds_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_node3" class="node">
+<title>sourcefile~bspline_kinds_module.f90</title>
+<g id="a_sourcefile~~bspline_module.f90~~EfferentGraph_node3"><a xlink:href="../sourcefile/bspline_kinds_module.f90.html" xlink:title="bspline_kinds_module.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="151.02,-100.27 0,-100.27 0,-76 151.02,-76 151.02,-100.27"/>
+<text xml:space="preserve" text-anchor="middle" x="75.51" y="-84.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_kinds_module.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~bspline_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge2" class="edge">
+<title>sourcefile~bspline_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M550.21,-49.63C481.31,-51.85 362.18,-57.02 260.53,-68.13"/>
+</g>
+<!-- sourcefile~bspline_oo_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_node4" class="node">
+<title>sourcefile~bspline_oo_module.f90</title>
+<g id="a_sourcefile~~bspline_module.f90~~EfferentGraph_node4"><a xlink:href="../sourcefile/bspline_oo_module.f90.html" xlink:title="bspline_oo_module.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="508.56,-40.27 374.04,-40.27 374.04,-16 508.56,-16 508.56,-40.27"/>
+<text xml:space="preserve" text-anchor="middle" x="441.3" y="-24.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_oo_module.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~bspline_module.f90&#45;&gt;sourcefile~bspline_oo_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge3" class="edge">
+<title>sourcefile~bspline_module.f90&#45;&gt;sourcefile~bspline_oo_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M550.15,-41.19C540.47,-40.02 530.28,-38.79 520.18,-37.56"/>
+<polygon fill="#000000" stroke="#000000" points="520.7,-34.1 510.35,-36.37 519.86,-41.05 520.7,-34.1"/>
+</g>
+<!-- sourcefile~bspline_sub_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_node5" class="node">
+<title>sourcefile~bspline_sub_module.f90</title>
+<g id="a_sourcefile~~bspline_module.f90~~EfferentGraph_node5"><a xlink:href="../sourcefile/bspline_sub_module.f90.html" xlink:title="bspline_sub_module.f90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="329.42,-40.27 189.65,-40.27 189.65,-16 329.42,-16 329.42,-40.27"/>
+<text xml:space="preserve" text-anchor="middle" x="259.53" y="-24.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_sub_module.f90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~bspline_module.f90&#45;&gt;sourcefile~bspline_sub_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge4" class="edge">
+<title>sourcefile~bspline_module.f90&#45;&gt;sourcefile~bspline_sub_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M586.16,-35.67C567.87,-25.73 540.43,-12.59 514.56,-7.13 449.61,6.56 373.56,-3 321.72,-13.27"/>
+<polygon fill="#000000" stroke="#000000" points="321.29,-9.78 312.2,-15.23 322.7,-16.64 321.29,-9.78"/>
+</g>
+<!-- sourcefile~bspline_defc_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge6" class="edge">
+<title>sourcefile~bspline_defc_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M386.06,-120.71C334.51,-130.77 254.99,-141.33 187.02,-129.13 161.29,-124.51 133.73,-114.3 112.56,-105.22"/>
+<polygon fill="#000000" stroke="#000000" points="114.07,-102.06 103.5,-101.22 111.24,-108.46 114.07,-102.06"/>
+</g>
+<!-- sourcefile~bspline_blas_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_node6" class="node">
+<title>sourcefile~bspline_blas_module.f90</title>
+<g id="a_sourcefile~~bspline_module.f90~~EfferentGraph_node6"><a xlink:href="../sourcefile/bspline_blas_module.f90.html" xlink:title="bspline_blas_module.F90">
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="332.04,-120.27 187.02,-120.27 187.02,-96 332.04,-96 332.04,-120.27"/>
+<text xml:space="preserve" text-anchor="middle" x="259.53" y="-104.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_blas_module.F90</text>
+</a>
+</g>
+</g>
+<!-- sourcefile~bspline_defc_module.f90&#45;&gt;sourcefile~bspline_blas_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge5" class="edge">
+<title>sourcefile~bspline_defc_module.f90&#45;&gt;sourcefile~bspline_blas_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M367.7,-108.13C359.91,-108.13 351.94,-108.13 344.03,-108.13"/>
+<polygon fill="#000000" stroke="#000000" points="344.04,-104.63 334.04,-108.13 344.04,-111.63 344.04,-104.63"/>
+</g>
+<!-- sourcefile~bspline_oo_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge7" class="edge">
+<title>sourcefile~bspline_oo_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M396.43,-40.74C360.3,-50.42 307.57,-62.99 260.53,-68.13"/>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M258.53,-68.13C227.28,-71.55 193.02,-75.31 162.74,-78.64"/>
+<polygon fill="#000000" stroke="#000000" points="162.4,-75.16 152.84,-79.73 163.17,-82.11 162.4,-75.16"/>
+</g>
+<!-- sourcefile~bspline_oo_module.f90&#45;&gt;sourcefile~bspline_sub_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge8" class="edge">
+<title>sourcefile~bspline_oo_module.f90&#45;&gt;sourcefile~bspline_sub_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M373.62,-28.13C363.01,-28.13 351.94,-28.13 341.06,-28.13"/>
+<polygon fill="#000000" stroke="#000000" points="341.33,-24.63 331.33,-28.13 341.33,-31.63 341.33,-24.63"/>
+</g>
+<!-- sourcefile~bspline_sub_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge9" class="edge">
+<title>sourcefile~bspline_sub_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M220.37,-40.71C192.71,-49.83 155.06,-62.24 125.22,-72.07"/>
+<polygon fill="#000000" stroke="#000000" points="124.46,-68.64 116.05,-75.1 126.65,-75.29 124.46,-68.64"/>
+</g>
+<!-- sourcefile~bspline_blas_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90 -->
+<g id="sourcefile~~bspline_module.f90~~EfferentGraph_edge10" class="edge">
+<title>sourcefile~bspline_blas_module.f90&#45;&gt;sourcefile~bspline_kinds_module.f90</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M186.59,-100.23C178.76,-99.37 170.72,-98.49 162.74,-97.61"/>
+<polygon fill="#000000" stroke="#000000" points="163.34,-94.15 153.02,-96.54 162.58,-101.11 163.34,-94.15"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var pansourcefilebspline_modulef90EfferentGraph = svgPanZoom('#sourcefilebspline_modulef90EfferentGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#EfferentGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="EfferentGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="200pt" height="32pt"
+ viewBox="0.00 0.00 200.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 195.52,-28.27 195.52,4 -4,4"/>
+<!-- Source File -->
+<g id="node1" class="node">
+<title>Source File</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Source File</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node2" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="191.52,-24.27 87.75,-24.27 87.75,0 191.52,0 191.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="139.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a file to a file which it depends on. A file
+is dependent upon another if the latter must be compiled before the former
+can be.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+          </div>
+        </div>
+<br>
+      <section>
+        <h2><span class="anchor" id="src"></span>Source Code</h2>
+        <div class="hl codehilite"><pre><span></span><a id="ln-1" name="ln-1" href="#ln-1"></a><span class="c">!*****************************************************************************************</span>
+<a id="ln-2" name="ln-2" href="#ln-2"></a><span class="c">!&gt; author: Jacob Williams</span>
+<a id="ln-3" name="ln-3" href="#ln-3"></a><span class="c">!  license: BSD</span>
+<a id="ln-4" name="ln-4" href="#ln-4"></a><span class="c">!</span>
+<a id="ln-5" name="ln-5" href="#ln-5"></a><span class="c">!### Description</span>
+<a id="ln-6" name="ln-6" href="#ln-6"></a><span class="c">!</span>
+<a id="ln-7" name="ln-7" href="#ln-7"></a><span class="c">!  Multidimensional (1D-6D) B-Spline interpolation of data on a regular grid.</span>
+<a id="ln-8" name="ln-8" href="#ln-8"></a><span class="c">!  This module uses both the subroutine and object-oriented modules.</span>
+<a id="ln-9" name="ln-9" href="#ln-9"></a>
+<a id="ln-10" name="ln-10" href="#ln-10"></a><span class="w">    </span><span class="k">module </span><span class="n">bspline_module</span>
+<a id="ln-11" name="ln-11" href="#ln-11"></a>
+<a id="ln-12" name="ln-12" href="#ln-12"></a><span class="w">    </span><span class="k">use </span><span class="n">bspline_kinds_module</span><span class="p">,</span><span class="w"> </span><span class="k">only</span><span class="p">:</span><span class="w"> </span><span class="n">bspline_wp</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">wp</span>
+<a id="ln-13" name="ln-13" href="#ln-13"></a><span class="w">    </span><span class="k">use </span><span class="n">bspline_oo_module</span>
+<a id="ln-14" name="ln-14" href="#ln-14"></a><span class="w">    </span><span class="k">use </span><span class="n">bspline_sub_module</span>
+<a id="ln-15" name="ln-15" href="#ln-15"></a><span class="w">    </span><span class="k">use </span><span class="n">bspline_defc_module</span>
+<a id="ln-16" name="ln-16" href="#ln-16"></a>
+<a id="ln-17" name="ln-17" href="#ln-17"></a><span class="w">    </span><span class="k">implicit none</span>
+<a id="ln-18" name="ln-18" href="#ln-18"></a>
+<a id="ln-19" name="ln-19" href="#ln-19"></a><span class="k">    public</span>
+<a id="ln-20" name="ln-20" href="#ln-20"></a>
+<a id="ln-21" name="ln-21" href="#ln-21"></a><span class="c">!*****************************************************************************************</span>
+<a id="ln-22" name="ln-22" href="#ln-22"></a><span class="w">    </span><span class="k">end module </span><span class="n">bspline_module</span>
+<a id="ln-23" name="ln-23" href="#ln-23"></a><span class="c">!*****************************************************************************************</span>
+</pre></div>
+
+      </section>
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              bspline-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

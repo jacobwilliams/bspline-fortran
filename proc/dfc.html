@@ -1,0 +1,1702 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="BSPLINE-FORTRAN -- Multidimensional B-Spline Interpolation of Data on a Regular Grid">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>dfc &ndash; bspline-fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">bspline-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>dfc
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.3% of total for procedures.">28 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/bspline_defc_module.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/bspline_defc_module.f90.html'>bspline_defc_module.F90</a></li>
+                <li class="breadcrumb-item"><a href='../module/bspline_defc_module.html'>bspline_defc_module</a></li>
+            <li class="breadcrumb-item active" aria-current="page">dfc</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/dfc.html#src">dfc</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>public  subroutine dfc(ndata, xdata, ydata, sddata, nord, Nbkpt, Bkpt, nconst, xconst, yconst, nderiv, mode, coeff, w, iw)  
+</h2>
+    
+
+    <p>This subprogram fits a piecewise polynomial curve
+  to discrete data.  The piecewise polynomials are
+  represented as B-splines.
+  The fitting is done in a weighted least squares sense.
+  Equality and inequality constraints can be imposed on the
+  fitted curve.</p>
+<h3>Evaluating the Variance Function</h3>
+<p>To evaluate the variance function (assuming
+  that the uncertainties of the Y values were
+  provided to <a href="../proc/dfc.html">dfc</a> and an input value of
+  MODE=2 or 4 was used), use the function
+  subprogram <a href="../proc/dcv.html">dcv</a></p>
+<div class="codehilite"><pre><span></span><code><span class="w">    </span><span class="n">var</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dcv</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">ndata</span><span class="p">,</span><span class="n">nconst</span><span class="p">,</span><span class="n">nord</span><span class="p">,</span><span class="n">nbkpt</span><span class="p">,</span><span class="w"> </span><span class="n">bkpt</span><span class="p">,</span><span class="n">w</span><span class="p">)</span>
+</code></pre></div>
+
+<p>Here XVAL is the point where the variance is
+  desired.  The other arguments have the same
+  meaning as in the usage of <a href="../proc/dfc.html">dfc</a>.</p>
+<p>For those users employing the old problem
+  designation, let MDATA be the number of data
+  points in the problem.  (This may be different
+  from NDATA if the old problem designation
+  feature was used.)  The value, VAR, should be
+  multiplied by the quantity</p>
+<p><code>DBLE(MAX(NDATA-N,1))/DBLE(MAX(MDATA-N,1))</code></p>
+<p>The output of this subprogram is not defined
+  if an input value of MODE=1 or 3 was used in
+  FC( ) or if an output value of MODE=-1, 2, or
+  3 was obtained.  The variance function, except
+  for the scaling factor noted above, is given
+  by</p>
+<p><code>VAR=(transpose of B(XVAL))*C*B(XVAL)</code></p>
+<p>The vector B(XVAL) is the B-spline basis
+  function values at X=XVAL.
+  The covariance matrix, C, of the solution
+  coefficients accounts only for the least
+  squares equations and the explicitly stated
+  equality constraints.  This fact must be
+  considered when interpreting the variance
+  function from a data fitting problem that has
+  inequality constraints on the fitted curve.</p>
+<h3>Evaluating the Fitted Curve</h3>
+<ul>
+<li>Refer to the <a href="../proc/defc.html">defc</a> header</li>
+</ul>
+<h3>Revision history</h3>
+<ul>
+<li>780801  DATE WRITTEN. Hanson, R. J., (SNLA)</li>
+<li>890531  Changed all specific intrinsics to generic.  (WRB)</li>
+<li>891006  Cosmetic changes to prologue.  (WRB)</li>
+<li>891006  REVISION DATE from Version 3.2</li>
+<li>891214  Prologue converted to Version 4.0 format.  (BAB)</li>
+<li>900510  Convert references to XERRWV to references to XERMSG.  (RWC)</li>
+<li>900607  Editorial changes to Prologue to make Prologues for EFC,
+    DEFC, FC, and DFC look as much the same as possible.  (RWC)</li>
+<li>920501  Reformatted the REFERENCES section.  (WRB)</li>
+</ul>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ndata"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ndata</strong></td>
+            <td>
+                <p>number of points (size of <code>xdata</code> and <code>ydata</code>).
+Any non-negative value of <code>NDATA</code> is allowed.
+A negative value of <code>NDATA</code> is an error.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xdata"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xdata</strong>(*)</td>
+            <td>
+                <p>X data array. No sorting of <code>XDATA(*)</code> is required.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ydata"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>ydata</strong>(*)</td>
+            <td>
+                <p>Y data array.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-sddata"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>sddata</strong>(*)</td>
+            <td>
+                <p>Y value standard deviation or uncertainty.
+A zero value for any entry of
+<code>SDDATA(*)</code> will weight that data point as 1.
+Otherwise the weight of that data point is
+the reciprocal of this entry.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nord"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nord</strong></td>
+            <td>
+                <p>B-spline order.
+(The order of the spline is one more than the
+degree of the piecewise polynomial defined on
+each interval.  This is consistent with the
+B-spline package convention.  For example,
+<code>NORD=4</code> when we are using piecewise cubics.)
+<code>NORD</code> must satisfy <code>NORD &gt;= 1</code>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nbkpt~3"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>Nbkpt</strong></td>
+            <td>
+                <p>The value of <code>NBKPT</code> must satisfy the condition <code>NBKPT &gt;= 2*NORD</code>.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-bkpt~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(*)
+            </td>
+            <td>::</td>
+            <td><strong>Bkpt</strong></td>
+            <td>
+                <p><code>NBKPT</code> knots of the B-spline.
+Normally the
+problem data interval will be included between
+the limits <code>BKPT(NORD)</code> and <code>BKPT(NBKPT-NORD+1)</code>.
+The additional end knots <code>BKPT(I),I=1,...,NORD-1</code>
+and <code>I=NBKPT-NORD+2,...,NBKPT</code>, are
+required to compute the functions used to fit
+the data.  No sorting of <code>BKPT(*)</code> is required.
+Internal to <a href="../proc/defc.html">defc</a> the extreme end knots may
+be reduced and increased respectively to
+accommodate any data values that are exterior
+to the given knot values.  The contents of
+<code>BKPT(*)</code> is not changed.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nconst"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nconst</strong></td>
+            <td>
+                <p>The number of conditions that constrain the
+B-spline is NCONST.  A constraint is specified
+by an (X,Y) pair in the arrays XCONST(<em>) and
+YCONST(</em>), and by the type of constraint and
+derivative value encoded in the array
+NDERIV(*).</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-xconst"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>xconst</strong>(*)</td>
+            <td>
+                <p>X value of constraint.
+No sorting of XCONST(*) is required.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-yconst"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>yconst</strong>(*)</td>
+            <td>
+                <p>Y value of constraint</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-nderiv"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>nderiv</strong>(*)</td>
+            <td>
+                <p>The value of NDERIV(*) is
+ determined as follows.  Suppose the I-th
+ constraint applies to the J-th derivative
+ of the B-spline.  (Any non-negative value of
+ J &lt; NORD is permitted.  In particular the
+ value J=0 refers to the B-spline itself.)
+ For this I-th constraint, set</p>
+<div class="codehilite"><pre><span></span><code>  XCONST(I)=X,
+  YCONST(I)=Y, and
+  NDERIV(I)=ITYPE+4*J, where
+
+  ITYPE = 0,      if (J-th deriv. at X) &lt;= Y.
+        = 1,      if (J-th deriv. at X) &gt;= Y.
+        = 2,      if (J-th deriv. at X) == Y.
+        = 3,      if (J-th deriv. at X) ==
+                     (J-th deriv. at Y).
+</code></pre></div>
+
+<p>(A value of NDERIV(I)=-1 will cause this
+ constraint to be ignored.  This subprogram
+ feature is often useful when temporarily
+ suppressing a constraint while still
+ retaining the source code of the calling
+ program.)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-mode"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(inout)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>mode</strong></td>
+            <td>
+                <p><em>Input</em></p>
+<p>An input flag that directs the least squares
+solution method used by <a href="../proc/dfc.html">dfc</a>.</p>
+<p>The variance function, referred to below,
+defines the square of the probable error of
+the fitted curve at any point, XVAL.
+This feature of <a href="../proc/dfc.html">dfc</a> allows one to use the
+square root of this variance function to
+determine a probable error band around the
+fitted curve.</p>
+<ul>
+<li><code>=1</code>  a new problem.  No variance function.</li>
+<li><code>=2</code>  a new problem.  Want variance function.</li>
+<li><code>=3</code>  an old problem.  No variance function.</li>
+<li><code>=4</code>  an old problem.  Want variance function.</li>
+</ul>
+<p>Any value of MODE other than 1-4 is an error.</p>
+<p>The user with a new problem can skip directly
+to the description of the input parameters
+IW(1), IW(2).</p>
+<p>If the user correctly specifies the new or old
+problem status, the subprogram <a href="../proc/dfc.html">dfc</a> will
+perform more efficiently.
+By an old problem it is meant that subprogram
+<a href="../proc/dfc.html">dfc</a> was last called with this same set of
+knots, data points and weights.</p>
+<p>Another often useful deployment of this old
+problem designation can occur when one has
+previously obtained a Q-R orthogonal
+decomposition of the matrix resulting from
+B-spline fitting of data (without constraints)
+at the breakpoints BKPT(I), I=1,...,NBKPT.
+For example, this matrix could be the result
+of sequential accumulation of the least
+squares equations for a very large data set.
+The user writes this code in a manner
+convenient for the application.  For the
+discussion here let</p>
+<p><code>N=NBKPT-NORD, and K=N+3</code></p>
+<p>Let us assume that an equivalent least squares
+system</p>
+<p><code>RC=D</code></p>
+<p>has been obtained.  Here R is an N+1 by N
+matrix and D is a vector with N+1 components.
+The last row of R is zero.  The matrix R is
+upper triangular and banded.  At most NORD of
+the diagonals are nonzero.
+The contents of R and D can be copied to the
+working array W(*) as follows.</p>
+<p>The I-th diagonal of R, which has N-I+1
+elements, is copied to W(*) starting at</p>
+<p><code>W((I-1)*K+1),</code></p>
+<p>for I=1,...,NORD.
+The vector D is copied to W(*) starting at</p>
+<p><code>W(NORD*K+1)</code></p>
+<p>The input value used for NDATA is arbitrary
+when an old problem is designated.  Because
+of the feature of <a href="../proc/dfc.html">dfc</a> that checks the
+working storage array lengths, a value not
+exceeding NBKPT should be used.  For example,
+use NDATA=0.</p>
+<p>(The constraints or variance function request
+can change in each call to <a href="../proc/dfc.html">dfc</a>.)  A new
+problem is anything other than an old problem.</p>
+<p><em>Output</em></p>
+<p>An output flag that indicates the status
+of the constrained curve fit.</p>
+<ul>
+<li><code>=-1</code>  a usage error of <a href="../proc/dfc.html">dfc</a> occurred.  The
+   offending condition is noted with the
+   SLATEC library error processor, XERMSG.
+   In case the working arrays W(<em>) or IW(</em>)
+   are not long enough, the minimal
+   acceptable length is printed.</li>
+<li><code>= 0</code>  successful constrained curve fit.</li>
+<li><code>= 1</code>  the requested equality constraints
+  are contradictory.</li>
+<li><code>= 2</code>  the requested inequality constraints
+   are contradictory.</li>
+<li><code>= 3</code>  both equality and inequality constraints
+  are contradictory.</li>
+</ul>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-coeff"></span>
+              real(kind=wp),
+            </td>
+<td>intent(out)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>coeff</strong>(*)</td>
+            <td>
+                <p>If the output value of MODE=0 or 1, this array
+contains the unknowns obtained from the least
+squares fitting process.  These N=NBKPT-NORD
+parameters are the B-spline coefficients.
+For MODE=1, the equality constraints are
+contradictory.  To make the fitting process
+more robust, the equality constraints are
+satisfied in a least squares sense.  In this
+case the array COEFF(<em>) contains B-spline
+coefficients for this extended concept of a
+solution.  If MODE=-1,2 or 3 on output, the
+array COEFF(</em>) is undefined.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-w~3"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>w</strong>(*)</td>
+            <td>
+                <p>real work array of length <code>IW(1)</code>. The
+ contents of <code>W(*)</code> must not be modified by the
+ user if the variance function is desired.</p>
+<p>The length of W(*) must be at least</p>
+<div class="codehilite"><pre><span></span><code>   NB=(NBKPT-NORD+3)*(NORD+1)+
+       2*MAX(NDATA,NBKPT)+NBKPT+NORD**2
+</code></pre></div>
+
+<p>Whenever possible the code uses banded matrix
+ processors DBNDAC( ) and DBNDSL( ).  These
+ are utilized if there are no constraints,
+ no variance function is required, and there
+ is sufficient data to uniquely determine the
+ B-spline coefficients.  If the band processors
+ cannot be used to determine the solution,
+ then the constrained least squares code DLSEI
+ is used.  In this case the subprogram requires
+ an additional block of storage in W(*).  For
+ the discussion here define the integers NEQCON
+ and NINCON respectively as the number of
+ equality (ITYPE=2,3) and inequality
+ (ITYPE=0,1) constraints imposed on the fitted
+ curve.  Define</p>
+<p><code>L = NBKPT-NORD+1</code></p>
+<p>and note that</p>
+<p><code>NCONST = NEQCON+NINCON</code></p>
+<p>When the subprogram <a href="../proc/dfc.html">dfc</a> uses <a href="../proc/dlsei.html">dlsei</a> the
+ length of the working array W(*) must be at
+ least</p>
+<p><code>LW = NB+(L+NCONST)*L+2*(NEQCON+L)+(NINCON+L)+(NINCON+2)*(L+6)</code></p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-iw"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>iw</strong>(*)</td>
+            <td>
+                <p>integer work array of length <code>IW(2)</code></p>
+<p><code>IW(1),IW(2)</code> are the amounts of working storage actually
+allocated for the working arrays W(<em>) and
+IW(</em>).  These quantities are compared with the
+actual amounts of storage needed in <a href="../proc/dfc.html">dfc</a>.
+Insufficient storage allocated for either
+W(<em>) or IW(</em>) is an error.  This feature was
+included in <a href="../proc/dfc.html">dfc</a> because misreading the
+storage formulas for W(<em>) and IW(</em>) might very
+well lead to subtle and hard-to-find
+programming bugs.</p>
+<p>The length of the array IW(*) must be at least</p>
+<p><code>IW1 = NINCON+2*L</code></p>
+<p>in any case.</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~dfc~~CallsGraph Pages: 1 -->
+<svg id="procdfcCallsGraph" width="641pt" height="905pt"
+ viewBox="0.00 0.00 641.00 905.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~dfc~~CallsGraph" class="graph" transform="scale(0.704574 0.704574) rotate(0) translate(4 1280.21)">
+<title>proc~~dfc~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-1280.21 905.77,-1280.21 905.77,4 -4,4"/>
+<!-- proc~dfc -->
+<g id="proc~~dfc~~CallsGraph_node1" class="node">
+<title>proc~dfc</title>
+<polygon fill="none" stroke="black" points="54,-1136.27 0,-1136.27 0,-1112 54,-1112 54,-1136.27"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-1120.54" font-family="Helvetica,sans-Serif" font-size="10.50">dfc</text>
+</g>
+<!-- proc~dfcmn -->
+<g id="proc~~dfc~~CallsGraph_node2" class="node">
+<title>proc~dfcmn</title>
+<g id="a_proc~~dfc~~CallsGraph_node2"><a xlink:href="../proc/dfcmn.html" xlink:title="dfcmn">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-1136.27 90,-1136.27 90,-1112 144,-1112 144,-1136.27"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-1120.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfcmn</text>
+</a>
+</g>
+</g>
+<!-- proc~dfc&#45;&gt;proc~dfcmn -->
+<g id="proc~~dfc~~CallsGraph_edge1" class="edge">
+<title>proc~dfc&#45;&gt;proc~dfcmn</title>
+<path fill="none" stroke="#000000" d="M54.4,-1124.13C61.89,-1124.13 70.18,-1124.13 78.2,-1124.13"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-1127.64 88.1,-1124.14 78.1,-1120.64 78.1,-1127.64"/>
+</g>
+<!-- proc~daxpy -->
+<g id="proc~~dfc~~CallsGraph_node3" class="node">
+<title>proc~daxpy</title>
+<g id="a_proc~~dfc~~CallsGraph_node3"><a xlink:href="../proc/daxpy.html" xlink:title="daxpy">
+<polygon fill="#d9534f" stroke="#d9534f" points="901.77,-947.27 847.77,-947.27 847.77,-923 901.77,-923 901.77,-947.27"/>
+<text xml:space="preserve" text-anchor="middle" x="874.77" y="-931.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">daxpy</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~daxpy -->
+<g id="proc~~dfc~~CallsGraph_edge2" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M144.39,-1135.94C196.61,-1158.19 317.32,-1204.13 423.77,-1204.13 423.77,-1204.13 423.77,-1204.13 695.77,-1204.13 765.61,-1204.13 772.51,-1155.9 811.77,-1098.13 842.24,-1053.31 860.41,-991.47 868.59,-958.33"/>
+<polygon fill="#000000" stroke="#000000" points="871.9,-959.51 870.8,-948.98 865.09,-957.9 871.9,-959.51"/>
+</g>
+<!-- proc~dbndac -->
+<g id="proc~~dfc~~CallsGraph_node4" class="node">
+<title>proc~dbndac</title>
+<g id="a_proc~~dfc~~CallsGraph_node4"><a xlink:href="../proc/dbndac.html" xlink:title="dbndac">
+<polygon fill="#d9534f" stroke="#d9534f" points="541.77,-1062.27 487.77,-1062.27 487.77,-1038 541.77,-1038 541.77,-1062.27"/>
+<text xml:space="preserve" text-anchor="middle" x="514.77" y="-1046.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbndac</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dbndac -->
+<g id="proc~~dfc~~CallsGraph_edge3" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dbndac</title>
+<path fill="none" stroke="#000000" d="M144.41,-1119.3C200.85,-1108.95 337.41,-1083.82 451.77,-1062.13 459.75,-1060.62 468.3,-1058.98 476.43,-1057.41"/>
+<polygon fill="#000000" stroke="#000000" points="476.89,-1060.88 486.05,-1055.55 475.56,-1054.01 476.89,-1060.88"/>
+</g>
+<!-- proc~dbndsl -->
+<g id="proc~~dfc~~CallsGraph_node5" class="node">
+<title>proc~dbndsl</title>
+<g id="a_proc~~dfc~~CallsGraph_node5"><a xlink:href="../proc/dbndsl.html" xlink:title="dbndsl">
+<polygon fill="#d9534f" stroke="#d9534f" points="234,-1214.27 180,-1214.27 180,-1190 234,-1190 234,-1214.27"/>
+<text xml:space="preserve" text-anchor="middle" x="207" y="-1198.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbndsl</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dbndsl -->
+<g id="proc~~dfc~~CallsGraph_edge4" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dbndsl</title>
+<path fill="none" stroke="#000000" d="M132.14,-1136.67C145.99,-1148.95 167.33,-1167.86 183.52,-1182.21"/>
+<polygon fill="#000000" stroke="#000000" points="180.96,-1184.62 190.76,-1188.63 185.6,-1179.38 180.96,-1184.62"/>
+</g>
+<!-- proc~dcopy -->
+<g id="proc~~dfc~~CallsGraph_node6" class="node">
+<title>proc~dcopy</title>
+<g id="a_proc~~dfc~~CallsGraph_node6"><a xlink:href="../proc/dcopy.html" xlink:title="dcopy">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-350.27 757.77,-350.27 757.77,-326 811.77,-326 811.77,-350.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-334.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dcopy</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dcopy -->
+<g id="proc~~dfc~~CallsGraph_edge5" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M118.4,-1111.72C121.71,-1017.8 147.44,-419.35 270,-299.13 384.91,-186.42 472.09,-261.81 631.77,-282.13 672.15,-287.28 683.88,-284.26 721.77,-299.13 734.55,-304.15 747.57,-311.87 758.37,-319.12"/>
+<polygon fill="#000000" stroke="#000000" points="756.14,-321.84 766.34,-324.7 760.15,-316.1 756.14,-321.84"/>
+</g>
+<!-- proc~dfspvd -->
+<g id="proc~~dfc~~CallsGraph_node7" class="node">
+<title>proc~dfspvd</title>
+<g id="a_proc~~dfc~~CallsGraph_node7"><a xlink:href="../proc/dfspvd.html" xlink:title="dfspvd">
+<polygon fill="#d9534f" stroke="#d9534f" points="234,-1256.27 180,-1256.27 180,-1232 234,-1232 234,-1256.27"/>
+<text xml:space="preserve" text-anchor="middle" x="207" y="-1240.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfspvd</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dfspvd -->
+<g id="proc~~dfc~~CallsGraph_edge6" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dfspvd</title>
+<path fill="none" stroke="#000000" d="M124.08,-1136.6C134.04,-1156.29 155.24,-1195.22 180,-1223.13 180.16,-1223.32 180.33,-1223.5 180.5,-1223.69"/>
+<polygon fill="#000000" stroke="#000000" points="178.02,-1226.16 187.67,-1230.52 182.85,-1221.09 178.02,-1226.16"/>
+</g>
+<!-- proc~dfspvn -->
+<g id="proc~~dfc~~CallsGraph_node8" class="node">
+<title>proc~dfspvn</title>
+<g id="a_proc~~dfc~~CallsGraph_node8"><a xlink:href="../proc/dfspvn.html" xlink:title="dfspvn">
+<polygon fill="#d9534f" stroke="#d9534f" points="342.88,-1256.27 288.88,-1256.27 288.88,-1232 342.88,-1232 342.88,-1256.27"/>
+<text xml:space="preserve" text-anchor="middle" x="315.88" y="-1240.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfspvn</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dfspvn -->
+<g id="proc~~dfc~~CallsGraph_edge7" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dfspvn</title>
+<path fill="none" stroke="#000000" d="M119.07,-1136.37C122.31,-1164.89 134.77,-1235.61 180,-1265.13 210.18,-1284.83 252.1,-1273.72 281.17,-1261.45"/>
+<polygon fill="#000000" stroke="#000000" points="282.56,-1264.66 290.24,-1257.37 279.69,-1258.27 282.56,-1264.66"/>
+</g>
+<!-- proc~dlsei -->
+<g id="proc~~dfc~~CallsGraph_node9" class="node">
+<title>proc~dlsei</title>
+<g id="a_proc~~dfc~~CallsGraph_node9"><a xlink:href="../proc/dlsei.html" xlink:title="dlsei">
+<polygon fill="#d9534f" stroke="#d9534f" points="234,-908.27 180,-908.27 180,-884 234,-884 234,-908.27"/>
+<text xml:space="preserve" text-anchor="middle" x="207" y="-892.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlsei</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dlsei -->
+<g id="proc~~dfc~~CallsGraph_edge8" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dlsei</title>
+<path fill="none" stroke="#000000" d="M122.86,-1111.55C137.07,-1074.73 178.74,-966.77 197.12,-919.15"/>
+<polygon fill="#000000" stroke="#000000" points="200.28,-920.68 200.61,-910.09 193.75,-918.16 200.28,-920.68"/>
+</g>
+<!-- proc~dscal -->
+<g id="proc~~dfc~~CallsGraph_node10" class="node">
+<title>proc~dscal</title>
+<g id="a_proc~~dfc~~CallsGraph_node10"><a xlink:href="../proc/dscal.html" xlink:title="dscal">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-303.27 757.77,-303.27 757.77,-279 811.77,-279 811.77,-303.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-287.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dscal</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dscal -->
+<g id="proc~~dfc~~CallsGraph_edge9" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M117.99,-1111.78C118.06,-1024.21 120.96,-496.75 180,-350.13 231.39,-222.51 271.04,-183.68 397.77,-130.13 471.75,-98.88 497.53,-117.69 577.77,-114.13 642.74,-111.25 673.36,-96.71 721.77,-140.13 759.55,-174.03 774.82,-234.42 780.58,-267.63"/>
+<polygon fill="#000000" stroke="#000000" points="777.1,-268.08 782.11,-277.42 784.02,-267 777.1,-268.08"/>
+</g>
+<!-- proc~dsort -->
+<g id="proc~~dfc~~CallsGraph_node11" class="node">
+<title>proc~dsort</title>
+<g id="a_proc~~dfc~~CallsGraph_node11"><a xlink:href="../proc/dsort.html" xlink:title="dsort">
+<polygon fill="#d9534f" stroke="#d9534f" points="234,-24.27 180,-24.27 180,0 234,0 234,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="207" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dsort</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dsort -->
+<g id="proc~~dfc~~CallsGraph_edge10" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dsort</title>
+<path fill="none" stroke="#000000" d="M118.17,-1111.77C119.83,-998.37 133.86,-141.11 180,-38.13 180.77,-36.41 181.71,-34.74 182.77,-33.13"/>
+<polygon fill="#000000" stroke="#000000" points="185.13,-35.77 188.83,-25.84 179.75,-31.29 185.13,-35.77"/>
+</g>
+<!-- proc~dh12 -->
+<g id="proc~~dfc~~CallsGraph_node14" class="node">
+<title>proc~dh12</title>
+<g id="a_proc~~dfc~~CallsGraph_node14"><a xlink:href="../proc/dh12.html" xlink:title="dh12">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-947.27 757.77,-947.27 757.77,-923 811.77,-923 811.77,-947.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-931.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dh12</text>
+</a>
+</g>
+</g>
+<!-- proc~dbndac&#45;&gt;proc~dh12 -->
+<g id="proc~~dfc~~CallsGraph_edge11" class="edge">
+<title>proc~dbndac&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M542.06,-1054.03C583.51,-1058.79 665.16,-1062.42 721.77,-1028.13 748.2,-1012.13 765.74,-980.05 775.22,-958.09"/>
+<polygon fill="#000000" stroke="#000000" points="778.37,-959.65 778.88,-949.07 771.88,-957.02 778.37,-959.65"/>
+</g>
+<!-- proc~dfspvd&#45;&gt;proc~dfspvn -->
+<g id="proc~~dfc~~CallsGraph_edge12" class="edge">
+<title>proc~dfspvd&#45;&gt;proc~dfspvn</title>
+<path fill="none" stroke="#000000" d="M234.42,-1244.13C247.27,-1244.13 262.94,-1244.13 277.03,-1244.13"/>
+<polygon fill="#000000" stroke="#000000" points="276.88,-1247.64 286.88,-1244.14 276.88,-1240.64 276.88,-1247.64"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~daxpy -->
+<g id="proc~~dfc~~CallsGraph_edge14" class="edge">
+<title>proc~dlsei&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M215.74,-908.61C246.72,-956.8 367.17,-1128.13 513.77,-1128.13 513.77,-1128.13 513.77,-1128.13 695.77,-1128.13 787.32,-1128.13 844.79,-1009.33 865.29,-958.14"/>
+<polygon fill="#000000" stroke="#000000" points="868.52,-959.5 868.87,-948.91 861.99,-956.98 868.52,-959.5"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dcopy -->
+<g id="proc~~dfc~~CallsGraph_edge15" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M207.85,-883.64C207.21,-812.3 207.28,-456.78 270,-372.13 380.2,-223.43 648.22,-293.03 746.69,-325.08"/>
+<polygon fill="#000000" stroke="#000000" points="745.54,-328.38 756.13,-328.22 747.75,-321.74 745.54,-328.38"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dscal -->
+<g id="proc~~dfc~~CallsGraph_edge20" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M207.92,-883.64C207.6,-807.24 208.89,-403.12 270,-299.13 337.05,-185.04 381.43,-128.14 513.77,-128.13 513.77,-128.13 513.77,-128.13 605.77,-128.13 664.23,-128.13 679.22,-150.05 721.77,-190.13 745.62,-212.6 763.79,-246.2 774.11,-268.38"/>
+<polygon fill="#000000" stroke="#000000" points="770.89,-269.75 778.17,-277.45 777.28,-266.89 770.89,-269.75"/>
+</g>
+<!-- proc~dasum -->
+<g id="proc~~dfc~~CallsGraph_node12" class="node">
+<title>proc~dasum</title>
+<g id="a_proc~~dfc~~CallsGraph_node12"><a xlink:href="../proc/dasum.html" xlink:title="dasum">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="721.77,-948.27 667.77,-948.27 667.77,-924 721.77,-924 721.77,-948.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-932.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dasum</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dasum -->
+<g id="proc~~dfc~~CallsGraph_edge13" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dasum</title>
+<path fill="none" stroke="#000000" d="M234.46,-898.31C315.63,-905 561.3,-925.23 655.99,-933.02"/>
+<polygon fill="#000000" stroke="#000000" points="655.52,-936.5 665.78,-933.83 656.1,-929.52 655.52,-936.5"/>
+</g>
+<!-- proc~ddot -->
+<g id="proc~~dfc~~CallsGraph_node13" class="node">
+<title>proc~ddot</title>
+<g id="a_proc~~dfc~~CallsGraph_node13"><a xlink:href="../proc/ddot.html" xlink:title="ddot">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="901.77,-1064.27 847.77,-1064.27 847.77,-1040 901.77,-1040 901.77,-1064.27"/>
+<text xml:space="preserve" text-anchor="middle" x="874.77" y="-1048.54" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">ddot</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~ddot -->
+<g id="proc~~dfc~~CallsGraph_edge16" class="edge">
+<title>proc~dlsei&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M211.16,-908.44C225.54,-961.26 289.96,-1166.13 423.77,-1166.13 423.77,-1166.13 423.77,-1166.13 695.77,-1166.13 764.2,-1166.13 827.38,-1105.65 856.65,-1072.8"/>
+<polygon fill="#000000" stroke="#000000" points="859.09,-1075.33 863,-1065.48 853.8,-1070.74 859.09,-1075.33"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dh12 -->
+<g id="proc~~dfc~~CallsGraph_edge17" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M234.38,-908.71C300.4,-938.77 478.48,-1011.14 631.77,-995.13 672.43,-990.89 684.05,-991.91 721.77,-976.13 735.03,-970.59 748.49,-962.11 759.46,-954.3"/>
+<polygon fill="#000000" stroke="#000000" points="761.22,-957.35 767.18,-948.59 757.06,-951.72 761.22,-957.35"/>
+</g>
+<!-- proc~dlsi -->
+<g id="proc~~dfc~~CallsGraph_node15" class="node">
+<title>proc~dlsi</title>
+<g id="a_proc~~dfc~~CallsGraph_node15"><a xlink:href="../proc/dlsi.html" xlink:title="dlsi">
+<polygon fill="#d9534f" stroke="#d9534f" points="342.88,-832.27 288.88,-832.27 288.88,-808 342.88,-808 342.88,-832.27"/>
+<text xml:space="preserve" text-anchor="middle" x="315.88" y="-816.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlsi</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dlsi -->
+<g id="proc~~dfc~~CallsGraph_edge18" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dlsi</title>
+<path fill="none" stroke="#000000" d="M225.65,-883.59C242.59,-871.54 268.41,-853.18 287.93,-839.3"/>
+<polygon fill="#000000" stroke="#000000" points="289.85,-842.23 295.98,-833.58 285.8,-836.52 289.85,-842.23"/>
+</g>
+<!-- proc~dnrm2 -->
+<g id="proc~~dfc~~CallsGraph_node16" class="node">
+<title>proc~dnrm2</title>
+<g id="a_proc~~dfc~~CallsGraph_node16"><a xlink:href="../proc/dnrm2.html" xlink:title="dnrm2">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="721.77,-370.27 667.77,-370.27 667.77,-346 721.77,-346 721.77,-370.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-354.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dnrm2</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dnrm2 -->
+<g id="proc~~dfc~~CallsGraph_edge19" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dnrm2</title>
+<path fill="none" stroke="#000000" d="M207.58,-883.51C206.07,-814.27 208.87,-478.94 397.77,-344.13 475.63,-288.57 596.53,-321.1 656.88,-343.07"/>
+<polygon fill="#000000" stroke="#000000" points="655.41,-346.26 666,-346.5 657.87,-339.71 655.41,-346.26"/>
+</g>
+<!-- proc~dswap -->
+<g id="proc~~dfc~~CallsGraph_node17" class="node">
+<title>proc~dswap</title>
+<g id="a_proc~~dfc~~CallsGraph_node17"><a xlink:href="../proc/dswap.html" xlink:title="dswap">
+<polygon fill="#d9534f" stroke="#d9534f" points="901.77,-416.27 847.77,-416.27 847.77,-392 901.77,-392 901.77,-416.27"/>
+<text xml:space="preserve" text-anchor="middle" x="874.77" y="-400.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dswap</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dswap -->
+<g id="proc~~dfc~~CallsGraph_edge21" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M208.27,-883.5C210.34,-791.86 224.82,-230.89 270,-172.13 366.09,-47.17 446.13,-52.14 603.77,-52.13 603.77,-52.13 603.77,-52.13 695.77,-52.13 843.33,-52.13 868.59,-301.51 872.89,-380.46"/>
+<polygon fill="#000000" stroke="#000000" points="869.38,-380.27 873.35,-390.1 876.37,-379.94 869.38,-380.27"/>
+</g>
+<!-- proc~sort_ascending -->
+<g id="proc~~dfc~~CallsGraph_node18" class="node">
+<title>proc~sort_ascending</title>
+<g id="a_proc~~dfc~~CallsGraph_node18"><a xlink:href="../proc/sort_ascending.html" xlink:title="sort_ascending">
+<polygon fill="#d9534f" stroke="#d9534f" points="361.77,-24.27 270,-24.27 270,0 361.77,0 361.77,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="315.88" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">sort_ascending</text>
+</a>
+</g>
+</g>
+<!-- proc~dsort&#45;&gt;proc~sort_ascending -->
+<g id="proc~~dfc~~CallsGraph_edge22" class="edge">
+<title>proc~dsort&#45;&gt;proc~sort_ascending</title>
+<path fill="none" stroke="#000000" d="M234.42,-12.13C241.73,-12.13 249.96,-12.13 258.28,-12.13"/>
+<polygon fill="#000000" stroke="#000000" points="258.12,-15.64 268.12,-12.14 258.12,-8.64 258.12,-15.64"/>
+</g>
+<!-- proc~dh12&#45;&gt;proc~daxpy -->
+<g id="proc~~dfc~~CallsGraph_edge23" class="edge">
+<title>proc~dh12&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M812.17,-935.13C819.66,-935.13 827.95,-935.13 835.97,-935.13"/>
+<polygon fill="#000000" stroke="#000000" points="835.87,-938.64 845.87,-935.14 835.87,-931.64 835.87,-938.64"/>
+</g>
+<!-- proc~dh12&#45;&gt;proc~ddot -->
+<g id="proc~~dfc~~CallsGraph_edge24" class="edge">
+<title>proc~dh12&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M795.19,-947.66C810.07,-967.45 839.23,-1006.21 857.54,-1030.55"/>
+<polygon fill="#000000" stroke="#000000" points="854.7,-1032.61 863.51,-1038.49 860.3,-1028.4 854.7,-1032.61"/>
+</g>
+<!-- proc~dh12&#45;&gt;proc~dswap -->
+<g id="proc~~dfc~~CallsGraph_edge25" class="edge">
+<title>proc~dh12&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M787.86,-922.53C799.32,-853.38 854.6,-519.81 869.86,-427.72"/>
+<polygon fill="#000000" stroke="#000000" points="873.31,-428.32 871.49,-417.88 866.4,-427.17 873.31,-428.32"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~daxpy -->
+<g id="proc~~dfc~~CallsGraph_edge27" class="edge">
+<title>proc~dlsi&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M343.32,-820.13C381.11,-820.13 452.76,-820.13 513.77,-820.13 513.77,-820.13 513.77,-820.13 695.77,-820.13 764.37,-820.13 827.48,-881.15 856.69,-914.29"/>
+<polygon fill="#000000" stroke="#000000" points="853.86,-916.37 863.03,-921.68 859.17,-911.81 853.86,-916.37"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dcopy -->
+<g id="proc~~dfc~~CallsGraph_edge28" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M318.25,-807.81C324.78,-750.46 354.37,-510.04 397.77,-450.13 479.02,-337.97 666.32,-332.41 746.38,-335.57"/>
+<polygon fill="#000000" stroke="#000000" points="745.72,-339.04 755.88,-336.02 746.05,-332.05 745.72,-339.04"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dscal -->
+<g id="proc~~dfc~~CallsGraph_edge34" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M317.75,-807.63C322.34,-744.72 345.53,-463.26 397.77,-396.13 482.16,-287.7 666.65,-284.16 746.12,-288.14"/>
+<polygon fill="#000000" stroke="#000000" points="745.81,-291.63 755.99,-288.71 746.21,-284.64 745.81,-291.63"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dasum -->
+<g id="proc~~dfc~~CallsGraph_edge26" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dasum</title>
+<path fill="none" stroke="#000000" d="M332.33,-832.56C347.94,-844.49 373.19,-862.12 397.77,-872.13 496.09,-912.19 528.34,-896.2 631.77,-920.13 639.72,-921.97 648.21,-924.08 656.27,-926.14"/>
+<polygon fill="#000000" stroke="#000000" points="655.27,-929.49 665.83,-928.61 657.02,-922.71 655.27,-929.49"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~ddot -->
+<g id="proc~~dfc~~CallsGraph_edge29" class="edge">
+<title>proc~dlsi&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M321.28,-832.7C336.63,-874.57 392.21,-1010.19 487.77,-1071.13 531.82,-1099.23 551.53,-1090.13 603.77,-1090.13 603.77,-1090.13 603.77,-1090.13 695.77,-1090.13 745.24,-1090.13 800.77,-1075.92 836.45,-1064.88"/>
+<polygon fill="#000000" stroke="#000000" points="837.4,-1068.26 845.87,-1061.89 835.27,-1061.58 837.4,-1068.26"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dh12 -->
+<g id="proc~~dfc~~CallsGraph_edge30" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M343.13,-825.52C407.86,-838.96 580.21,-875.77 721.77,-915.13 729.86,-917.39 738.47,-920.01 746.63,-922.61"/>
+<polygon fill="#000000" stroke="#000000" points="745.33,-925.87 755.92,-925.62 747.49,-919.21 745.33,-925.87"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dnrm2 -->
+<g id="proc~~dfc~~CallsGraph_edge33" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dnrm2</title>
+<path fill="none" stroke="#000000" d="M318.08,-807.72C322.6,-765.36 341.34,-623.52 397.77,-523.13 426.27,-472.44 438.8,-459.52 487.77,-428.13 541.22,-393.87 613.29,-374.43 656.49,-365.11"/>
+<polygon fill="#000000" stroke="#000000" points="657.04,-368.57 666.12,-363.11 655.62,-361.71 657.04,-368.57"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dswap -->
+<g id="proc~~dfc~~CallsGraph_edge35" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M317.42,-807.89C320.55,-740.95 338.54,-419.66 397.77,-344.13 492.16,-223.79 572.45,-195.01 721.77,-228.13 764.86,-237.7 780.61,-238.87 811.77,-270.13 843.1,-301.57 860.41,-351.78 868.34,-380.99"/>
+<polygon fill="#000000" stroke="#000000" points="864.85,-381.47 870.71,-390.3 871.63,-379.74 864.85,-381.47"/>
+</g>
+<!-- proc~dhfti -->
+<g id="proc~~dfc~~CallsGraph_node19" class="node">
+<title>proc~dhfti</title>
+<g id="a_proc~~dfc~~CallsGraph_node19"><a xlink:href="../proc/dhfti.html" xlink:title="dhfti">
+<polygon fill="#d9534f" stroke="#d9534f" points="631.77,-986.27 577.77,-986.27 577.77,-962 631.77,-962 631.77,-986.27"/>
+<text xml:space="preserve" text-anchor="middle" x="604.77" y="-970.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dhfti</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dhfti -->
+<g id="proc~~dfc~~CallsGraph_edge31" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dhfti</title>
+<path fill="none" stroke="#000000" d="M324.76,-832.54C337.68,-851.91 365.23,-889.28 397.77,-910.13 450.77,-944.1 522.98,-961.06 566.33,-968.69"/>
+<polygon fill="#000000" stroke="#000000" points="565.55,-972.11 575.99,-970.32 566.71,-965.21 565.55,-972.11"/>
+</g>
+<!-- proc~dlpdp -->
+<g id="proc~~dfc~~CallsGraph_node20" class="node">
+<title>proc~dlpdp</title>
+<g id="a_proc~~dfc~~CallsGraph_node20"><a xlink:href="../proc/dlpdp.html" xlink:title="dlpdp">
+<polygon fill="#d9534f" stroke="#d9534f" points="451.77,-556.27 397.77,-556.27 397.77,-532 451.77,-532 451.77,-556.27"/>
+<text xml:space="preserve" text-anchor="middle" x="424.77" y="-540.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlpdp</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dlpdp -->
+<g id="proc~~dfc~~CallsGraph_edge32" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dlpdp</title>
+<path fill="none" stroke="#000000" d="M321.76,-807.56C338.42,-764.53 393.3,-622.82 414.91,-567.01"/>
+<polygon fill="#000000" stroke="#000000" points="418.1,-568.47 418.45,-557.88 411.57,-565.94 418.1,-568.47"/>
+</g>
+<!-- proc~dhfti&#45;&gt;proc~dh12 -->
+<g id="proc~~dfc~~CallsGraph_edge36" class="edge">
+<title>proc~dhfti&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M631.85,-971.78C655.55,-969.3 691.35,-964.68 721.77,-957.13 730,-955.09 738.67,-952.38 746.84,-949.57"/>
+<polygon fill="#000000" stroke="#000000" points="747.92,-952.9 756.14,-946.22 745.55,-946.31 747.92,-952.9"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dcopy -->
+<g id="proc~~dfc~~CallsGraph_edge37" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M452.04,-539.89C492.44,-532.62 571.44,-515.47 631.77,-484.13 690.92,-453.41 742.85,-392.49 767.89,-359.9"/>
+<polygon fill="#000000" stroke="#000000" points="770.64,-362.06 773.86,-351.97 765.05,-357.85 770.64,-362.06"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dscal -->
+<g id="proc~~dfc~~CallsGraph_edge40" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M448.97,-531.65C516.82,-495.08 710.79,-390.1 721.77,-379.13 744.33,-356.63 738.34,-342.39 757.77,-317.13 759.11,-315.39 760.57,-313.64 762.08,-311.93"/>
+<polygon fill="#000000" stroke="#000000" points="764.45,-314.5 768.8,-304.84 759.37,-309.69 764.45,-314.5"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~ddot -->
+<g id="proc~~dfc~~CallsGraph_edge38" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~ddot</title>
+<path fill="none" stroke="#000000" d="M439.18,-556.42C503.85,-615.73 781.54,-871.28 811.77,-914.13 837.74,-950.94 856.74,-1000.37 866.45,-1028.99"/>
+<polygon fill="#000000" stroke="#000000" points="863.11,-1030.04 869.57,-1038.44 869.76,-1027.85 863.11,-1030.04"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dnrm2 -->
+<g id="proc~~dfc~~CallsGraph_edge39" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dnrm2</title>
+<path fill="none" stroke="#000000" d="M431.32,-531.73C440.44,-512.74 460.33,-476.54 487.77,-456.13 541.91,-415.88 572.57,-440.49 631.77,-408.13 646.51,-400.08 661.23,-388.4 672.62,-378.36"/>
+<polygon fill="#000000" stroke="#000000" points="674.82,-381.09 679.86,-371.78 670.11,-375.91 674.82,-381.09"/>
+</g>
+<!-- proc~dwnnls -->
+<g id="proc~~dfc~~CallsGraph_node21" class="node">
+<title>proc~dwnnls</title>
+<g id="a_proc~~dfc~~CallsGraph_node21"><a xlink:href="../proc/dwnnls.html" xlink:title="dwnnls">
+<polygon fill="#d9534f" stroke="#d9534f" points="541.77,-591.27 487.77,-591.27 487.77,-567 541.77,-567 541.77,-591.27"/>
+<text xml:space="preserve" text-anchor="middle" x="514.77" y="-575.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnnls</text>
+</a>
+</g>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dwnnls -->
+<g id="proc~~dfc~~CallsGraph_edge41" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dwnnls</title>
+<path fill="none" stroke="#000000" d="M452.17,-554.64C459.92,-557.72 468.53,-561.14 476.81,-564.43"/>
+<polygon fill="#000000" stroke="#000000" points="475.39,-567.64 485.98,-568.08 477.98,-561.13 475.39,-567.64"/>
+</g>
+<!-- proc~dwnlsm -->
+<g id="proc~~dfc~~CallsGraph_node22" class="node">
+<title>proc~dwnlsm</title>
+<g id="a_proc~~dfc~~CallsGraph_node22"><a xlink:href="../proc/dwnlsm.html" xlink:title="dwnlsm">
+<polygon fill="#d9534f" stroke="#d9534f" points="631.77,-622.27 577.77,-622.27 577.77,-598 631.77,-598 631.77,-622.27"/>
+<text xml:space="preserve" text-anchor="middle" x="604.77" y="-606.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlsm</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnnls&#45;&gt;proc~dwnlsm -->
+<g id="proc~~dfc~~CallsGraph_edge42" class="edge">
+<title>proc~dwnnls&#45;&gt;proc~dwnlsm</title>
+<path fill="none" stroke="#000000" d="M542.17,-588.44C549.83,-591.13 558.34,-594.13 566.53,-597.02"/>
+<polygon fill="#000000" stroke="#000000" points="565.36,-600.32 575.96,-600.34 567.69,-593.71 565.36,-600.32"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~daxpy -->
+<g id="proc~~dfc~~CallsGraph_edge44" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~daxpy</title>
+<path fill="none" stroke="#000000" d="M613.95,-622.68C625.07,-639.27 646.08,-669 667.77,-691.13 725.09,-749.64 760.75,-742.06 811.77,-806.13 837.93,-838.98 856.57,-884.68 866.22,-911.94"/>
+<polygon fill="#000000" stroke="#000000" points="862.87,-912.97 869.42,-921.3 869.49,-910.71 862.87,-912.97"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dcopy -->
+<g id="proc~~dfc~~CallsGraph_edge45" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M615.34,-597.61C627.09,-582.5 647.92,-556.57 667.77,-536.13 690.14,-513.1 704.44,-515.17 721.77,-488.13 751.36,-441.98 732,-418.53 757.77,-370.13 759.68,-366.55 762.02,-362.98 764.5,-359.6"/>
+<polygon fill="#000000" stroke="#000000" points="767.17,-361.87 770.71,-351.89 761.71,-357.49 767.17,-361.87"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dscal -->
+<g id="proc~~dfc~~CallsGraph_edge50" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M611.35,-597.69C621.57,-575.25 644.41,-526.76 667.77,-488.13 689.21,-452.68 702.27,-448.7 721.77,-412.13 743.02,-372.3 733.26,-355.06 757.77,-317.13 758.94,-315.33 760.25,-313.54 761.65,-311.81"/>
+<polygon fill="#000000" stroke="#000000" points="763.9,-314.53 768.06,-304.79 758.74,-309.81 763.9,-314.53"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dasum -->
+<g id="proc~~dfc~~CallsGraph_edge43" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dasum</title>
+<path fill="none" stroke="#000000" d="M609.11,-622.52C622.21,-671.03 670.15,-848.65 687.47,-912.81"/>
+<polygon fill="#000000" stroke="#000000" points="684.04,-913.54 690.03,-922.28 690.8,-911.71 684.04,-913.54"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dh12 -->
+<g id="proc~~dfc~~CallsGraph_edge46" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M610.17,-622.77C619.42,-648.78 642.15,-709.92 667.77,-758.13 699.02,-816.94 744.17,-881.2 767.87,-913.72"/>
+<polygon fill="#000000" stroke="#000000" points="764.86,-915.54 773.6,-921.53 770.5,-911.39 764.86,-915.54"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dnrm2 -->
+<g id="proc~~dfc~~CallsGraph_edge47" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dnrm2</title>
+<path fill="none" stroke="#000000" d="M610.13,-597.64C624.03,-557.84 667.42,-433.59 685.61,-381.49"/>
+<polygon fill="#000000" stroke="#000000" points="688.89,-382.73 688.88,-372.14 682.28,-380.42 688.89,-382.73"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dswap -->
+<g id="proc~~dfc~~CallsGraph_edge51" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M624.55,-597.52C655.63,-576.51 715.03,-535.68 721.77,-526.13 754.61,-479.59 712.19,-437.29 757.77,-403.13 779.89,-386.56 811.64,-388.05 836.33,-392.99"/>
+<polygon fill="#000000" stroke="#000000" points="835.46,-396.38 845.99,-395.2 837.03,-389.56 835.46,-396.38"/>
+</g>
+<!-- proc~drotm -->
+<g id="proc~~dfc~~CallsGraph_node23" class="node">
+<title>proc~drotm</title>
+<g id="a_proc~~dfc~~CallsGraph_node23"><a xlink:href="../proc/drotm.html" xlink:title="drotm">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-680.27 757.77,-680.27 757.77,-656 811.77,-656 811.77,-680.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-664.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">drotm</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~drotm -->
+<g id="proc~~dfc~~CallsGraph_edge48" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~drotm</title>
+<path fill="none" stroke="#000000" d="M632.24,-619.79C643.2,-623.72 656.06,-628.24 667.77,-632.13 693.96,-640.84 723.69,-650.06 746.5,-656.98"/>
+<polygon fill="#000000" stroke="#000000" points="745.38,-660.3 755.97,-659.85 747.41,-653.6 745.38,-660.3"/>
+</g>
+<!-- proc~drotmg -->
+<g id="proc~~dfc~~CallsGraph_node24" class="node">
+<title>proc~drotmg</title>
+<g id="a_proc~~dfc~~CallsGraph_node24"><a xlink:href="../proc/drotmg.html" xlink:title="drotmg">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-638.27 757.77,-638.27 757.77,-614 811.77,-614 811.77,-638.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-622.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">drotmg</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~drotmg -->
+<g id="proc~~dfc~~CallsGraph_edge49" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~drotmg</title>
+<path fill="none" stroke="#000000" d="M632.03,-612.5C662.14,-615.2 711.73,-619.66 745.98,-622.74"/>
+<polygon fill="#000000" stroke="#000000" points="745.62,-626.22 755.89,-623.63 746.24,-619.25 745.62,-626.22"/>
+</g>
+<!-- proc~dwnlit -->
+<g id="proc~~dfc~~CallsGraph_node25" class="node">
+<title>proc~dwnlit</title>
+<g id="a_proc~~dfc~~CallsGraph_node25"><a xlink:href="../proc/dwnlit.html" xlink:title="dwnlit">
+<polygon fill="#d9534f" stroke="#d9534f" points="721.77,-602.27 667.77,-602.27 667.77,-578 721.77,-578 721.77,-602.27"/>
+<text xml:space="preserve" text-anchor="middle" x="694.77" y="-586.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlit</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dwnlit -->
+<g id="proc~~dfc~~CallsGraph_edge52" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dwnlit</title>
+<path fill="none" stroke="#000000" d="M632.17,-604.13C639.74,-602.41 648.15,-600.5 656.25,-598.66"/>
+<polygon fill="#000000" stroke="#000000" points="656.93,-602.1 665.91,-596.47 655.38,-595.27 656.93,-602.1"/>
+</g>
+<!-- proc~idamax -->
+<g id="proc~~dfc~~CallsGraph_node26" class="node">
+<title>proc~idamax</title>
+<g id="a_proc~~dfc~~CallsGraph_node26"><a xlink:href="../proc/idamax.html" xlink:title="idamax">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="901.77,-598.27 847.77,-598.27 847.77,-574 901.77,-574 901.77,-598.27"/>
+<text xml:space="preserve" text-anchor="middle" x="874.77" y="-582.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">idamax</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~idamax -->
+<g id="proc~~dfc~~CallsGraph_edge53" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~idamax</title>
+<path fill="none" stroke="#000000" d="M618.41,-622.44C651.55,-653.15 743.08,-727.96 811.77,-689.13 841.75,-672.19 858.84,-634.3 867.2,-609.5"/>
+<polygon fill="#000000" stroke="#000000" points="870.54,-610.56 870.17,-599.98 863.85,-608.48 870.54,-610.56"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dcopy -->
+<g id="proc~~dfc~~CallsGraph_edge54" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dcopy</title>
+<path fill="none" stroke="#000000" d="M701.33,-577.53C706.88,-564.73 715.46,-544.26 721.77,-526.13 740.51,-472.35 739.17,-456.97 757.77,-403.13 762.69,-388.89 768.95,-373.19 774.09,-360.79"/>
+<polygon fill="#000000" stroke="#000000" points="777.19,-362.43 777.84,-351.86 770.74,-359.72 777.19,-362.43"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dscal -->
+<g id="proc~~dfc~~CallsGraph_edge58" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dscal</title>
+<path fill="none" stroke="#000000" d="M699.14,-577.61C704.27,-558.42 714.23,-520.53 721.77,-488.13 739.37,-412.49 720.78,-385.43 757.77,-317.13 758.69,-315.44 759.76,-313.78 760.92,-312.17"/>
+<polygon fill="#000000" stroke="#000000" points="763.42,-314.63 767.34,-304.79 758.13,-310.04 763.42,-314.63"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dh12 -->
+<g id="proc~~dfc~~CallsGraph_edge55" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M698.9,-602.41C711.76,-652.81 760.6,-844.3 777.76,-911.59"/>
+<polygon fill="#000000" stroke="#000000" points="774.35,-912.35 780.21,-921.18 781.13,-910.62 774.35,-912.35"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dswap -->
+<g id="proc~~dfc~~CallsGraph_edge59" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M710.02,-577.76C714.15,-573.7 718.45,-568.98 721.77,-564.13 744.07,-531.66 732.52,-513.38 757.77,-483.13 761.13,-479.11 812.35,-444.83 845.59,-422.76"/>
+<polygon fill="#000000" stroke="#000000" points="847.19,-425.91 853.59,-417.46 843.32,-420.07 847.19,-425.91"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~drotm -->
+<g id="proc~~dfc~~CallsGraph_edge56" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~drotm</title>
+<path fill="none" stroke="#000000" d="M708.85,-602.62C721.25,-614.33 740.49,-632.24 757.77,-647.13 758.28,-647.57 758.79,-648.01 759.31,-648.46"/>
+<polygon fill="#000000" stroke="#000000" points="756.87,-650.98 766.8,-654.67 761.34,-645.59 756.87,-650.98"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~drotmg -->
+<g id="proc~~dfc~~CallsGraph_edge57" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~drotmg</title>
+<path fill="none" stroke="#000000" d="M722.17,-600.94C729.92,-604.1 738.53,-607.63 746.81,-611.01"/>
+<polygon fill="#000000" stroke="#000000" points="745.4,-614.22 755.98,-614.77 748.05,-607.74 745.4,-614.22"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~idamax -->
+<g id="proc~~dfc~~CallsGraph_edge63" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~idamax</title>
+<path fill="none" stroke="#000000" d="M722.03,-589.54C752.14,-588.87 801.73,-587.75 835.98,-586.98"/>
+<polygon fill="#000000" stroke="#000000" points="835.97,-590.49 845.88,-586.76 835.81,-583.49 835.97,-590.49"/>
+</g>
+<!-- proc~dwnlt1 -->
+<g id="proc~~dfc~~CallsGraph_node27" class="node">
+<title>proc~dwnlt1</title>
+<g id="a_proc~~dfc~~CallsGraph_node27"><a xlink:href="../proc/dwnlt1.html" xlink:title="dwnlt1">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-516.27 757.77,-516.27 757.77,-492 811.77,-492 811.77,-516.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-500.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlt1</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dwnlt1 -->
+<g id="proc~~dfc~~CallsGraph_edge60" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dwnlt1</title>
+<path fill="none" stroke="#000000" d="M708.57,-577.54C712.81,-573.32 717.52,-568.55 721.77,-564.13 738.11,-547.12 740.55,-541.26 757.77,-525.13 758.15,-524.78 758.54,-524.42 758.93,-524.06"/>
+<polygon fill="#000000" stroke="#000000" points="761.08,-526.83 766.36,-517.65 756.51,-521.53 761.08,-526.83"/>
+</g>
+<!-- proc~dwnlt2 -->
+<g id="proc~~dfc~~CallsGraph_node28" class="node">
+<title>proc~dwnlt2</title>
+<g id="a_proc~~dfc~~CallsGraph_node28"><a xlink:href="../proc/dwnlt2.html" xlink:title="dwnlt2">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="811.77,-558.27 757.77,-558.27 757.77,-534 811.77,-534 811.77,-558.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-542.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlt2</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dwnlt2 -->
+<g id="proc~~dfc~~CallsGraph_edge61" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dwnlt2</title>
+<path fill="none" stroke="#000000" d="M720.75,-577.64C729.39,-573.32 739.24,-568.4 748.55,-563.75"/>
+<polygon fill="#000000" stroke="#000000" points="749.99,-566.94 757.37,-559.33 746.86,-560.68 749.99,-566.94"/>
+</g>
+<!-- proc~dwnlt3 -->
+<g id="proc~~dfc~~CallsGraph_node29" class="node">
+<title>proc~dwnlt3</title>
+<g id="a_proc~~dfc~~CallsGraph_node29"><a xlink:href="../proc/dwnlt3.html" xlink:title="dwnlt3">
+<polygon fill="#d9534f" stroke="#d9534f" points="811.77,-436.27 757.77,-436.27 757.77,-412 811.77,-412 811.77,-436.27"/>
+<text xml:space="preserve" text-anchor="middle" x="784.77" y="-420.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlt3</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dwnlt3 -->
+<g id="proc~~dfc~~CallsGraph_edge62" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dwnlt3</title>
+<path fill="none" stroke="#000000" d="M710.63,-577.71C714.69,-573.72 718.79,-569.05 721.77,-564.13 749.34,-518.72 730.2,-495.55 757.77,-450.13 758.89,-448.29 760.16,-446.49 761.53,-444.73"/>
+<polygon fill="#000000" stroke="#000000" points="763.8,-447.45 767.9,-437.68 758.6,-442.76 763.8,-447.45"/>
+</g>
+<!-- proc~dwnlt1&#45;&gt;proc~idamax -->
+<g id="proc~~dfc~~CallsGraph_edge64" class="edge">
+<title>proc~dwnlt1&#45;&gt;proc~idamax</title>
+<path fill="none" stroke="#000000" d="M801.65,-516.55C805.04,-519.32 808.57,-522.28 811.77,-525.13 826.28,-538.08 841.88,-553.43 853.8,-565.5"/>
+<polygon fill="#000000" stroke="#000000" points="851.2,-567.85 860.7,-572.54 856.2,-562.95 851.2,-567.85"/>
+</g>
+<!-- proc~dwnlt3&#45;&gt;proc~dswap -->
+<g id="proc~~dfc~~CallsGraph_edge65" class="edge">
+<title>proc~dwnlt3&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M812.17,-418.13C819.74,-416.41 828.15,-414.5 836.25,-412.66"/>
+<polygon fill="#000000" stroke="#000000" points="836.93,-416.1 845.91,-410.47 835.38,-409.27 836.93,-416.1"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocdfcCallsGraph = svgPanZoom('#procdfcCallsGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">   </span><span class="k">subroutine </span><span class="n">dfc</span><span class="w"> </span><span class="p">(</span><span class="n">ndata</span><span class="p">,</span><span class="w"> </span><span class="n">xdata</span><span class="p">,</span><span class="w"> </span><span class="n">ydata</span><span class="p">,</span><span class="w"> </span><span class="n">sddata</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">nbkpt</span><span class="p">,</span><span class="w"> </span><span class="n">bkpt</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">                   </span><span class="n">nconst</span><span class="p">,</span><span class="w"> </span><span class="n">xconst</span><span class="p">,</span><span class="w"> </span><span class="n">yconst</span><span class="p">,</span><span class="w"> </span><span class="n">nderiv</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="n">coeff</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">,</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span>
+
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ndata</span><span class="w"> </span><span class="c">!! number of points (size of `xdata` and `ydata`).</span>
+<span class="w">                                </span><span class="c">!! Any non-negative value of `NDATA` is allowed.</span>
+<span class="w">                                </span><span class="c">!! A negative value of `NDATA` is an error.</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">xdata</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! X data array. No sorting of `XDATA(*)` is required.</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ydata</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! Y data array.</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">sddata</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! Y value standard deviation or uncertainty.</span>
+<span class="w">                                     </span><span class="c">!! A zero value for any entry of</span>
+<span class="w">                                     </span><span class="c">!! `SDDATA(*)` will weight that data point as 1.</span>
+<span class="w">                                     </span><span class="c">!! Otherwise the weight of that data point is</span>
+<span class="w">                                     </span><span class="c">!! the reciprocal of this entry.</span>
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nord</span><span class="w"> </span><span class="c">!! B-spline order.</span>
+<span class="w">                               </span><span class="c">!! (The order of the spline is one more than the</span>
+<span class="w">                               </span><span class="c">!! degree of the piecewise polynomial defined on</span>
+<span class="w">                               </span><span class="c">!! each interval.  This is consistent with the</span>
+<span class="w">                               </span><span class="c">!! B-spline package convention.  For example,</span>
+<span class="w">                               </span><span class="c">!! `NORD=4` when we are using piecewise cubics.)</span>
+<span class="w">                               </span><span class="c">!! `NORD` must satisfy `NORD &gt;= 1`.</span>
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Nbkpt</span><span class="w"> </span><span class="c">!! The value of `NBKPT` must satisfy the condition `NBKPT &gt;= 2*NORD`.</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">Bkpt</span><span class="w"> </span><span class="c">!! `NBKPT` knots of the B-spline.</span>
+<span class="w">                                            </span><span class="c">!! Normally the</span>
+<span class="w">                                            </span><span class="c">!! problem data interval will be included between</span>
+<span class="w">                                            </span><span class="c">!! the limits `BKPT(NORD)` and `BKPT(NBKPT-NORD+1)`.</span>
+<span class="w">                                            </span><span class="c">!! The additional end knots `BKPT(I),I=1,...,NORD-1`</span>
+<span class="w">                                            </span><span class="c">!! and `I=NBKPT-NORD+2,...,NBKPT`, are</span>
+<span class="w">                                            </span><span class="c">!! required to compute the functions used to fit</span>
+<span class="w">                                            </span><span class="c">!! the data.  No sorting of `BKPT(*)` is required.</span>
+<span class="w">                                            </span><span class="c">!! Internal to [[DEFC]] the extreme end knots may</span>
+<span class="w">                                            </span><span class="c">!! be reduced and increased respectively to</span>
+<span class="w">                                            </span><span class="c">!! accommodate any data values that are exterior</span>
+<span class="w">                                            </span><span class="c">!! to the given knot values.  The contents of</span>
+<span class="w">                                            </span><span class="c">!! `BKPT(*)` is not changed.</span>
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nconst</span><span class="w"> </span><span class="c">!! The number of conditions that constrain the</span>
+<span class="w">                                 </span><span class="c">!! B-spline is NCONST.  A constraint is specified</span>
+<span class="w">                                 </span><span class="c">!! by an (X,Y) pair in the arrays XCONST(*) and</span>
+<span class="w">                                 </span><span class="c">!! YCONST(*), and by the type of constraint and</span>
+<span class="w">                                 </span><span class="c">!! derivative value encoded in the array</span>
+<span class="w">                                 </span><span class="c">!! NDERIV(*).</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">xconst</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! X value of constraint.</span>
+<span class="w">                                     </span><span class="c">!! No sorting of XCONST(*) is required.</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">yconst</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! Y value of constraint</span>
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">nderiv</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! The value of NDERIV(*) is</span>
+<span class="w">                                    </span><span class="c">!! determined as follows.  Suppose the I-th</span>
+<span class="w">                                    </span><span class="c">!! constraint applies to the J-th derivative</span>
+<span class="w">                                    </span><span class="c">!! of the B-spline.  (Any non-negative value of</span>
+<span class="w">                                    </span><span class="c">!! J &lt; NORD is permitted.  In particular the</span>
+<span class="w">                                    </span><span class="c">!! value J=0 refers to the B-spline itself.)</span>
+<span class="w">                                    </span><span class="c">!! For this I-th constraint, set</span>
+<span class="w">                                    </span><span class="c">!!```</span>
+<span class="w">                                    </span><span class="c">!!  XCONST(I)=X,</span>
+<span class="w">                                    </span><span class="c">!!  YCONST(I)=Y, and</span>
+<span class="w">                                    </span><span class="c">!!  NDERIV(I)=ITYPE+4*J, where</span>
+<span class="w">                                    </span><span class="c">!!</span>
+<span class="w">                                    </span><span class="c">!!  ITYPE = 0,      if (J-th deriv. at X) &lt;= Y.</span>
+<span class="w">                                    </span><span class="c">!!        = 1,      if (J-th deriv. at X) &gt;= Y.</span>
+<span class="w">                                    </span><span class="c">!!        = 2,      if (J-th deriv. at X) == Y.</span>
+<span class="w">                                    </span><span class="c">!!        = 3,      if (J-th deriv. at X) ==</span>
+<span class="w">                                    </span><span class="c">!!                     (J-th deriv. at Y).</span>
+<span class="w">                                    </span><span class="c">!!```</span>
+<span class="w">                                    </span><span class="c">!! (A value of NDERIV(I)=-1 will cause this</span>
+<span class="w">                                    </span><span class="c">!! constraint to be ignored.  This subprogram</span>
+<span class="w">                                    </span><span class="c">!! feature is often useful when temporarily</span>
+<span class="w">                                    </span><span class="c">!! suppressing a constraint while still</span>
+<span class="w">                                    </span><span class="c">!! retaining the source code of the calling</span>
+<span class="w">                                    </span><span class="c">!! program.)</span>
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">inout</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="c">!! *Input*</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! An input flag that directs the least squares</span>
+<span class="w">                                  </span><span class="c">!! solution method used by [[DFC]].</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! The variance function, referred to below,</span>
+<span class="w">                                  </span><span class="c">!! defines the square of the probable error of</span>
+<span class="w">                                  </span><span class="c">!! the fitted curve at any point, XVAL.</span>
+<span class="w">                                  </span><span class="c">!! This feature of [[DFC]] allows one to use the</span>
+<span class="w">                                  </span><span class="c">!! square root of this variance function to</span>
+<span class="w">                                  </span><span class="c">!! determine a probable error band around the</span>
+<span class="w">                                  </span><span class="c">!! fitted curve.</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!!  * `=1`  a new problem.  No variance function.</span>
+<span class="w">                                  </span><span class="c">!!  * `=2`  a new problem.  Want variance function.</span>
+<span class="w">                                  </span><span class="c">!!  * `=3`  an old problem.  No variance function.</span>
+<span class="w">                                  </span><span class="c">!!  * `=4`  an old problem.  Want variance function.</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! Any value of MODE other than 1-4 is an error.</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! The user with a new problem can skip directly</span>
+<span class="w">                                  </span><span class="c">!! to the description of the input parameters</span>
+<span class="w">                                  </span><span class="c">!! IW(1), IW(2).</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! If the user correctly specifies the new or old</span>
+<span class="w">                                  </span><span class="c">!! problem status, the subprogram [[DFC]] will</span>
+<span class="w">                                  </span><span class="c">!! perform more efficiently.</span>
+<span class="w">                                  </span><span class="c">!! By an old problem it is meant that subprogram</span>
+<span class="w">                                  </span><span class="c">!! [[DFC]] was last called with this same set of</span>
+<span class="w">                                  </span><span class="c">!! knots, data points and weights.</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! Another often useful deployment of this old</span>
+<span class="w">                                  </span><span class="c">!! problem designation can occur when one has</span>
+<span class="w">                                  </span><span class="c">!! previously obtained a Q-R orthogonal</span>
+<span class="w">                                  </span><span class="c">!! decomposition of the matrix resulting from</span>
+<span class="w">                                  </span><span class="c">!! B-spline fitting of data (without constraints)</span>
+<span class="w">                                  </span><span class="c">!! at the breakpoints BKPT(I), I=1,...,NBKPT.</span>
+<span class="w">                                  </span><span class="c">!! For example, this matrix could be the result</span>
+<span class="w">                                  </span><span class="c">!! of sequential accumulation of the least</span>
+<span class="w">                                  </span><span class="c">!! squares equations for a very large data set.</span>
+<span class="w">                                  </span><span class="c">!! The user writes this code in a manner</span>
+<span class="w">                                  </span><span class="c">!! convenient for the application.  For the</span>
+<span class="w">                                  </span><span class="c">!! discussion here let</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! `N=NBKPT-NORD, and K=N+3`</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! Let us assume that an equivalent least squares</span>
+<span class="w">                                  </span><span class="c">!! system</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! `RC=D`</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! has been obtained.  Here R is an N+1 by N</span>
+<span class="w">                                  </span><span class="c">!! matrix and D is a vector with N+1 components.</span>
+<span class="w">                                  </span><span class="c">!! The last row of R is zero.  The matrix R is</span>
+<span class="w">                                  </span><span class="c">!! upper triangular and banded.  At most NORD of</span>
+<span class="w">                                  </span><span class="c">!! the diagonals are nonzero.</span>
+<span class="w">                                  </span><span class="c">!! The contents of R and D can be copied to the</span>
+<span class="w">                                  </span><span class="c">!! working array W(*) as follows.</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! The I-th diagonal of R, which has N-I+1</span>
+<span class="w">                                  </span><span class="c">!! elements, is copied to W(*) starting at</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! `W((I-1)*K+1),`</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! for I=1,...,NORD.</span>
+<span class="w">                                  </span><span class="c">!! The vector D is copied to W(*) starting at</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! `W(NORD*K+1)`</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! The input value used for NDATA is arbitrary</span>
+<span class="w">                                  </span><span class="c">!! when an old problem is designated.  Because</span>
+<span class="w">                                  </span><span class="c">!! of the feature of [[DFC]] that checks the</span>
+<span class="w">                                  </span><span class="c">!! working storage array lengths, a value not</span>
+<span class="w">                                  </span><span class="c">!! exceeding NBKPT should be used.  For example,</span>
+<span class="w">                                  </span><span class="c">!! use NDATA=0.</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! (The constraints or variance function request</span>
+<span class="w">                                  </span><span class="c">!! can change in each call to [[DFC]].)  A new</span>
+<span class="w">                                  </span><span class="c">!! problem is anything other than an old problem.</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! *Output*</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!! An output flag that indicates the status</span>
+<span class="w">                                  </span><span class="c">!! of the constrained curve fit.</span>
+<span class="w">                                  </span><span class="c">!!</span>
+<span class="w">                                  </span><span class="c">!!  * `=-1`  a usage error of [[DFC]] occurred.  The</span>
+<span class="w">                                  </span><span class="c">!!    offending condition is noted with the</span>
+<span class="w">                                  </span><span class="c">!!    SLATEC library error processor, XERMSG.</span>
+<span class="w">                                  </span><span class="c">!!    In case the working arrays W(*) or IW(*)</span>
+<span class="w">                                  </span><span class="c">!!    are not long enough, the minimal</span>
+<span class="w">                                  </span><span class="c">!!    acceptable length is printed.</span>
+<span class="w">                                  </span><span class="c">!! * `= 0`  successful constrained curve fit.</span>
+<span class="w">                                  </span><span class="c">!! * `= 1`  the requested equality constraints</span>
+<span class="w">                                  </span><span class="c">!!   are contradictory.</span>
+<span class="w">                                  </span><span class="c">!! * `= 2`  the requested inequality constraints</span>
+<span class="w">                                  </span><span class="c">!!    are contradictory.</span>
+<span class="w">                                  </span><span class="c">!! * `= 3`  both equality and inequality constraints</span>
+<span class="w">                                  </span><span class="c">!!   are contradictory.</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="w"> </span><span class="k">intent</span><span class="p">(</span><span class="n">out</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">coeff</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! If the output value of MODE=0 or 1, this array</span>
+<span class="w">                                     </span><span class="c">!! contains the unknowns obtained from the least</span>
+<span class="w">                                     </span><span class="c">!! squares fitting process.  These N=NBKPT-NORD</span>
+<span class="w">                                     </span><span class="c">!! parameters are the B-spline coefficients.</span>
+<span class="w">                                     </span><span class="c">!! For MODE=1, the equality constraints are</span>
+<span class="w">                                     </span><span class="c">!! contradictory.  To make the fitting process</span>
+<span class="w">                                     </span><span class="c">!! more robust, the equality constraints are</span>
+<span class="w">                                     </span><span class="c">!! satisfied in a least squares sense.  In this</span>
+<span class="w">                                     </span><span class="c">!! case the array COEFF(*) contains B-spline</span>
+<span class="w">                                     </span><span class="c">!! coefficients for this extended concept of a</span>
+<span class="w">                                     </span><span class="c">!! solution.  If MODE=-1,2 or 3 on output, the</span>
+<span class="w">                                     </span><span class="c">!! array COEFF(*) is undefined.</span>
+<span class="w">   </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! real work array of length `IW(1)`. The</span>
+<span class="w">                    </span><span class="c">!! contents of `W(*)` must not be modified by the</span>
+<span class="w">                    </span><span class="c">!! user if the variance function is desired.</span>
+<span class="w">                    </span><span class="c">!!</span>
+<span class="w">                    </span><span class="c">!! The length of W(*) must be at least</span>
+<span class="w">                    </span><span class="c">!!```</span>
+<span class="w">                    </span><span class="c">!!   NB=(NBKPT-NORD+3)*(NORD+1)+</span>
+<span class="w">                    </span><span class="c">!!       2*MAX(NDATA,NBKPT)+NBKPT+NORD**2</span>
+<span class="w">                    </span><span class="c">!!```</span>
+<span class="w">                    </span><span class="c">!! Whenever possible the code uses banded matrix</span>
+<span class="w">                    </span><span class="c">!! processors DBNDAC( ) and DBNDSL( ).  These</span>
+<span class="w">                    </span><span class="c">!! are utilized if there are no constraints,</span>
+<span class="w">                    </span><span class="c">!! no variance function is required, and there</span>
+<span class="w">                    </span><span class="c">!! is sufficient data to uniquely determine the</span>
+<span class="w">                    </span><span class="c">!! B-spline coefficients.  If the band processors</span>
+<span class="w">                    </span><span class="c">!! cannot be used to determine the solution,</span>
+<span class="w">                    </span><span class="c">!! then the constrained least squares code DLSEI</span>
+<span class="w">                    </span><span class="c">!! is used.  In this case the subprogram requires</span>
+<span class="w">                    </span><span class="c">!! an additional block of storage in W(*).  For</span>
+<span class="w">                    </span><span class="c">!! the discussion here define the integers NEQCON</span>
+<span class="w">                    </span><span class="c">!! and NINCON respectively as the number of</span>
+<span class="w">                    </span><span class="c">!! equality (ITYPE=2,3) and inequality</span>
+<span class="w">                    </span><span class="c">!! (ITYPE=0,1) constraints imposed on the fitted</span>
+<span class="w">                    </span><span class="c">!! curve.  Define</span>
+<span class="w">                    </span><span class="c">!!</span>
+<span class="w">                    </span><span class="c">!! `L = NBKPT-NORD+1`</span>
+<span class="w">                    </span><span class="c">!!</span>
+<span class="w">                    </span><span class="c">!! and note that</span>
+<span class="w">                    </span><span class="c">!!</span>
+<span class="w">                    </span><span class="c">!! `NCONST = NEQCON+NINCON`</span>
+<span class="w">                    </span><span class="c">!!</span>
+<span class="w">                    </span><span class="c">!! When the subprogram [[DFC]] uses [[DLSEI]] the</span>
+<span class="w">                    </span><span class="c">!! length of the working array W(*) must be at</span>
+<span class="w">                    </span><span class="c">!! least</span>
+<span class="w">                    </span><span class="c">!!</span>
+<span class="w">                    </span><span class="c">!! `LW = NB+(L+NCONST)*L+2*(NEQCON+L)+(NINCON+L)+(NINCON+2)*(L+6)`</span>
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iw</span><span class="p">(</span><span class="o">*</span><span class="p">)</span><span class="w"> </span><span class="c">!! integer work array of length `IW(2)`</span>
+<span class="w">                     </span><span class="c">!!</span>
+<span class="w">                     </span><span class="c">!! `IW(1),IW(2)` are the amounts of working storage actually</span>
+<span class="w">                     </span><span class="c">!! allocated for the working arrays W(*) and</span>
+<span class="w">                     </span><span class="c">!! IW(*).  These quantities are compared with the</span>
+<span class="w">                     </span><span class="c">!! actual amounts of storage needed in [[DFC]].</span>
+<span class="w">                     </span><span class="c">!! Insufficient storage allocated for either</span>
+<span class="w">                     </span><span class="c">!! W(*) or IW(*) is an error.  This feature was</span>
+<span class="w">                     </span><span class="c">!! included in [[DFC]] because misreading the</span>
+<span class="w">                     </span><span class="c">!! storage formulas for W(*) and IW(*) might very</span>
+<span class="w">                     </span><span class="c">!! well lead to subtle and hard-to-find</span>
+<span class="w">                     </span><span class="c">!! programming bugs.</span>
+<span class="w">                     </span><span class="c">!!</span>
+<span class="w">                     </span><span class="c">!! The length of the array IW(*) must be at least</span>
+<span class="w">                     </span><span class="c">!!</span>
+<span class="w">                     </span><span class="c">!! `IW1 = NINCON+2*L`</span>
+<span class="w">                     </span><span class="c">!!</span>
+<span class="w">                     </span><span class="c">!! in any case.</span>
+
+<span class="w">   </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">i1</span><span class="p">,</span><span class="w"> </span><span class="n">i2</span><span class="p">,</span><span class="w"> </span><span class="n">i3</span><span class="p">,</span><span class="w"> </span><span class="n">i4</span><span class="p">,</span><span class="w"> </span><span class="n">i5</span><span class="p">,</span><span class="w"> </span><span class="n">i6</span><span class="p">,</span><span class="w"> </span><span class="n">i7</span><span class="p">,</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">mdw</span>
+
+<span class="w">   </span><span class="n">mdg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nbkpt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">nord</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">   </span><span class="n">mdw</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nbkpt</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">nord</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nconst</span>
+
+<span class="w">   </span><span class="c">! USAGE IN DFCMN( ) OF W(*)..</span>
+<span class="w">   </span><span class="c">!     I1,...,I2-1      G(*,*)</span>
+<span class="w">   </span><span class="c">!     I2,...,I3-1      XTEMP(*)</span>
+<span class="w">   </span><span class="c">!     I3,...,I4-1      PTEMP(*)</span>
+<span class="w">   </span><span class="c">!     I4,...,I5-1      BKPT(*) (LOCAL TO [[DFCMN]])</span>
+<span class="w">   </span><span class="c">!     I5,...,I6-1      BF(*,*)</span>
+<span class="w">   </span><span class="c">!     I6,...,I7-1      W(*,*)</span>
+<span class="w">   </span><span class="c">!     I7,...           WORK(*) FOR [[DLSEI]]</span>
+
+<span class="w">   </span><span class="n">i1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">   </span><span class="n">i2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mdg</span><span class="o">*</span><span class="p">(</span><span class="n">nord</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="n">i3</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">ndata</span><span class="p">,</span><span class="n">nbkpt</span><span class="p">)</span>
+<span class="w">   </span><span class="n">i4</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i3</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nb">max</span><span class="p">(</span><span class="n">ndata</span><span class="p">,</span><span class="n">nbkpt</span><span class="p">)</span>
+<span class="w">   </span><span class="n">i5</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i4</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nbkpt</span>
+<span class="w">   </span><span class="n">i6</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">nord</span><span class="o">*</span><span class="n">nord</span>
+<span class="w">   </span><span class="n">i7</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i6</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">mdw</span><span class="o">*</span><span class="p">(</span><span class="n">nbkpt</span><span class="o">-</span><span class="n">nord</span><span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+<span class="w">   </span><span class="k">call </span><span class="n">dfcmn</span><span class="p">(</span><span class="n">ndata</span><span class="p">,</span><span class="w"> </span><span class="n">xdata</span><span class="p">,</span><span class="w"> </span><span class="n">ydata</span><span class="p">,</span><span class="w"> </span><span class="n">sddata</span><span class="p">,</span><span class="w"> </span><span class="n">nord</span><span class="p">,</span><span class="w"> </span><span class="n">nbkpt</span><span class="p">,</span><span class="w"> </span><span class="n">bkpt</span><span class="p">,</span><span class="w"> </span><span class="n">nconst</span><span class="p">,</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">              </span><span class="n">xconst</span><span class="p">,</span><span class="w"> </span><span class="n">yconst</span><span class="p">,</span><span class="w"> </span><span class="n">nderiv</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="p">,</span><span class="w"> </span><span class="n">coeff</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">i5</span><span class="p">),</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">i2</span><span class="p">),</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">i3</span><span class="p">),</span><span class="w"> </span><span class="p">&amp;</span>
+<span class="w">              </span><span class="n">w</span><span class="p">(</span><span class="n">i4</span><span class="p">),</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">i1</span><span class="p">),</span><span class="w"> </span><span class="n">mdg</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">i6</span><span class="p">),</span><span class="w"> </span><span class="n">mdw</span><span class="p">,</span><span class="w"> </span><span class="n">w</span><span class="p">(</span><span class="n">i7</span><span class="p">),</span><span class="w"> </span><span class="n">iw</span><span class="p">)</span>
+
+<span class="w">   </span><span class="k">end subroutine </span><span class="n">dfc</span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              bspline-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

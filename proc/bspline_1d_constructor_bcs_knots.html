@@ -1,0 +1,1137 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="BSPLINE-FORTRAN -- Multidimensional B-Spline Interpolation of Data on a Regular Grid">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>bspline_1d_constructor_bcs_knots &ndash; bspline-fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">bspline-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>bspline_1d_constructor_bcs_knots
+      <small>Function</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.2% of total for procedures.">16 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/bspline_oo_module.f90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/bspline_oo_module.f90.html'>bspline_oo_module.f90</a></li>
+                <li class="breadcrumb-item"><a href='../module/bspline_oo_module.html'>bspline_oo_module</a></li>
+            <li class="breadcrumb-item active" aria-current="page">bspline_1d_constructor_bcs_knots</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/bspline_1d_constructor_bcs_knots.html#src">bspline_1d_constructor_bcs_knots</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>private pure function bspline_1d_constructor_bcs_knots(x, fcn, kx, ibcl, ibcr, fbcl, fbcr, tleft, tright, extrap) result(me)  
+</h2>
+    
+
+    <p>Constructor for a <a href="../type/bspline_1d.html">bspline_1d</a> type (user-specified derivatives at the ends,
+and user-specified end knots). This is a wrapper for <a href="../proc/initialize_1d_bcs_knots.html">initialize_1d_bcs_knots</a>.</p>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-x~43"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>x</strong></td>
+            <td>
+                <p><code>(nx)</code> array of <script type="math/tex">x</script> abcissae. Must be strictly increasing.</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fcn~32"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>fcn</strong></td>
+            <td>
+                <p><code>(nx)</code> array of function values to interpolate</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-kx~46"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in)</td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>kx</strong></td>
+            <td>
+                <p>The order of spline pieces in <script type="math/tex">x</script> (<code>kx &gt;= 3</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibcl~7"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>ibcl</strong></td>
+            <td>
+                <p>derivative orders at <code>x(1)</code> (see <a href="../proc/db1ink_alt_bcs.html">db1ink_alt_bcs</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-ibcr~7"></span>
+              integer(kind=ip),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>ibcr</strong></td>
+            <td>
+                <p>derivative orders at <code>x(nx)</code> (see <a href="../proc/db1ink_alt_bcs.html">db1ink_alt_bcs</a>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcl~6"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>fbcl</strong></td>
+            <td>
+                <p>derivative values at <code>x(1)</code> (same size as <code>ibcl</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-fbcr~6"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>fbcr</strong></td>
+            <td>
+                <p>derivative values at <code>x(nx)</code> (same size as <code>ibcr</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tleft~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tleft</strong></td>
+            <td>
+                <p>the first <code>kx-1</code> knots (to the left of <code>x(1)</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-tright~3"></span>
+              real(kind=wp),
+            </td>
+<td>intent(in),</td>
+              <td></td>            <td>
+              dimension(:)
+            </td>
+            <td>::</td>
+            <td><strong>tright</strong></td>
+            <td>
+                <p>the last <code>kx-1</code> knots (to the right of <code>x(nx)</code>)</p>
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-extrap~41"></span>
+              logical,
+            </td>
+<td>intent(in),</td>
+              <td>optional</td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>extrap</strong></td>
+            <td>
+                <p>if true, then extrapolation is allowed
+(default is false)</p>
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+      <h3>Return Value
+        <small>
+          <span class="anchor" id="variable-me~102"></span>
+          type(<a href='../type/bspline_1d.html'>bspline_1d</a>)
+        </small>
+      </h3>
+      
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Calls</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~bspline_1d_constructor_bcs_knots~~CallsGraph Pages: 1 -->
+<svg id="procbspline_1d_constructor_bcs_knotsCallsGraph" width="641pt" height="201pt"
+ viewBox="0.00 0.00 641.00 201.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph" class="graph" transform="scale(0.431967 0.431967) rotate(0) translate(4 461.27)">
+<title>proc~~bspline_1d_constructor_bcs_knots~~CallsGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-461.27 1479.91,-461.27 1479.91,4 -4,4"/>
+<!-- proc~bspline_1d_constructor_bcs_knots -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node1" class="node">
+<title>proc~bspline_1d_constructor_bcs_knots</title>
+<polygon fill="none" stroke="black" points="191.52,-98.27 0,-98.27 0,-74 191.52,-74 191.52,-98.27"/>
+<text xml:space="preserve" text-anchor="middle" x="95.76" y="-82.53" font-family="Helvetica,sans-Serif" font-size="10.50">bspline_1d_constructor_bcs_knots</text>
+</g>
+<!-- proc~initialize_1d_bcs_knots -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node2" class="node">
+<title>proc~initialize_1d_bcs_knots</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node2"><a xlink:href="../proc/initialize_1d_bcs_knots.html" xlink:title="bspline_1d%initialize_1d_bcs_knots">
+<polygon fill="#d9534f" stroke="#d9534f" points="425.79,-98.27 227.52,-98.27 227.52,-74 425.79,-74 425.79,-98.27"/>
+<text xml:space="preserve" text-anchor="middle" x="326.65" y="-82.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_1d%initialize_1d_bcs_knots</text>
+</a>
+</g>
+</g>
+<!-- proc~bspline_1d_constructor_bcs_knots&#45;&gt;proc~initialize_1d_bcs_knots -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge1" class="edge">
+<title>proc~bspline_1d_constructor_bcs_knots&#45;&gt;proc~initialize_1d_bcs_knots</title>
+<path fill="none" stroke="#000000" d="M191.84,-86.13C199.77,-86.13 207.83,-86.13 215.86,-86.13"/>
+<polygon fill="#000000" stroke="#000000" points="215.66,-89.64 225.66,-86.14 215.66,-82.64 215.66,-89.64"/>
+</g>
+<!-- interface~db1ink -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node3" class="node">
+<title>interface~db1ink</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node3"><a xlink:href="../interface/db1ink.html" xlink:title="db1ink">
+<polygon fill="#a7506f" stroke="#a7506f" points="536.92,-266.27 482.92,-266.27 482.92,-242 536.92,-242 536.92,-266.27"/>
+<text xml:space="preserve" text-anchor="middle" x="509.92" y="-250.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink</text>
+</a>
+</g>
+</g>
+<!-- proc~initialize_1d_bcs_knots&#45;&gt;interface~db1ink -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge2" class="edge">
+<title>proc~initialize_1d_bcs_knots&#45;&gt;interface~db1ink</title>
+<path fill="none" stroke="#000000" d="M341.28,-98.76C372.53,-127.73 449.58,-199.14 487.35,-234.14"/>
+<polygon fill="#000000" stroke="#000000" points="484.81,-236.56 494.52,-240.79 489.57,-231.42 484.81,-236.56"/>
+</g>
+<!-- proc~allocate_1d_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node4" class="node">
+<title>proc~allocate_1d_bcs</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node4"><a xlink:href="../proc/allocate_1d_bcs.html" xlink:title="allocate_1d_bcs">
+<polygon fill="#d9534f" stroke="#d9534f" points="558.06,-98.27 461.79,-98.27 461.79,-74 558.06,-74 558.06,-98.27"/>
+<text xml:space="preserve" text-anchor="middle" x="509.92" y="-82.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">allocate_1d_bcs</text>
+</a>
+</g>
+</g>
+<!-- proc~initialize_1d_bcs_knots&#45;&gt;proc~allocate_1d_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge3" class="edge">
+<title>proc~initialize_1d_bcs_knots&#45;&gt;proc~allocate_1d_bcs</title>
+<path fill="none" stroke="#000000" d="M426.25,-86.13C434.41,-86.13 442.48,-86.13 450.2,-86.13"/>
+<polygon fill="#000000" stroke="#000000" points="450.1,-89.64 460.1,-86.14 450.1,-82.64 450.1,-89.64"/>
+</g>
+<!-- proc~finish_1d_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node5" class="node">
+<title>proc~finish_1d_bcs</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node5"><a xlink:href="../proc/finish_1d_bcs.html" xlink:title="finish_1d_bcs">
+<polygon fill="#d9534f" stroke="#d9534f" points="550.93,-35.27 468.91,-35.27 468.91,-11 550.93,-11 550.93,-35.27"/>
+<text xml:space="preserve" text-anchor="middle" x="509.92" y="-19.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">finish_1d_bcs</text>
+</a>
+</g>
+</g>
+<!-- proc~initialize_1d_bcs_knots&#45;&gt;proc~finish_1d_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge4" class="edge">
+<title>proc~initialize_1d_bcs_knots&#45;&gt;proc~finish_1d_bcs</title>
+<path fill="none" stroke="#000000" d="M363.9,-73.54C392.06,-63.75 431.33,-50.1 461.91,-39.48"/>
+<polygon fill="#000000" stroke="#000000" points="463.01,-42.8 471.31,-36.21 460.72,-36.18 463.01,-42.8"/>
+</g>
+<!-- proc~db1ink_alt -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node7" class="node">
+<title>proc~db1ink_alt</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node7"><a xlink:href="../proc/db1ink_alt.html" xlink:title="db1ink_alt">
+<polygon fill="#d9534f" stroke="#d9534f" points="712.83,-306.27 646.56,-306.27 646.56,-282 712.83,-282 712.83,-306.27"/>
+<text xml:space="preserve" text-anchor="middle" x="679.69" y="-290.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_alt</text>
+</a>
+</g>
+</g>
+<!-- interface~db1ink&#45;&gt;proc~db1ink_alt -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge5" class="edge">
+<title>interface~db1ink&#45;&gt;proc~db1ink_alt</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M537.14,-260.38C563.4,-266.65 604.29,-276.4 635.38,-283.81"/>
+<polygon fill="#000000" stroke="#000000" points="634.34,-287.16 644.87,-286.07 635.96,-280.35 634.34,-287.16"/>
+</g>
+<!-- proc~db1ink_alt_2 -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node8" class="node">
+<title>proc~db1ink_alt_2</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node8"><a xlink:href="../proc/db1ink_alt_2.html" xlink:title="db1ink_alt_2">
+<polygon fill="#d9534f" stroke="#d9534f" points="718.83,-226.27 640.56,-226.27 640.56,-202 718.83,-202 718.83,-226.27"/>
+<text xml:space="preserve" text-anchor="middle" x="679.69" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_alt_2</text>
+</a>
+</g>
+</g>
+<!-- interface~db1ink&#45;&gt;proc~db1ink_alt_2 -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge6" class="edge">
+<title>interface~db1ink&#45;&gt;proc~db1ink_alt_2</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M537.14,-247.88C561.65,-242.04 598.91,-233.16 629.04,-225.97"/>
+<polygon fill="#000000" stroke="#000000" points="629.82,-229.39 638.73,-223.66 628.19,-222.58 629.82,-229.39"/>
+</g>
+<!-- proc~db1ink_alt_2_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node9" class="node">
+<title>proc~db1ink_alt_2_bcs</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node9"><a xlink:href="../proc/db1ink_alt_2_bcs.html" xlink:title="db1ink_alt_2_bcs">
+<polygon fill="#d9534f" stroke="#d9534f" points="932.47,-226.27 830.95,-226.27 830.95,-202 932.47,-202 932.47,-226.27"/>
+<text xml:space="preserve" text-anchor="middle" x="881.71" y="-210.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_alt_2_bcs</text>
+</a>
+</g>
+</g>
+<!-- interface~db1ink&#45;&gt;proc~db1ink_alt_2_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge7" class="edge">
+<title>interface~db1ink&#45;&gt;proc~db1ink_alt_2_bcs</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M522.71,-241.58C537.65,-226.68 564.97,-202.66 594.06,-193.13 672.91,-167.31 770.27,-183.89 828.83,-198.69"/>
+<polygon fill="#000000" stroke="#000000" points="827.62,-201.99 838.18,-201.13 829.39,-195.22 827.62,-201.99"/>
+</g>
+<!-- proc~db1ink_alt_2_bcs_multi -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node10" class="node">
+<title>proc~db1ink_alt_2_bcs_multi</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node10"><a xlink:href="../proc/db1ink_alt_2_bcs_multi.html" xlink:title="db1ink_alt_2_bcs_multi">
+<polygon fill="#d9534f" stroke="#d9534f" points="948.6,-167.27 814.83,-167.27 814.83,-143 948.6,-143 948.6,-167.27"/>
+<text xml:space="preserve" text-anchor="middle" x="881.71" y="-151.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_alt_2_bcs_multi</text>
+</a>
+</g>
+</g>
+<!-- interface~db1ink&#45;&gt;proc~db1ink_alt_2_bcs_multi -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge8" class="edge">
+<title>interface~db1ink&#45;&gt;proc~db1ink_alt_2_bcs_multi</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M519.7,-241.68C533.28,-223.56 561.25,-190.52 594.06,-176.13 660.39,-147.04 743.65,-144.19 803.32,-147.17"/>
+<polygon fill="#000000" stroke="#000000" points="802.86,-150.65 813.05,-147.73 803.26,-143.66 802.86,-150.65"/>
+</g>
+<!-- proc~db1ink_alt_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node11" class="node">
+<title>proc~db1ink_alt_bcs</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node11"><a xlink:href="../proc/db1ink_alt_bcs.html" xlink:title="db1ink_alt_bcs">
+<polygon fill="#d9534f" stroke="#d9534f" points="926.47,-285.27 836.95,-285.27 836.95,-261 926.47,-261 926.47,-285.27"/>
+<text xml:space="preserve" text-anchor="middle" x="881.71" y="-269.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_alt_bcs</text>
+</a>
+</g>
+</g>
+<!-- interface~db1ink&#45;&gt;proc~db1ink_alt_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge9" class="edge">
+<title>interface~db1ink&#45;&gt;proc~db1ink_alt_bcs</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M537.22,-255.49C596.99,-258.56 744.08,-266.11 825.05,-270.27"/>
+<polygon fill="#000000" stroke="#000000" points="824.82,-273.77 834.99,-270.79 825.18,-266.78 824.82,-273.77"/>
+</g>
+<!-- proc~db1ink_alt_bcs_multi -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node12" class="node">
+<title>proc~db1ink_alt_bcs_multi</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node12"><a xlink:href="../proc/db1ink_alt_bcs_multi.html" xlink:title="db1ink_alt_bcs_multi">
+<polygon fill="#d9534f" stroke="#d9534f" points="942.6,-336.27 820.83,-336.27 820.83,-312 942.6,-312 942.6,-336.27"/>
+<text xml:space="preserve" text-anchor="middle" x="881.71" y="-320.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_alt_bcs_multi</text>
+</a>
+</g>
+</g>
+<!-- interface~db1ink&#45;&gt;proc~db1ink_alt_bcs_multi -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge10" class="edge">
+<title>interface~db1ink&#45;&gt;proc~db1ink_alt_bcs_multi</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M522.76,-266.54C537.75,-281.29 565.12,-305.15 594.06,-315.13 664.26,-339.35 749.95,-338.41 809.26,-333.4"/>
+<polygon fill="#000000" stroke="#000000" points="809.24,-336.92 818.88,-332.52 808.61,-329.94 809.24,-336.92"/>
+</g>
+<!-- proc~db1ink_default -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node13" class="node">
+<title>proc~db1ink_default</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node13"><a xlink:href="../proc/db1ink_default.html" xlink:title="db1ink_default">
+<polygon fill="#d9534f" stroke="#d9534f" points="926.85,-386.27 836.58,-386.27 836.58,-362 926.85,-362 926.85,-386.27"/>
+<text xml:space="preserve" text-anchor="middle" x="881.71" y="-370.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_default</text>
+</a>
+</g>
+</g>
+<!-- interface~db1ink&#45;&gt;proc~db1ink_default -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge11" class="edge">
+<title>interface~db1ink&#45;&gt;proc~db1ink_default</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M513.81,-266.51C521.27,-295.33 544.22,-366.66 594.06,-395.13 671.81,-439.55 781.4,-411.38 839.99,-390.57"/>
+<polygon fill="#000000" stroke="#000000" points="841.06,-393.9 849.24,-387.17 838.65,-387.33 841.06,-393.9"/>
+</g>
+<!-- proc~db1ink_multi -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node14" class="node">
+<title>proc~db1ink_multi</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node14"><a xlink:href="../proc/db1ink_multi.html" xlink:title="db1ink_multi">
+<polygon fill="#d9534f" stroke="#d9534f" points="719.58,-386.27 639.81,-386.27 639.81,-362 719.58,-362 719.58,-386.27"/>
+<text xml:space="preserve" text-anchor="middle" x="679.69" y="-370.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_multi</text>
+</a>
+</g>
+</g>
+<!-- interface~db1ink&#45;&gt;proc~db1ink_multi -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge12" class="edge">
+<title>interface~db1ink&#45;&gt;proc~db1ink_multi</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M518.53,-266.45C531.54,-286.51 560,-326.19 594.06,-348.13 604.55,-354.89 616.89,-359.98 628.86,-363.77"/>
+<polygon fill="#000000" stroke="#000000" points="627.65,-367.07 638.23,-366.48 629.6,-360.34 627.65,-367.07"/>
+</g>
+<!-- proc~allocation_order -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node6" class="node">
+<title>proc~allocation_order</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node6"><a xlink:href="../proc/allocation_order.html" xlink:title="allocation_order">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="728.95,-66.27 630.43,-66.27 630.43,-42 728.95,-42 728.95,-66.27"/>
+<text xml:space="preserve" text-anchor="middle" x="679.69" y="-50.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">allocation_order</text>
+</a>
+</g>
+</g>
+<!-- proc~allocate_1d_bcs&#45;&gt;proc~allocation_order -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge13" class="edge">
+<title>proc~allocate_1d_bcs&#45;&gt;proc~allocation_order</title>
+<path fill="none" stroke="#000000" d="M558.55,-77.05C577.35,-73.47 599.15,-69.31 618.98,-65.53"/>
+<polygon fill="#000000" stroke="#000000" points="619.42,-69 628.59,-63.69 618.11,-62.13 619.42,-69"/>
+</g>
+<!-- proc~destroy_1d -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node15" class="node">
+<title>proc~destroy_1d</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node15"><a xlink:href="../proc/destroy_1d.html" xlink:title="bspline_1d%destroy_1d">
+<polygon fill="#d9534f" stroke="#d9534f" points="747.7,-108.27 611.68,-108.27 611.68,-84 747.7,-84 747.7,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="679.69" y="-92.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_1d%destroy_1d</text>
+</a>
+</g>
+</g>
+<!-- proc~allocate_1d_bcs&#45;&gt;proc~destroy_1d -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge14" class="edge">
+<title>proc~allocate_1d_bcs&#45;&gt;proc~destroy_1d</title>
+<path fill="none" stroke="#000000" d="M558.55,-88.97C571.47,-89.74 585.81,-90.6 599.95,-91.44"/>
+<polygon fill="#000000" stroke="#000000" points="599.52,-94.92 609.71,-92.02 599.94,-87.93 599.52,-94.92"/>
+</g>
+<!-- proc~set_extrap_flag -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node16" class="node">
+<title>proc~set_extrap_flag</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node16"><a xlink:href="../proc/set_extrap_flag.html" xlink:title="bspline_class%set_extrap_flag">
+<polygon fill="#d9534f" stroke="#d9534f" points="765.33,-24.27 594.06,-24.27 594.06,0 765.33,0 765.33,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="679.69" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_class%set_extrap_flag</text>
+</a>
+</g>
+</g>
+<!-- proc~finish_1d_bcs&#45;&gt;proc~set_extrap_flag -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge15" class="edge">
+<title>proc~finish_1d_bcs&#45;&gt;proc~set_extrap_flag</title>
+<path fill="none" stroke="#000000" d="M551.11,-20.5C560.68,-19.87 571.3,-19.18 582.21,-18.46"/>
+<polygon fill="#000000" stroke="#000000" points="582.4,-21.96 592.15,-17.81 581.94,-14.97 582.4,-21.96"/>
+</g>
+<!-- proc~db1ink_alt&#45;&gt;proc~db1ink_alt_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge16" class="edge">
+<title>proc~db1ink_alt&#45;&gt;proc~db1ink_alt_bcs</title>
+<path fill="none" stroke="#000000" d="M713.28,-290.71C743.54,-287.54 789.23,-282.74 825.24,-278.96"/>
+<polygon fill="#000000" stroke="#000000" points="825.47,-282.45 835.05,-277.93 824.74,-275.49 825.47,-282.45"/>
+</g>
+<!-- proc~db1ink_alt_2&#45;&gt;proc~db1ink_alt_2_bcs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge17" class="edge">
+<title>proc~db1ink_alt_2&#45;&gt;proc~db1ink_alt_2_bcs</title>
+<path fill="none" stroke="#000000" d="M719.26,-214.13C747.59,-214.13 786.67,-214.13 819.28,-214.13"/>
+<polygon fill="#000000" stroke="#000000" points="819,-217.64 829,-214.14 819,-210.64 819,-217.64"/>
+</g>
+<!-- proc~db1ink_bcs_main -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node18" class="node">
+<title>proc~db1ink_bcs_main</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node18"><a xlink:href="../proc/db1ink_bcs_main.html" xlink:title="db1ink_bcs_main">
+<polygon fill="#d9534f" stroke="#d9534f" points="1101.12,-285.27 998.1,-285.27 998.1,-261 1101.12,-261 1101.12,-285.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1049.61" y="-269.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">db1ink_bcs_main</text>
+</a>
+</g>
+</g>
+<!-- proc~db1ink_alt_2_bcs&#45;&gt;proc~db1ink_bcs_main -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge18" class="edge">
+<title>proc~db1ink_alt_2_bcs&#45;&gt;proc~db1ink_bcs_main</title>
+<path fill="none" stroke="#000000" d="M917.9,-226.65C942.56,-235.42 975.76,-247.23 1002.53,-256.75"/>
+<polygon fill="#000000" stroke="#000000" points="1001.17,-259.98 1011.77,-260.03 1003.52,-253.38 1001.17,-259.98"/>
+</g>
+<!-- proc~db1ink_alt_2_bcs_multi&#45;&gt;proc~db1ink_bcs_main -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge19" class="edge">
+<title>proc~db1ink_alt_2_bcs_multi&#45;&gt;proc~db1ink_bcs_main</title>
+<path fill="none" stroke="#000000" d="M914.43,-167.7C929.46,-174.29 947.31,-183.09 962.1,-193.13 987.47,-210.35 1012.78,-234.83 1029.41,-252.17"/>
+<polygon fill="#000000" stroke="#000000" points="1026.83,-254.53 1036.23,-259.4 1031.92,-249.73 1026.83,-254.53"/>
+</g>
+<!-- proc~db1ink_alt_bcs&#45;&gt;proc~db1ink_bcs_main -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge20" class="edge">
+<title>proc~db1ink_alt_bcs&#45;&gt;proc~db1ink_bcs_main</title>
+<path fill="none" stroke="#000000" d="M926.74,-273.13C944.95,-273.13 966.41,-273.13 986.19,-273.13"/>
+<polygon fill="#000000" stroke="#000000" points="986.1,-276.64 996.1,-273.14 986.1,-269.64 986.1,-276.64"/>
+</g>
+<!-- proc~db1ink_alt_bcs_multi&#45;&gt;proc~db1ink_bcs_main -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge21" class="edge">
+<title>proc~db1ink_alt_bcs_multi&#45;&gt;proc~db1ink_bcs_main</title>
+<path fill="none" stroke="#000000" d="M923.72,-311.53C945.84,-304.73 973.35,-296.27 996.92,-289.02"/>
+<polygon fill="#000000" stroke="#000000" points="997.81,-292.41 1006.34,-286.13 995.75,-285.72 997.81,-292.41"/>
+</g>
+<!-- proc~check_inputs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node17" class="node">
+<title>proc~check_inputs</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node17"><a xlink:href="../proc/check_inputs.html" xlink:title="check_inputs">
+<polygon fill="#d9534f" stroke="#d9534f" points="1217.64,-351.27 1137.12,-351.27 1137.12,-327 1217.64,-327 1217.64,-351.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1177.38" y="-335.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">check_inputs</text>
+</a>
+</g>
+</g>
+<!-- proc~db1ink_default&#45;&gt;proc~check_inputs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge22" class="edge">
+<title>proc~db1ink_default&#45;&gt;proc~check_inputs</title>
+<path fill="none" stroke="#000000" d="M927.11,-369.73C971.28,-365.23 1040.96,-357.83 1101.12,-350.13 1109.04,-349.12 1117.42,-347.97 1125.6,-346.81"/>
+<polygon fill="#000000" stroke="#000000" points="1126.07,-350.28 1135.47,-345.38 1125.07,-343.35 1126.07,-350.28"/>
+</g>
+<!-- proc~dbknot -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node19" class="node">
+<title>proc~dbknot</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node19"><a xlink:href="../proc/dbknot.html" xlink:title="dbknot">
+<polygon fill="#d9534f" stroke="#d9534f" points="1076.61,-341.27 1022.61,-341.27 1022.61,-317 1076.61,-317 1076.61,-341.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1049.61" y="-325.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbknot</text>
+</a>
+</g>
+</g>
+<!-- proc~db1ink_default&#45;&gt;proc~dbknot -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge23" class="edge">
+<title>proc~db1ink_default&#45;&gt;proc~dbknot</title>
+<path fill="none" stroke="#000000" d="M927.17,-362.08C953.47,-354.94 986.41,-346.01 1011.34,-339.24"/>
+<polygon fill="#000000" stroke="#000000" points="1011.98,-342.7 1020.72,-336.7 1010.15,-335.94 1011.98,-342.7"/>
+</g>
+<!-- proc~dbtpcf -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node20" class="node">
+<title>proc~dbtpcf</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node20"><a xlink:href="../proc/dbtpcf.html" xlink:title="dbtpcf">
+<polygon fill="#d9534f" stroke="#d9534f" points="1076.61,-421.27 1022.61,-421.27 1022.61,-397 1076.61,-397 1076.61,-421.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1049.61" y="-405.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbtpcf</text>
+</a>
+</g>
+</g>
+<!-- proc~db1ink_default&#45;&gt;proc~dbtpcf -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge24" class="edge">
+<title>proc~db1ink_default&#45;&gt;proc~dbtpcf</title>
+<path fill="none" stroke="#000000" d="M927.17,-383.51C953.35,-389.04 986.11,-395.95 1011,-401.2"/>
+<polygon fill="#000000" stroke="#000000" points="1010.19,-404.61 1020.7,-403.25 1011.64,-397.76 1010.19,-404.61"/>
+</g>
+<!-- proc~db1ink_multi&#45;&gt;proc~db1ink_default -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge25" class="edge">
+<title>proc~db1ink_multi&#45;&gt;proc~db1ink_default</title>
+<path fill="none" stroke="#000000" d="M719.74,-374.13C749.64,-374.13 791.29,-374.13 824.74,-374.13"/>
+<polygon fill="#000000" stroke="#000000" points="824.68,-377.64 834.68,-374.14 824.68,-370.64 824.68,-377.64"/>
+</g>
+<!-- proc~destroy_base -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node21" class="node">
+<title>proc~destroy_base</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node21"><a xlink:href="../proc/destroy_base.html" xlink:title="bspline_class%destroy_base">
+<polygon fill="#d9534f" stroke="#d9534f" points="962.1,-108.27 801.33,-108.27 801.33,-84 962.1,-84 962.1,-108.27"/>
+<text xml:space="preserve" text-anchor="middle" x="881.71" y="-92.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_class%destroy_base</text>
+</a>
+</g>
+</g>
+<!-- proc~destroy_1d&#45;&gt;proc~destroy_base -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge26" class="edge">
+<title>proc~destroy_1d&#45;&gt;proc~destroy_base</title>
+<path fill="none" stroke="#000000" d="M748.13,-96.13C761.56,-96.13 775.86,-96.13 789.92,-96.13"/>
+<polygon fill="#000000" stroke="#000000" points="789.6,-99.64 799.6,-96.14 789.6,-92.64 789.6,-99.64"/>
+</g>
+<!-- proc~db1ink_bcs_main&#45;&gt;proc~check_inputs -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge27" class="edge">
+<title>proc~db1ink_bcs_main&#45;&gt;proc~check_inputs</title>
+<path fill="none" stroke="#000000" d="M1074.56,-285.7C1093.79,-295.8 1121.04,-310.09 1142.5,-321.36"/>
+<polygon fill="#000000" stroke="#000000" points="1140.7,-324.36 1151.18,-325.91 1143.95,-318.16 1140.7,-324.36"/>
+</g>
+<!-- proc~dbint4 -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node22" class="node">
+<title>proc~dbint4</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node22"><a xlink:href="../proc/dbint4.html" xlink:title="dbint4">
+<polygon fill="#d9534f" stroke="#d9534f" points="1204.38,-285.27 1150.38,-285.27 1150.38,-261 1204.38,-261 1204.38,-285.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1177.38" y="-269.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbint4</text>
+</a>
+</g>
+</g>
+<!-- proc~db1ink_bcs_main&#45;&gt;proc~dbint4 -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge28" class="edge">
+<title>proc~db1ink_bcs_main&#45;&gt;proc~dbint4</title>
+<path fill="none" stroke="#000000" d="M1101.4,-273.13C1113.88,-273.13 1127.02,-273.13 1138.75,-273.13"/>
+<polygon fill="#000000" stroke="#000000" points="1138.42,-276.64 1148.42,-273.14 1138.42,-269.64 1138.42,-276.64"/>
+</g>
+<!-- proc~dbintk -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node23" class="node">
+<title>proc~dbintk</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node23"><a xlink:href="../proc/dbintk.html" xlink:title="dbintk">
+<polygon fill="#d9534f" stroke="#d9534f" points="1204.38,-417.27 1150.38,-417.27 1150.38,-393 1204.38,-393 1204.38,-417.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1177.38" y="-401.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbintk</text>
+</a>
+</g>
+</g>
+<!-- proc~dbtpcf&#45;&gt;proc~dbintk -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge29" class="edge">
+<title>proc~dbtpcf&#45;&gt;proc~dbintk</title>
+<path fill="none" stroke="#000000" d="M1076.98,-408.3C1094.84,-407.73 1118.71,-406.97 1138.58,-406.34"/>
+<polygon fill="#000000" stroke="#000000" points="1138.65,-409.84 1148.54,-406.02 1138.43,-402.84 1138.65,-409.84"/>
+</g>
+<!-- proc~dbnslv -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node24" class="node">
+<title>proc~dbnslv</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node24"><a xlink:href="../proc/dbnslv.html" xlink:title="dbnslv">
+<polygon fill="#d9534f" stroke="#d9534f" points="1307.64,-457.27 1253.64,-457.27 1253.64,-433 1307.64,-433 1307.64,-457.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1280.64" y="-441.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbnslv</text>
+</a>
+</g>
+</g>
+<!-- proc~dbtpcf&#45;&gt;proc~dbnslv -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge30" class="edge">
+<title>proc~dbtpcf&#45;&gt;proc~dbnslv</title>
+<path fill="none" stroke="#000000" d="M1077.04,-414.77C1094.13,-418.3 1116.88,-422.8 1137.12,-426.13 1172.62,-431.98 1213.33,-437.27 1242.12,-440.77"/>
+<polygon fill="#000000" stroke="#000000" points="1241.45,-444.22 1251.8,-441.94 1242.29,-437.27 1241.45,-444.22"/>
+</g>
+<!-- proc~dbspvd -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node26" class="node">
+<title>proc~dbspvd</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node26"><a xlink:href="../proc/dbspvd.html" xlink:title="dbspvd">
+<polygon fill="#d9534f" stroke="#d9534f" points="1307.64,-335.27 1253.64,-335.27 1253.64,-311 1307.64,-311 1307.64,-335.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1280.64" y="-319.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbspvd</text>
+</a>
+</g>
+</g>
+<!-- proc~dbint4&#45;&gt;proc~dbspvd -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge31" class="edge">
+<title>proc~dbint4&#45;&gt;proc~dbspvd</title>
+<path fill="none" stroke="#000000" d="M1203.93,-285.75C1216.04,-291.73 1230.72,-298.98 1243.91,-305.49"/>
+<polygon fill="#000000" stroke="#000000" points="1242.22,-308.56 1252.74,-309.85 1245.32,-302.29 1242.22,-308.56"/>
+</g>
+<!-- proc~dgbfa -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node28" class="node">
+<title>proc~dgbfa</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node28"><a xlink:href="../proc/dgbfa.html" xlink:title="dgbfa">
+<polygon fill="#d9534f" stroke="#d9534f" points="1307.64,-293.27 1253.64,-293.27 1253.64,-269 1307.64,-269 1307.64,-293.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1280.64" y="-277.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dgbfa</text>
+</a>
+</g>
+</g>
+<!-- proc~dbint4&#45;&gt;proc~dgbfa -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge32" class="edge">
+<title>proc~dbint4&#45;&gt;proc~dgbfa</title>
+<path fill="none" stroke="#000000" d="M1204.72,-275.22C1216.09,-276.11 1229.6,-277.18 1241.99,-278.16"/>
+<polygon fill="#000000" stroke="#000000" points="1241.68,-281.65 1251.92,-278.95 1242.23,-274.67 1241.68,-281.65"/>
+</g>
+<!-- proc~dgbsl -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node29" class="node">
+<title>proc~dgbsl</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node29"><a xlink:href="../proc/dgbsl.html" xlink:title="dgbsl">
+<polygon fill="#d9534f" stroke="#d9534f" points="1307.64,-251.27 1253.64,-251.27 1253.64,-227 1307.64,-227 1307.64,-251.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1280.64" y="-235.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dgbsl</text>
+</a>
+</g>
+</g>
+<!-- proc~dbint4&#45;&gt;proc~dgbsl -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge33" class="edge">
+<title>proc~dbint4&#45;&gt;proc~dgbsl</title>
+<path fill="none" stroke="#000000" d="M1204.72,-264.29C1216.32,-260.39 1230.16,-255.75 1242.76,-251.52"/>
+<polygon fill="#000000" stroke="#000000" points="1243.63,-254.92 1252,-248.42 1241.4,-248.28 1243.63,-254.92"/>
+</g>
+<!-- proc~dintrv -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node30" class="node">
+<title>proc~dintrv</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node30"><a xlink:href="../proc/dintrv.html" xlink:title="dintrv">
+<polygon fill="#d9534f" stroke="#d9534f" points="1307.64,-209.27 1253.64,-209.27 1253.64,-185 1307.64,-185 1307.64,-209.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1280.64" y="-193.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dintrv</text>
+</a>
+</g>
+</g>
+<!-- proc~dbint4&#45;&gt;proc~dintrv -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge34" class="edge">
+<title>proc~dbint4&#45;&gt;proc~dintrv</title>
+<path fill="none" stroke="#000000" d="M1195.1,-260.59C1211.08,-248.59 1235.39,-230.34 1253.85,-216.49"/>
+<polygon fill="#000000" stroke="#000000" points="1255.79,-219.41 1261.68,-210.61 1251.58,-213.82 1255.79,-219.41"/>
+</g>
+<!-- proc~dbintk&#45;&gt;proc~dbnslv -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge36" class="edge">
+<title>proc~dbintk&#45;&gt;proc~dbnslv</title>
+<path fill="none" stroke="#000000" d="M1204.72,-415.54C1216.32,-420.12 1230.16,-425.59 1242.76,-430.57"/>
+<polygon fill="#000000" stroke="#000000" points="1241.44,-433.81 1252.02,-434.23 1244.01,-427.3 1241.44,-433.81"/>
+</g>
+<!-- proc~dbnfac -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node25" class="node">
+<title>proc~dbnfac</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node25"><a xlink:href="../proc/dbnfac.html" xlink:title="dbnfac">
+<polygon fill="#d9534f" stroke="#d9534f" points="1307.64,-377.27 1253.64,-377.27 1253.64,-353 1307.64,-353 1307.64,-377.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1280.64" y="-361.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbnfac</text>
+</a>
+</g>
+</g>
+<!-- proc~dbintk&#45;&gt;proc~dbnfac -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge35" class="edge">
+<title>proc~dbintk&#45;&gt;proc~dbnfac</title>
+<path fill="none" stroke="#000000" d="M1204.72,-394.73C1216.32,-390.15 1230.16,-384.68 1242.76,-379.7"/>
+<polygon fill="#000000" stroke="#000000" points="1244.01,-382.97 1252.02,-376.04 1241.44,-376.46 1244.01,-382.97"/>
+</g>
+<!-- proc~dbspvn -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node27" class="node">
+<title>proc~dbspvn</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node27"><a xlink:href="../proc/dbspvn.html" xlink:title="dbspvn">
+<polygon fill="#d9534f" stroke="#d9534f" points="1436.77,-376.27 1382.77,-376.27 1382.77,-352 1436.77,-352 1436.77,-376.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1409.77" y="-360.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbspvn</text>
+</a>
+</g>
+</g>
+<!-- proc~dbintk&#45;&gt;proc~dbspvn -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge37" class="edge">
+<title>proc~dbintk&#45;&gt;proc~dbspvn</title>
+<path fill="none" stroke="#000000" d="M1204.71,-401.8C1230.89,-398.36 1272.16,-392.59 1307.64,-386.13 1328.87,-382.27 1352.43,-377.19 1371.47,-372.89"/>
+<polygon fill="#000000" stroke="#000000" points="1372.24,-376.3 1381.2,-370.66 1370.68,-369.48 1372.24,-376.3"/>
+</g>
+<!-- proc~dbspvd&#45;&gt;proc~dbspvn -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge38" class="edge">
+<title>proc~dbspvd&#45;&gt;proc~dbspvn</title>
+<path fill="none" stroke="#000000" d="M1307.98,-331.63C1326.39,-337.57 1351.23,-345.58 1371.65,-352.16"/>
+<polygon fill="#000000" stroke="#000000" points="1370.43,-355.45 1381.03,-355.19 1372.58,-348.79 1370.43,-355.45"/>
+</g>
+<!-- proc~get_temp_x_for_extrap -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node31" class="node">
+<title>proc~get_temp_x_for_extrap</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_node31"><a xlink:href="../proc/get_temp_x_for_extrap.html" xlink:title="get_temp_x_for_extrap">
+<polygon fill="#d94e8f" stroke="#d94e8f" points="1475.91,-209.27 1343.64,-209.27 1343.64,-185 1475.91,-185 1475.91,-209.27"/>
+<text xml:space="preserve" text-anchor="middle" x="1409.77" y="-193.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">get_temp_x_for_extrap</text>
+</a>
+</g>
+</g>
+<!-- proc~dintrv&#45;&gt;proc~get_temp_x_for_extrap -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CallsGraph_edge39" class="edge">
+<title>proc~dintrv&#45;&gt;proc~get_temp_x_for_extrap</title>
+<path fill="none" stroke="#000000" d="M1307.98,-197.13C1315.21,-197.13 1323.44,-197.13 1332,-197.13"/>
+<polygon fill="#000000" stroke="#000000" points="1331.87,-200.64 1341.87,-197.14 1331.87,-193.64 1331.87,-200.64"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocbspline_1d_constructor_bcs_knotsCallsGraph = svgPanZoom('#procbspline_1d_constructor_bcs_knotsCallsGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CallsGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CallsGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~bspline_1d_constructor_bcs_knots~~CalledByGraph Pages: 1 -->
+<svg id="procbspline_1d_constructor_bcs_knotsCalledByGraph" width="304pt" height="32pt"
+ viewBox="0.00 0.00 304.00 32.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CalledByGraph" class="graph" transform="scale(1 1) rotate(0) translate(4 28.27)">
+<title>proc~~bspline_1d_constructor_bcs_knots~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 300.04,-28.27 300.04,4 -4,4"/>
+<!-- proc~bspline_1d_constructor_bcs_knots -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CalledByGraph_node1" class="node">
+<title>proc~bspline_1d_constructor_bcs_knots</title>
+<polygon fill="none" stroke="black" points="296.04,-24.27 104.52,-24.27 104.52,0 296.04,0 296.04,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="200.28" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">bspline_1d_constructor_bcs_knots</text>
+</g>
+<!-- interface~bspline_1d -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CalledByGraph_node2" class="node">
+<title>interface~bspline_1d</title>
+<g id="a_proc~~bspline_1d_constructor_bcs_knots~~CalledByGraph_node2"><a xlink:href="../interface/bspline_1d.html" xlink:title="bspline_1d">
+<polygon fill="#a7506f" stroke="#a7506f" points="68.52,-24.27 0,-24.27 0,0 68.52,0 68.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.26" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">bspline_1d</text>
+</a>
+</g>
+</g>
+<!-- interface~bspline_1d&#45;&gt;proc~bspline_1d_constructor_bcs_knots -->
+<g id="proc~~bspline_1d_constructor_bcs_knots~~CalledByGraph_edge1" class="edge">
+<title>interface~bspline_1d&#45;&gt;proc~bspline_1d_constructor_bcs_knots</title>
+<path fill="none" stroke="#000000" stroke-dasharray="5,2" d="M68.85,-12.13C76.15,-12.13 84.24,-12.13 92.72,-12.13"/>
+<polygon fill="#000000" stroke="#000000" points="92.55,-15.64 102.55,-12.14 92.55,-8.64 92.55,-15.64"/>
+</g>
+</g>
+</svg>
+</div>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">    </span><span class="k">pure function </span><span class="n">bspline_1d_constructor_bcs_knots</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ibcl</span><span class="p">,</span><span class="n">ibcr</span><span class="p">,</span><span class="n">fbcl</span><span class="p">,</span><span class="n">fbcr</span><span class="p">,</span><span class="n">tleft</span><span class="p">,</span><span class="n">tright</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span><span class="w"> </span><span class="k">result</span><span class="p">(</span><span class="n">me</span><span class="p">)</span>
+
+<span class="w">    </span><span class="k">implicit none</span>
+
+<span class="k">    type</span><span class="p">(</span><span class="n">bspline_1d</span><span class="p">)</span><span class="w">                    </span><span class="kd">::</span><span class="w"> </span><span class="n">me</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">    </span><span class="kd">::</span><span class="w"> </span><span class="n">x</span><span class="w">      </span><span class="c">!! `(nx)` array of \(x\) abcissae. Must be strictly increasing.</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">    </span><span class="kd">::</span><span class="w"> </span><span class="n">fcn</span><span class="w">    </span><span class="c">!! `(nx)` array of function values to interpolate</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">              </span><span class="kd">::</span><span class="w"> </span><span class="n">kx</span><span class="w">     </span><span class="c">!! The order of spline pieces in \(x\) (`kx &gt;= 3`)</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ibcl</span><span class="w">   </span><span class="c">!! derivative orders at `x(1)` (see [[db1ink_alt_bcs]])</span>
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">ibcr</span><span class="w">   </span><span class="c">!! derivative orders at `x(nx)` (see [[db1ink_alt_bcs]])</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">    </span><span class="kd">::</span><span class="w"> </span><span class="n">fbcl</span><span class="w">   </span><span class="c">!! derivative values at `x(1)` (same size as `ibcl`)</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">    </span><span class="kd">::</span><span class="w"> </span><span class="n">fbcr</span><span class="w">   </span><span class="c">!! derivative values at `x(nx)` (same size as `ibcr`)</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">    </span><span class="kd">::</span><span class="w"> </span><span class="n">tleft</span><span class="w">  </span><span class="c">!! the first `kx-1` knots (to the left of `x(1)`)</span>
+<span class="w">    </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">)</span><span class="w">    </span><span class="kd">::</span><span class="w"> </span><span class="n">tright</span><span class="w"> </span><span class="c">!! the last `kx-1` knots (to the right of `x(nx)`)</span>
+<span class="w">    </span><span class="kt">logical</span><span class="p">,</span><span class="k">intent</span><span class="p">(</span><span class="n">in</span><span class="p">),</span><span class="k">optional</span><span class="w">         </span><span class="kd">::</span><span class="w"> </span><span class="n">extrap</span><span class="w"> </span><span class="c">!! if true, then extrapolation is allowed</span>
+<span class="w">                                                  </span><span class="c">!! (default is false)</span>
+
+<span class="w">    </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">iflag</span><span class="w">  </span><span class="c">!! status flag (also saved in `me`)</span>
+
+<span class="w">    </span><span class="k">call </span><span class="n">initialize_1d_bcs_knots</span><span class="p">(</span><span class="n">me</span><span class="p">,</span><span class="n">x</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ibcl</span><span class="p">,</span><span class="n">ibcr</span><span class="p">,</span><span class="n">fbcl</span><span class="p">,</span><span class="n">fbcr</span><span class="p">,</span><span class="n">tleft</span><span class="p">,</span><span class="n">tright</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+
+<span class="w">    </span><span class="k">end function </span><span class="n">bspline_1d_constructor_bcs_knots</span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              bspline-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

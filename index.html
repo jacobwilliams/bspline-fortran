@@ -1,0 +1,445 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="BSPLINE-FORTRAN -- Multidimensional B-Spline Interpolation of Data on a Regular Grid">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="./favicon.png">
+
+    <title> bspline-fortran </title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="./css/fontawesome.min.css" rel="stylesheet">
+    <link href="./css/brands.min.css" rel="stylesheet">
+    <link href="./css/regular.min.css" rel="stylesheet">
+    <link href="./css/solid.min.css" rel="stylesheet">
+    <link href="./css/v4-font-face.min.css" rel="stylesheet">
+    <link href="./css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="./css/local.css" rel="stylesheet">
+    <link href="./css/pygments.css" rel="stylesheet">
+    <script src="./js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="./index.html">bspline-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="./lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="./search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <!-- Main component for a primary marketing message or call to action -->
+    <div class="p-5 mb-4 bg-light border rounded-3" id="jumbotron">
+      <p>BSPLINE-FORTRAN -- Multidimensional B-Spline Interpolation of Data on a Regular Grid</p>
+        <p> Find us on&hellip;</p>
+      <p>
+        <a class="btn btn-lg btn-primary" href="https://github.com/jacobwilliams/bspline-fortran" role="button">GitHub</a>
+        
+        
+        
+        
+      </p>
+    </div>
+
+      <div class="row" id='text'>
+        <div class=col-md-8>
+          <h1>bspline-fortran</h1>
+          <h1><img alt="bspline-fortran" src="media/bspline-fortran.png"></h1>
+<p>Multidimensional B-Spline Interpolation of Data on a Regular Grid.</p>
+<h2>Status</h2>
+<p><a href="https://github.com/topics/fortran"><img alt="Language" src="https://img.shields.io/badge/-Fortran-734f96?logo=fortran&amp;logoColor=white"></a>
+<a href="https://github.com/jacobwilliams/bspline-fortran/releases/latest"><img alt="GitHub release" src="https://img.shields.io/github/release/jacobwilliams/bspline-fortran.svg"></a>
+<a href="https://github.com/jacobwilliams/bspline-fortran/actions"><img alt="Build Status" src="https://github.com/jacobwilliams/bspline-fortran/actions/workflows/CI.yml/badge.svg"></a>
+<a href="https://codecov.io/gh/jacobwilliams/bspline-fortran"><img alt="codecov" src="https://codecov.io/gh/jacobwilliams/bspline-fortran/branch/master/graph/badge.svg"></a>
+<a href="https://github.com/jacobwilliams/bspline-fortran/commits/master"><img alt="last-commit" src="https://img.shields.io/github/last-commit/jacobwilliams/bspline-fortran"></a>
+<a href="https://zenodo.org/badge/latestdoi/31299552"><img alt="DOI" src="https://zenodo.org/badge/31299552.svg"></a></p>
+<h2>Brief description</h2>
+<p>The library provides subroutines for 1D-6D interpolation and extrapolation using B-splines. The code is written in modern Fortran (i.e., Fortran 2003+). There are two ways to use the module, via a basic subroutine interface and an object-oriented interface. Both are thread safe.</p>
+<h2>Subroutine interface</h2>
+<p>The core routines for the subroutine interface are:</p>
+<div class="codehilite"><pre><span></span><code><span class="c">!f(x)</span>
+<span class="k">subroutine </span><span class="n">db1ink</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">iknot</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">subroutine </span><span class="n">db1val</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">inbvx</span><span class="p">,</span><span class="n">w0</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+
+<span class="c">!f(x,y)</span>
+<span class="k">subroutine </span><span class="n">db2ink</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">iknot</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">subroutine </span><span class="n">db2val</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">idy</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">inbvx</span><span class="p">,</span><span class="n">inbvy</span><span class="p">,</span><span class="n">iloy</span><span class="p">,</span><span class="n">w1</span><span class="p">,</span><span class="n">w0</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+
+<span class="c">!f(x,y,z)</span>
+<span class="k">subroutine </span><span class="n">db3ink</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">nz</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">iknot</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">subroutine </span><span class="n">db3val</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">zval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">idy</span><span class="p">,</span><span class="n">idz</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">nz</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">inbvx</span><span class="p">,</span><span class="n">inbvy</span><span class="p">,</span><span class="n">inbvz</span><span class="p">,</span><span class="n">iloy</span><span class="p">,</span><span class="n">iloz</span><span class="p">,</span><span class="n">w2</span><span class="p">,</span><span class="n">w1</span><span class="p">,</span><span class="n">w0</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+
+<span class="c">!f(x,y,z,q)</span>
+<span class="k">subroutine </span><span class="n">db4ink</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">nz</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">nq</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">kq</span><span class="p">,</span><span class="n">iknot</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">tq</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">subroutine </span><span class="n">db4val</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">zval</span><span class="p">,</span><span class="n">qval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">idy</span><span class="p">,</span><span class="n">idz</span><span class="p">,</span><span class="n">idq</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">tq</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">nz</span><span class="p">,</span><span class="n">nq</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">kq</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">inbvx</span><span class="p">,</span><span class="n">inbvy</span><span class="p">,</span><span class="n">inbvz</span><span class="p">,</span><span class="n">inbvq</span><span class="p">,</span><span class="n">iloy</span><span class="p">,</span><span class="n">iloz</span><span class="p">,</span><span class="n">iloq</span><span class="p">,</span><span class="n">w3</span><span class="p">,</span><span class="n">w2</span><span class="p">,</span><span class="n">w1</span><span class="p">,</span><span class="n">w0</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+
+<span class="c">!f(x,y,z,q,r)</span>
+<span class="k">subroutine </span><span class="n">db5ink</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">nz</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">nq</span><span class="p">,</span><span class="n">r</span><span class="p">,</span><span class="n">nr</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">kq</span><span class="p">,</span><span class="n">kr</span><span class="p">,</span><span class="n">iknot</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">tq</span><span class="p">,</span><span class="n">tr</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">subroutine </span><span class="n">db5val</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">zval</span><span class="p">,</span><span class="n">qval</span><span class="p">,</span><span class="n">rval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">idy</span><span class="p">,</span><span class="n">idz</span><span class="p">,</span><span class="n">idq</span><span class="p">,</span><span class="n">idr</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">tq</span><span class="p">,</span><span class="n">tr</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">nz</span><span class="p">,</span><span class="n">nq</span><span class="p">,</span><span class="n">nr</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">kq</span><span class="p">,</span><span class="n">kr</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">inbvx</span><span class="p">,</span><span class="n">inbvy</span><span class="p">,</span><span class="n">inbvz</span><span class="p">,</span><span class="n">inbvq</span><span class="p">,</span><span class="n">inbvr</span><span class="p">,</span><span class="n">iloy</span><span class="p">,</span><span class="n">iloz</span><span class="p">,</span><span class="n">iloq</span><span class="p">,</span><span class="n">ilor</span><span class="p">,</span><span class="n">w4</span><span class="p">,</span><span class="n">w3</span><span class="p">,</span><span class="n">w2</span><span class="p">,</span><span class="n">w1</span><span class="p">,</span><span class="n">w0</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+
+<span class="c">!f(x,y,z,q,r,s)</span>
+<span class="k">subroutine </span><span class="n">db6ink</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">nz</span><span class="p">,</span><span class="n">q</span><span class="p">,</span><span class="n">nq</span><span class="p">,</span><span class="n">r</span><span class="p">,</span><span class="n">nr</span><span class="p">,</span><span class="n">s</span><span class="p">,</span><span class="n">ns</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">kq</span><span class="p">,</span><span class="n">kr</span><span class="p">,</span><span class="n">ks</span><span class="p">,</span><span class="n">iknot</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">tq</span><span class="p">,</span><span class="n">tr</span><span class="p">,</span><span class="n">ts</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">subroutine </span><span class="n">db6val</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">zval</span><span class="p">,</span><span class="n">qval</span><span class="p">,</span><span class="n">rval</span><span class="p">,</span><span class="n">sval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">idy</span><span class="p">,</span><span class="n">idz</span><span class="p">,</span><span class="n">idq</span><span class="p">,</span><span class="n">idr</span><span class="p">,</span><span class="n">ids</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">tq</span><span class="p">,</span><span class="n">tr</span><span class="p">,</span><span class="n">ts</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">nz</span><span class="p">,</span><span class="n">nq</span><span class="p">,</span><span class="n">nr</span><span class="p">,</span><span class="n">ns</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">kq</span><span class="p">,</span><span class="n">kr</span><span class="p">,</span><span class="n">ks</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">inbvx</span><span class="p">,</span><span class="n">inbvy</span><span class="p">,</span><span class="n">inbvz</span><span class="p">,</span><span class="n">inbvq</span><span class="p">,</span><span class="n">inbvr</span><span class="p">,</span><span class="n">inbvs</span><span class="p">,</span><span class="n">iloy</span><span class="p">,</span><span class="n">iloz</span><span class="p">,</span><span class="n">iloq</span><span class="p">,</span><span class="n">ilor</span><span class="p">,</span><span class="n">ilos</span><span class="p">,</span><span class="n">w5</span><span class="p">,</span><span class="n">w4</span><span class="p">,</span><span class="n">w3</span><span class="p">,</span><span class="n">w2</span><span class="p">,</span><span class="n">w1</span><span class="p">,</span><span class="n">w0</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The <code>ink</code> routines compute the interpolant coefficients, and the <code>val</code> routines evalute the interpolant at the specified value of each coordinate. The 2D and 3D routines are extensively refactored versions of the original routines from the <a href="http://www.nist.gov/itl/math/mcsd-software.cfm">NIST Core Math Library</a>.  The others are new, and are simply extensions of the same algorithm into the other dimensions.</p>
+<h2>Object-oriented interface</h2>
+<p>In addition to the main subroutines, an object-oriented interface is also provided. For example, for the 3D case:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">bspline_3d</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+<span class="k">call </span><span class="n">s</span><span class="p">%</span><span class="n">initialize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+<span class="k">call </span><span class="n">s</span><span class="p">%</span><span class="n">evaluate</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">zval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">idy</span><span class="p">,</span><span class="n">idz</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">call </span><span class="n">s</span><span class="p">%</span><span class="n">destroy</span><span class="p">()</span>
+</code></pre></div>
+
+<p>Which uses the default "not-a-knot" end conditions. You can also specify the knot vectors (in this case, <code>tx</code>, <code>ty</code>, and <code>tz</code>) manually during class initialization:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">call </span><span class="n">s</span><span class="p">%</span><span class="n">initialize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">tz</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The various bspline classes can also be initialized using constructors, which have similar interfaces as the <code>initialize</code> methods. For example:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">bspline_3d</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bspline_3d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">z</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">kz</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">extrap</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Spline order</h2>
+<p>The various <code>k</code> inputs (i.e., <code>kx</code>, <code>ky</code>, etc.) specify the spline order for each dimension. The order is the polynomial degree + 1. For example:</p>
+<ul>
+<li><code>k=2</code> : Linear</li>
+<li><code>k=3</code> : Quadratic</li>
+<li><code>k=4</code> : Cubic</li>
+<li>etc.</li>
+</ul>
+<h2>Extrapolation</h2>
+<p>The library optionally supports extrapolation for points outside the range of the coefficients. This is disabled by default (in which case an error code is returned for points outside the bounds). To enable extrapolation, use the optional <code>extrap</code> input to the various <code>db*val</code> subroutines or the <code>initialize</code> methods from the object-oriented interface.</p>
+<h2>Integration</h2>
+<p>The library also contains routines for computing definite integrals of bsplines. There are two methods (currently only for 1D):</p>
+<ul>
+<li>Basic version: <code>db1sqad</code> (<code>integral</code> in the object-oriented interface) -- Computes the integral on <code>(x1,x2)</code> of a b-spline by applying a 2, 6, or 10 point Gauss formula on subintervals of <code>(x1,x2)</code>. This is only valid for orders &lt;= 20.</li>
+<li>More general version: <code>db1fqad</code> (<code>fintegral</code> in the object-oriented interface) -- Computes the integral on <code>(x1,x2)</code> of a product of a user-defined function <code>fun(x)</code> and the ith derivative of a b-spline with an adaptive 8-point Legendre-Gauss algorithm.</li>
+</ul>
+<p>Note that extrapolation is not currently supported for these.</p>
+<h2>Roots and extrema</h2>
+<p>There are also routines for finding roots and extrema of 1D b-splines (orders &gt;= 2):</p>
+<ul>
+<li><code>db1root</code> (<code>roots</code> in the object-oriented interface) -- Finds all the roots of <code>s(x) = a</code> on the spline domain. Knot intervals are screened with the convex hull property of the b-spline coefficients, and the roots in each polynomial piece are isolated by Bernstein subdivision (closed form for linear and quadratic pieces). Roots of even multiplicity (where the spline touches <code>a</code>) are also found.</li>
+<li><code>db1min</code> and <code>db1max</code> (<code>minimum</code> and <code>maximum</code> in the object-oriented interface) -- Find the global minimum or maximum on an interval, from the roots of the derivative (computed in closed form for cubic splines), the interior knots, and the end points.</li>
+<li><code>inverse</code> (object-oriented interface only) -- Finds the unique <code>x</code> with <code>s(x) = y</code>, for example for a monotonic spline.</li>
+</ul>
+<h2>Knots, coefficients, and control points</h2>
+<p>The subroutine interface returns the knots and b-spline coefficients from the <code>db*ink</code> routines. In the object-oriented interface, they can be retrieved with the <code>get_knots</code> and <code>get_coefficients</code> methods, and a class can be initialized directly from them (without interpolating any data) with <code>initialize_from_coefficients</code>. This can be used to save a spline and load it later. For example, in 2D:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">bspline_2d</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s1</span><span class="p">,</span><span class="w"> </span><span class="n">s2</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">ty</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(:,:),</span><span class="k">allocatable</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bcoef</span>
+<span class="k">call </span><span class="n">s1</span><span class="p">%</span><span class="n">initialize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">call </span><span class="n">s1</span><span class="p">%</span><span class="n">get_knots</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">call </span><span class="n">s1</span><span class="p">%</span><span class="n">get_coefficients</span><span class="p">(</span><span class="n">bcoef</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="c">! ... save tx, ty, bcoef, kx, ky, and then later:</span>
+<span class="k">call </span><span class="n">s2</span><span class="p">%</span><span class="n">initialize_from_coefficients</span><span class="p">(</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The coefficients are the values of the control points of the spline. Their locations are the Greville abscissae (the average of the <code>k-1</code> interior knots of each basis function), which are computed by the <code>greville_abscissae</code> subroutine. For a 1D spline, the <code>control_points</code> method returns both. The spline lies within the convex hull of its control points. In more than one dimension, the control net is the tensor product of the Greville abscissae in each direction, with the coefficient array.</p>
+<h2>Multiple outputs</h2>
+<p>Several functions of the same inputs (on the same grid) can be interpolated with a single spline. The last dimension of <code>fcn</code> (and <code>bcoef</code>) is the output index. The interval search and the basis functions are then only computed once for all of the outputs when evaluating, which is faster than using a separate spline for each output (about 3x for 10 outputs in 1D and 3D). For example, in 2D with <code>nf</code> outputs:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">bspline_2d</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">nf</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">fcn</span><span class="w">  </span><span class="c">! fcn(:,:,j) is output j</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="n">nf</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+<span class="k">call </span><span class="n">s</span><span class="p">%</span><span class="n">initialize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">y</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">call </span><span class="n">s</span><span class="p">%</span><span class="n">evaluate</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">idy</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span><span class="w">  </span><span class="c">! f(j) is output j</span>
+</code></pre></div>
+
+<p>The subroutine interface has the same overloads: <code>db*ink</code> with an extra dimension of <code>fcn</code> and <code>bcoef</code>, and <code>db*val</code> with an extra dimension of <code>bcoef</code> and an array <code>f</code>. Note that the multiple-output <code>db*val</code> routines take fewer work arguments than the single-output versions: there is no <code>w0</code> work array, and of the <code>inbv*</code> arguments only <code>inbvx</code> remains (<code>inbvy</code>, <code>inbvz</code>, ... are dropped; <code>iloy</code>, <code>iloz</code>, ... and <code>w1</code>, <code>w2</code>, ... are the same). For example, in 2D:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">nf</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bcoef</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="n">nf</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">f</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="n">ky</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">w1</span>
+<span class="k">call </span><span class="n">db2val</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">yval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">idy</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">ty</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">ny</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ky</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">inbvx</span><span class="p">,</span><span class="n">iloy</span><span class="p">,</span><span class="n">w1</span><span class="p">)</span>
+</code></pre></div>
+
+<p>The <code>number_of_outputs</code> method returns <code>nf</code>. The methods that require a single output (e.g., <code>integral</code> and <code>roots</code> in 1D) return an error for a spline with more than one output.</p>
+<h2>Derivative end conditions (1D)</h2>
+<p>By default, the splines use "not-a-knot" end conditions. In 1D, derivatives can be specified at the ends instead: <code>ibcl</code> and <code>ibcr</code> are the orders of the derivatives at <code>x(1)</code> and <code>x(nx)</code>, and <code>fbcl</code> and <code>fbcr</code> are their values. For example, a quintic spline (<code>kx=6</code>) with the 1st and 2nd derivatives specified at both ends:</p>
+<div class="codehilite"><pre><span></span><code><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">),</span><span class="k">parameter</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nx</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">4</span><span class="w">         </span><span class="c">! number of coefficients: nx + size(ibcl) + size(ibcr)</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">bcoef</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="n">n</span><span class="o">+</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">tx</span>
+<span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">),</span><span class="k">dimension</span><span class="p">(</span><span class="mi">3</span><span class="o">*</span><span class="mi">6</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">w0</span>
+<span class="k">call </span><span class="n">db1ink</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">nx</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="mi">6_ip</span><span class="p">,[</span><span class="mi">1_ip</span><span class="p">,</span><span class="mi">2_ip</span><span class="p">],[</span><span class="mi">1_ip</span><span class="p">,</span><span class="mi">2_ip</span><span class="p">],[</span><span class="n">df1</span><span class="p">,</span><span class="n">d2f1</span><span class="p">],[</span><span class="n">dfn</span><span class="p">,</span><span class="n">d2fn</span><span class="p">],</span><span class="mi">1_ip</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="k">call </span><span class="n">db1val</span><span class="p">(</span><span class="n">xval</span><span class="p">,</span><span class="n">idx</span><span class="p">,</span><span class="n">tx</span><span class="p">,</span><span class="n">n</span><span class="p">,</span><span class="mi">6_ip</span><span class="p">,</span><span class="n">bcoef</span><span class="p">,</span><span class="n">f</span><span class="p">,</span><span class="n">iflag</span><span class="p">,</span><span class="n">inbvx</span><span class="p">,</span><span class="n">w0</span><span class="p">)</span><span class="w">  </span><span class="c">! note: n, not nx</span>
+</code></pre></div>
+
+<p>The integer arguments are <code>integer(ip)</code>, so literals need the <code>_ip</code> kind for the generic interface to resolve. The rules are:</p>
+<ul>
+<li>The orders at each end are distinct and in the range <code>1</code> to <code>kx-1</code>, and there are at most <code>(kx-1)/2</code> of them at each end. A spline of even order <code>kx</code> with a knot at each interior data point takes <code>kx/2-1</code> conditions at each end (one for a cubic spline, two for a quintic). The number can be different at the two ends, including none (use the zero-size arrays <code>[integer(ip)::]</code> and <code>[real(wp)::]</code>). For example, a "natural" quintic spline has <code>ibcl = ibcr = [3_ip,4_ip]</code>, with zero values.</li>
+<li>The spline has <code>n = nx + size(ibcl) + size(ibcr)</code> coefficients and <code>n + kx</code> knots. Use <code>n</code> in place of <code>nx</code> when evaluating it. <code>kx &gt;= 3</code>, <code>nx &gt;= 2</code>, and <code>n &gt;= kx</code> are required.</li>
+<li>The knot option is <code>1</code> (<code>kx</code>-fold knots at the end points) or <code>2</code> (knots placed symmetrically about the end points). Alternatively, the first and last <code>kx-1</code> knots can be given in the <code>tleft</code> and <code>tright</code> arrays (in place of the knot option).</li>
+<li>The error codes include 2003 and 2004 (an order is out of range or repeated), 2007 (the system is singular, e.g., the derivative of order <code>kx-1</code>, which is constant in a single polynomial piece, given at both ends), 2009 (<code>fbcl</code> or <code>fbcr</code> does not match <code>ibcl</code> or <code>ibcr</code>), and 2010 (more than <code>(kx-1)/2</code> conditions at one end).</li>
+</ul>
+<p>There are also versions with scalar <code>ibcl</code>, <code>ibcr</code>, <code>fbcl</code>, <code>fbcr</code> (one condition at each end), which take <code>tx</code> of size <code>nx+kx+2</code> and <code>bcoef</code> of size <code>nx+2</code>.</p>
+<p>In the object-oriented interface, <code>bspline_1d</code> has the same <code>initialize</code> methods and constructors:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">type</span><span class="p">(</span><span class="n">bspline_1d</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">s</span>
+<span class="k">call </span><span class="n">s</span><span class="p">%</span><span class="n">initialize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="mi">6_ip</span><span class="p">,[</span><span class="mi">1_ip</span><span class="p">,</span><span class="mi">2_ip</span><span class="p">],[</span><span class="mi">1_ip</span><span class="p">,</span><span class="mi">2_ip</span><span class="p">],[</span><span class="n">df1</span><span class="p">,</span><span class="n">d2f1</span><span class="p">],[</span><span class="n">dfn</span><span class="p">,</span><span class="n">d2fn</span><span class="p">],</span><span class="mi">1_ip</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span>
+<span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bspline_1d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="mi">6_ip</span><span class="p">,[</span><span class="mi">3_ip</span><span class="p">,</span><span class="mi">4_ip</span><span class="p">],[</span><span class="mi">3_ip</span><span class="p">,</span><span class="mi">4_ip</span><span class="p">],[</span><span class="mf">0.0_wp</span><span class="p">,</span><span class="mf">0.0_wp</span><span class="p">],[</span><span class="mf">0.0_wp</span><span class="p">,</span><span class="mf">0.0_wp</span><span class="p">],</span><span class="mi">1_ip</span><span class="p">)</span><span class="w">  </span><span class="c">! natural quintic</span>
+<span class="k">call </span><span class="n">s</span><span class="p">%</span><span class="n">initialize</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">fcn</span><span class="p">,</span><span class="n">kx</span><span class="p">,</span><span class="n">ibcl</span><span class="p">,</span><span class="n">ibcr</span><span class="p">,</span><span class="n">fbcl</span><span class="p">,</span><span class="n">fbcr</span><span class="p">,</span><span class="n">tleft</span><span class="p">,</span><span class="n">tright</span><span class="p">,</span><span class="n">iflag</span><span class="p">)</span><span class="w">  </span><span class="c">! with the end knots</span>
+</code></pre></div>
+
+<p>For multiple outputs, <code>fcn</code> is <code>(nx,nf)</code>, <code>bcoef</code> is <code>(n,nf)</code>, and <code>fbcl</code> and <code>fbcr</code> are <code>(size(ibcl),nf)</code> and <code>(size(ibcr),nf)</code>: the orders are the same for all the outputs, but each output has its own derivative values.</p>
+<h2>Least squares fitting</h2>
+<p>The BSpline-Fortran library also exports the <code>defc</code> subroutine, which can be used to fit B-spline polynomials to 1D data using a weighted least squares method. The <code>dfc</code> subroutine also allows for equality and inequality constraints to be imposed on the fitted curve. These procedures are not yet available in the object oriented interface.</p>
+<h2>Examples</h2>
+<p>See the <a href="https://github.com/jacobwilliams/bspline-fortran/tree/master/test">examples</a> for more details. Note that, to compile and run some of the test programs, the <a href="https://github.com/jacobwilliams/pyplot-fortran">pyplot-fortran</a> library  (which is used to generate plots) is required. This will automatically be downloaded by <code>FPM</code>.</p>
+<h2>Compiling</h2>
+<p>The library can be compiled with recent versions the Intel Fortran Compiler and GFortran (and presumably any other Fortran compiler that supports modern standards).</p>
+<h3>FPM</h3>
+<p>A <code>fpm.toml</code> file is provided for compiling bspline-fortran with the <a href="https://github.com/fortran-lang/fpm">Fortran Package Manager</a>. For example, to build:</p>
+<div class="codehilite"><pre><span></span><code>fpm build --profile release
+</code></pre></div>
+
+<p>By default, the library is built with double precision (<code>real64</code>) real values and single precision (<code>int32</code>) integer values. Explicitly specifying the real or integer kinds can be done using the following processor flags:</p>
+<table>
+<thead>
+<tr>
+<th>Preprocessor flag</th>
+<th>Kind</th>
+<th>Number of bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>REAL32</code></td>
+<td><code>real(kind=real32)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>REAL64</code></td>
+<td><code>real(kind=real64)</code></td>
+<td>8</td>
+</tr>
+<tr>
+<td><code>REAL128</code></td>
+<td><code>real(kind=real128)</code></td>
+<td>16</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Preprocessor flag</th>
+<th>Kind</th>
+<th>Number of bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INT32</code></td>
+<td><code>integer(kind=int32)</code></td>
+<td>4</td>
+</tr>
+<tr>
+<td><code>INT64</code></td>
+<td><code>integer(kind=int64)</code></td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<p>For example, to build a single precision version of the library, use:</p>
+<div class="codehilite"><pre><span></span><code>fpm build --profile release --flag "-DREAL32"
+</code></pre></div>
+
+<p>To run the unit tests:</p>
+<div class="codehilite"><pre><span></span><code>fpm test --profile release
+</code></pre></div>
+
+<p>To use <code>bspline-fortran</code> within your fpm project, add the following to your <code>fpm.toml</code> file:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[dependencies]</span>
+<span class="n">bspline-fortran</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="p">=</span><span class="s2">"https://github.com/jacobwilliams/bspline-fortran.git"</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div>
+
+<p>or, to use a specific version:</p>
+<div class="codehilite"><pre><span></span><code><span class="k">[dependencies]</span>
+<span class="n">bspline-fortran</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">git</span><span class="p">=</span><span class="s2">"https://github.com/jacobwilliams/bspline-fortran.git"</span><span class="p">,</span><span class="w"> </span><span class="n">tag</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"7.3.0"</span><span class="w">  </span><span class="p">}</span>
+</code></pre></div>
+
+<h3>CMake</h3>
+<p>A basic CMake configuration file is also included. To build the library:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span>cmake<span class="w"> </span>-S.<span class="w"> </span>-Bbuild
+<span class="w"> </span>cmake<span class="w"> </span>--build<span class="w"> </span>build
+</code></pre></div>
+
+<p>By default, both the static and shared libraries are built. To build only one of them, turn the other one off. For example, to build only the shared library, replace the first CMake command with:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span>cmake<span class="w"> </span>-S.<span class="w"> </span>-Bbuild<span class="w"> </span>-DBSPLINE_BUILD_STATIC_LIBS<span class="o">=</span>OFF
+</code></pre></div>
+
+<p>Or, to build only the static library:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span>cmake<span class="w"> </span>-S.<span class="w"> </span>-Bbuild<span class="w"> </span>-DBSPLINE_BUILD_SHARED_LIBS<span class="o">=</span>OFF
+</code></pre></div>
+
+<p>For a debug build:</p>
+<div class="codehilite"><pre><span></span><code><span class="w"> </span>cmake<span class="w"> </span>-S.<span class="w"> </span>-Bbuild<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>DEBUG
+</code></pre></div>
+
+<p>To use the library in another CMake project, add it as a subdirectory and link to the <code>bspline-fortran-static</code> (or <code>bspline-fortran</code>, for the shared library) target:</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">set</span><span class="p">(</span><span class="s">BSPLINE_BUILD_TESTING</span><span class="w"> </span><span class="s">OFF</span><span class="w"> </span><span class="s">CACHE</span><span class="w"> </span><span class="s">BOOL</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+<span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">bspline-fortran</span><span class="p">)</span>
+<span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">my_program</span><span class="w"> </span><span class="s">bspline-fortran-static</span><span class="p">)</span>
+</code></pre></div>
+
+<h2>Dependencies</h2>
+<p>The library requires some <a href="https://netlib.org/blas/">BLAS</a> routines, which are included. However, the user may also choose to link to an external BLAS library. This can be done by using the <code>HAS_BLAS</code> compiler directive. For example:</p>
+<div class="codehilite"><pre><span></span><code>fpm build --compiler gfortran --flag "-DHAS_BLAS -lblas"
+</code></pre></div>
+
+<p>However, note that an external BLAS can only be used if the library is compiled with double precision (<code>real64</code>) reals. The included version of <code>drotmg</code> is always used, since the reference BLAS version has a bug that affects <code>dfc</code>.</p>
+<h2>Documentation</h2>
+<p>The latest API documentation can be found <a href="https://jacobwilliams.github.io/bspline-fortran/">here</a>. This was generated from the source code using <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a> (i.e. by running <code>ford ford.md</code>).</p>
+<h2>License</h2>
+<p>The bspline-fortran source code and related files and documentation are distributed under a permissive free software <a href="https://github.com/jacobwilliams/bspline-fortran/blob/master/LICENSE">license</a> (BSD-style).</p>
+<h3>Keywords</h3>
+<ul>
+<li>Bspline, spline, interpolation, data fitting, multivariate interpolation, multidimensional interpolation, integration</li>
+</ul>
+<h2>See also</h2>
+<ul>
+<li>This library includes the public domain DBSPLIN and DTENSBS code from the <a href="http://www.nist.gov/itl/math/mcsd-software.cfm">NIST Core Math Library</a> (CMLIB).</li>
+<li><a href="https://github.com/jacobwilliams/splpak">SPLPAK</a> Multidimensional least-squares cubic spline fitting</li>
+<li><a href="https://github.com/jacobwilliams/finterp">FINTERP</a> Multidimensional Linear Interpolation with Modern Fortran</li>
+<li><a href="https://github.com/jacobwilliams/PCHIP">PCHIP</a> Piecewise Cubic Hermite Interpolation.</li>
+<li><a href="https://github.com/jacobwilliams/regridpack">Regridpack</a> Linear or cubic interpolation for 1D-4D grids.</li>
+</ul>
+        </div>
+          <div class="col-md-4">
+            <div class="card card-body bg-light">
+              <h2 class="card-title">Developer Info</h2>
+              <h4 class="card-text">Jacob Williams</h4>
+              <p class="card-text"></p>
+                <div class="text-center"><div class="btn-group" role="group">
+                    
+                    <a class="btn btn-lg btn-primary" href="https://github.com/jacobwilliams"><i class="fa fa-github fa-lg"></i></a>
+                    
+                    
+                    
+                    
+                    
+                    
+                </div></div>
+            </div>
+          </div>
+      </div>
+        <div class="row">
+          <hr>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Source Files</h3>
+              <ul><li><a href='sourcefile/bspline_blas_module.f90.html'>bspline_blas_module.F90</a></li><li><a href='sourcefile/bspline_defc_module.f90.html'>bspline_defc_module.F90</a></li><li><a href='sourcefile/bspline_kinds_module.f90.html'>bspline_kinds_module.F90</a></li><li><a href='sourcefile/bspline_module.f90.html'>bspline_module.f90</a></li><li><a href='sourcefile/bspline_oo_module.f90.html'>bspline_oo_module.f90</a></li><li><a href='sourcefile/bspline_sub_module.f90.html'>bspline_sub_module.f90</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/files.html"><em>All source files&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Modules</h3>
+              <ul><li><a href='module/bspline_blas_module.html'>bspline_blas_module</a></li><li><a href='module/bspline_defc_module.html'>bspline_defc_module</a></li><li><a href='module/bspline_kinds_module.html'>bspline_kinds_module</a></li><li><a href='module/bspline_module.html'>bspline_module</a></li><li><a href='module/bspline_oo_module.html'>bspline_oo_module</a></li><li><a href='module/bspline_sub_module.html'>bspline_sub_module</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/modules.html"><em>All modules&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Procedures</h3>
+              <ul><li><a href='proc/allocate_1d_bcs.html'>allocate_1d_bcs</a></li><li><a href='proc/allocation_order.html'>allocation_order</a></li><li><a href='interface/bspline_1d.html'>bspline_1d</a></li><li><a href='proc/bspline_1d_constructor_auto_knots.html'>bspline_1d_constructor_auto_knots</a></li><li><a href='proc/bspline_1d_constructor_bcs.html'>bspline_1d_constructor_bcs</a></li><li><a href='proc/bspline_1d_constructor_bcs_knots.html'>bspline_1d_constructor_bcs_knots</a></li><li><a href='proc/bspline_1d_constructor_empty.html'>bspline_1d_constructor_empty</a></li><li><a href='proc/bspline_1d_constructor_specify_knots.html'>bspline_1d_constructor_specify_knots</a></li><li><a href='interface/bspline_2d.html'>bspline_2d</a></li><li><a href='proc/bspline_2d_constructor_auto_knots.html'>bspline_2d_constructor_auto_knots</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/procedures.html"><em>All procedures&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-xs-6 col-sm-3">
+            <div>
+              <h3>Derived Types</h3>
+              <ul><li><a href='type/bspline_1d.html'>bspline_1d</a></li><li><a href='type/bspline_2d.html'>bspline_2d</a></li><li><a href='type/bspline_3d.html'>bspline_3d</a></li><li><a href='type/bspline_4d.html'>bspline_4d</a></li><li><a href='type/bspline_5d.html'>bspline_5d</a></li><li><a href='type/bspline_6d.html'>bspline_6d</a></li><li><a href='type/bspline_class.html'>bspline_class</a></li></ul>
+            </div>
+            <div>
+              <ul>
+                <li><a href="./lists/types.html"><em>All derived types&hellip;</em></a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              bspline-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>

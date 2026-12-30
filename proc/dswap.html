@@ -1,0 +1,686 @@
+<!-- -*- mode: jinja2 -*- -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta name="description" content="BSPLINE-FORTRAN -- Multidimensional B-Spline Interpolation of Data on a Regular Grid">
+    <meta name="author" content="Jacob Williams" >
+    <link rel="icon" href="../favicon.png">
+
+    <title>dswap &ndash; bspline-fortran</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <!-- Font Awesome -->
+    <link href="../css/fontawesome.min.css" rel="stylesheet">
+    <link href="../css/brands.min.css" rel="stylesheet">
+    <link href="../css/regular.min.css" rel="stylesheet">
+    <link href="../css/solid.min.css" rel="stylesheet">
+    <link href="../css/v4-font-face.min.css" rel="stylesheet">
+    <link href="../css/v4-shims.min.css" rel="stylesheet">
+    <!-- MathJax -->
+    <script type="text/x-mathjax-config">
+      MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+      });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async
+            integrity="sha256-DViIOMYdwlM/axqoGDPeUyf0urLoHMN4QACBKyB58Uw=" crossorigin="anonymous"></script>
+    <!-- Other scripts and stylesheets -->
+    <link href="../css/local.css" rel="stylesheet">
+    <link href="../css/pygments.css" rel="stylesheet">
+    <script src="../js/svg-pan-zoom.min.js"></script>
+  </head>
+
+  <body>
+
+    <!-- Fixed navbar -->
+    <div class="container-fluid mb-sm-4 mb-xl-2">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+          <a class="navbar-brand" href="../index.html">bspline-fortran </a>
+          <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbar"
+                  aria-expanded="false" aria-controls="navbar" aria-label="Toggle navigation">
+                  <span class="navbar-toggler-icon">
+          </button>
+
+          <div id="navbar" class="navbar-collapse collapse">
+            <ul class="navbar-nav">
+                  <li class="nav-item">
+                    <a class="nav-link" href="../lists/files.html">Source Files</a>
+                  </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/modules.html">Modules</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/procedures.html">Procedures</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/absint.html">Abstract Interfaces</a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="../lists/types.html">Derived Types</a>
+                </li>
+            </ul>
+              <div class="d-flex align-items-end flex-grow-1">
+                <form action="../search.html" role="search" class="ms-auto">
+                  <input type="text" class="form-control" aria-label="Search" placeholder="Search" name="q" id="tipue_search_input" autocomplete="off" required>
+                </form>
+              </div>
+          </div><!--/.nav-collapse -->
+        </div>
+      </nav>
+    </div>
+
+    <div class="container">
+  <div class="row">
+    <h1>dswap
+      <small>Subroutine</small>
+      
+    </h1>
+      <div class="container p-2 mb-4 bg-light border rounded-3">
+    <div class="row align-items-center justify-content-between" id="info-bar">
+      <div class="col">
+        <ul class="list-inline" style="margin-bottom:0px;display:inline">
+
+            <li class="list-inline-item" id="statements"><i class="fa fa-list-ol"></i>
+              <a data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-html="true"
+                 title=" 0.4% of total for procedures.">42 statements</a>
+            </li>
+
+            <li class="list-inline-item" id="source-file">
+              <i class="fa fa-code"></i>
+              <a href="../src/bspline_blas_module.F90"> Source File</a>
+            </li>
+        </ul>
+      </div>
+      <div class="col">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb justify-content-end mb-0">
+                <li class="breadcrumb-item"><a href='../sourcefile/bspline_blas_module.f90.html'>bspline_blas_module.F90</a></li>
+                <li class="breadcrumb-item"><a href='../module/bspline_blas_module.html'>bspline_blas_module</a></li>
+            <li class="breadcrumb-item active" aria-current="page">dswap</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Enable Bootstrap tooltips
+    (function () {
+      const tooltipTriggerList = document.querySelectorAll('[data-bs-toggle="tooltip"]')
+      const tooltipList = [...tooltipTriggerList].map(tooltipTriggerEl => new bootstrap.Tooltip(tooltipTriggerEl))
+    })();
+  </script>
+
+  </div>
+  
+  <div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm visible-md visible-lg">
+      <div id="sidebar">
+      <h3>Contents</h3>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+    <div class="card card-primary">
+      <div class="card-header text-left"><h3 class="card-title">Source Code</h3></div>
+      <div class="list-group">
+        <a class="list-group-item" href="../proc/dswap.html#src">dswap</a>
+      </div>
+    </div>
+
+
+  </div>
+
+    </div>
+    
+    <div class="col-md-9" id='text'>
+    <h2>public  subroutine dswap(n, dx, incx, dy, incy)  
+</h2>
+    
+
+    <p>DSWAP interchanges two vectors.
+uses unrolled loops for increments equal to 1.</p>
+
+
+    <h3>Arguments</h3>
+        <table class="table table-striped varlist">
+    <thead>
+      <tr>
+        <th scope="col">Type</th>
+<th scope="col">Intent</th><th scope="col">Optional</th>        <th scope="col">Attributes</th>
+        <th scope="col"></th>
+        <th scope="col">Name</th>
+        <th scope="col"></th>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-n~38"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>n</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dx~5"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>dx</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-incx~4"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>incx</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-dy~4"></span>
+              real(kind=wp)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>dy</strong>(*)</td>
+            <td>
+                
+            </td>
+        </tr>
+        <tr>
+            <td>
+              <span class="anchor" id="variable-incy~3"></span>
+              integer(kind=ip)
+            </td>
+<td></td>
+              <td></td>            <td>
+              
+            </td>
+            <td>::</td>
+            <td><strong>incy</strong></td>
+            <td>
+                
+            </td>
+        </tr>
+    </tbody>
+  </table>
+
+    <br>
+    <div class="card">
+      <div class="card-header">
+  <h3 class="card-title">Called by</h3>
+      </div>
+      <div class="card-body">
+  <div class="depgraph"><?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: proc~~dswap~~CalledByGraph Pages: 1 -->
+<svg id="procdswapCalledByGraph" width="641pt" height="232pt"
+ viewBox="0.00 0.00 641.00 232.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="proc~~dswap~~CalledByGraph" class="graph" transform="scale(0.735092 0.735092) rotate(0) translate(4 312)">
+<title>proc~~dswap~~CalledByGraph</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-312 868,-312 868,4 -4,4"/>
+<!-- proc~dswap -->
+<g id="proc~~dswap~~CalledByGraph_node1" class="node">
+<title>proc~dswap</title>
+<polygon fill="none" stroke="black" points="864,-108.14 810,-108.14 810,-83.86 864,-83.86 864,-108.14"/>
+<text xml:space="preserve" text-anchor="middle" x="837" y="-92.4" font-family="Helvetica,sans-Serif" font-size="10.50">dswap</text>
+</g>
+<!-- proc~dh12 -->
+<g id="proc~~dswap~~CalledByGraph_node2" class="node">
+<title>proc~dh12</title>
+<g id="a_proc~~dswap~~CalledByGraph_node2"><a xlink:href="../proc/dh12.html" xlink:title="dh12">
+<polygon fill="#d9534f" stroke="#d9534f" points="774,-208.13 720,-208.13 720,-183.87 774,-183.87 774,-208.13"/>
+<text xml:space="preserve" text-anchor="middle" x="747" y="-192.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dh12</text>
+</a>
+</g>
+</g>
+<!-- proc~dh12&#45;&gt;proc~dswap -->
+<g id="proc~~dswap~~CalledByGraph_edge1" class="edge">
+<title>proc~dh12&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M760.92,-183.52C765.17,-179.31 769.86,-174.52 774,-170 789.84,-152.7 806.89,-132.2 819.09,-117.17"/>
+<polygon fill="#000000" stroke="#000000" points="821.51,-119.75 825.06,-109.77 816.06,-115.36 821.51,-119.75"/>
+</g>
+<!-- proc~dlsei -->
+<g id="proc~~dswap~~CalledByGraph_node3" class="node">
+<title>proc~dlsei</title>
+<g id="a_proc~~dswap~~CalledByGraph_node3"><a xlink:href="../proc/dlsei.html" xlink:title="dlsei">
+<polygon fill="#d9534f" stroke="#d9534f" points="234,-229.13 180,-229.13 180,-204.87 234,-204.87 234,-229.13"/>
+<text xml:space="preserve" text-anchor="middle" x="207" y="-213.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlsei</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dswap -->
+<g id="proc~~dswap~~CalledByGraph_edge2" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M219.38,-204.43C251.87,-168.62 343.72,-67.92 360,-56 406.19,-22.18 418.75,0 476,0 476,0 476,0 658,0 721.27,0 783.67,-47.57 815.07,-75.74"/>
+<polygon fill="#000000" stroke="#000000" points="812.6,-78.22 822.32,-82.42 817.34,-73.07 812.6,-78.22"/>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dh12 -->
+<g id="proc~~dswap~~CalledByGraph_edge9" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M221.11,-229.27C249.08,-254.11 317.63,-308 386,-308 386,-308 386,-308 568,-308 623.46,-308 638.13,-293.18 684,-262 702.02,-249.75 718.71,-231.41 730.22,-217.17"/>
+<polygon fill="#000000" stroke="#000000" points="732.66,-219.73 736.06,-209.7 727.14,-215.42 732.66,-219.73"/>
+</g>
+<!-- proc~dlsi -->
+<g id="proc~~dswap~~CalledByGraph_node4" class="node">
+<title>proc~dlsi</title>
+<g id="a_proc~~dswap~~CalledByGraph_node4"><a xlink:href="../proc/dlsi.html" xlink:title="dlsi">
+<polygon fill="#d9534f" stroke="#d9534f" points="324,-238.13 270,-238.13 270,-213.87 324,-213.87 324,-238.13"/>
+<text xml:space="preserve" text-anchor="middle" x="297" y="-222.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlsi</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsei&#45;&gt;proc~dlsi -->
+<g id="proc~~dswap~~CalledByGraph_edge14" class="edge">
+<title>proc~dlsei&#45;&gt;proc~dlsi</title>
+<path fill="none" stroke="#000000" d="M234.4,-219.7C241.89,-220.47 250.18,-221.31 258.2,-222.13"/>
+<polygon fill="#000000" stroke="#000000" points="257.81,-225.61 268.11,-223.15 258.52,-218.65 257.81,-225.61"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dswap -->
+<g id="proc~~dswap~~CalledByGraph_edge3" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M310.78,-213.38C315.01,-209.16 319.74,-204.4 324,-200 392.69,-129.08 377.27,-38 476,-38 476,-38 476,-38 658,-38 710.72,-38 768.1,-61.29 803.07,-78.35"/>
+<polygon fill="#000000" stroke="#000000" points="801.31,-81.38 811.81,-82.74 804.44,-75.13 801.31,-81.38"/>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dh12 -->
+<g id="proc~~dswap~~CalledByGraph_edge10" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M324.34,-236.76C358.64,-249.79 420.77,-270 476,-270 476,-270 476,-270 568,-270 625.32,-270 685.62,-236.87 719.25,-214.95"/>
+<polygon fill="#000000" stroke="#000000" points="721.18,-217.87 727.54,-209.4 717.29,-212.05 721.18,-217.87"/>
+</g>
+<!-- proc~dhfti -->
+<g id="proc~~dswap~~CalledByGraph_node10" class="node">
+<title>proc~dhfti</title>
+<g id="a_proc~~dswap~~CalledByGraph_node10"><a xlink:href="../proc/dhfti.html" xlink:title="dhfti">
+<polygon fill="#d9534f" stroke="#d9534f" points="504,-242.13 450,-242.13 450,-217.87 504,-217.87 504,-242.13"/>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-226.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dhfti</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dhfti -->
+<g id="proc~~dswap~~CalledByGraph_edge21" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dhfti</title>
+<path fill="none" stroke="#000000" d="M324.26,-226.59C354.37,-227.27 403.96,-228.38 438.21,-229.15"/>
+<polygon fill="#000000" stroke="#000000" points="438.04,-232.65 448.11,-229.37 438.2,-225.65 438.04,-232.65"/>
+</g>
+<!-- proc~dlpdp -->
+<g id="proc~~dswap~~CalledByGraph_node14" class="node">
+<title>proc~dlpdp</title>
+<g id="a_proc~~dswap~~CalledByGraph_node14"><a xlink:href="../proc/dlpdp.html" xlink:title="dlpdp">
+<polygon fill="#d9534f" stroke="#d9534f" points="414,-201.13 360,-201.13 360,-176.87 414,-176.87 414,-201.13"/>
+<text xml:space="preserve" text-anchor="middle" x="387" y="-185.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dlpdp</text>
+</a>
+</g>
+</g>
+<!-- proc~dlsi&#45;&gt;proc~dlpdp -->
+<g id="proc~~dswap~~CalledByGraph_edge24" class="edge">
+<title>proc~dlsi&#45;&gt;proc~dlpdp</title>
+<path fill="none" stroke="#000000" d="M324.4,-214.9C332.15,-211.64 340.76,-208.02 349.04,-204.54"/>
+<polygon fill="#000000" stroke="#000000" points="350.36,-207.78 358.22,-200.68 347.65,-201.33 350.36,-207.78"/>
+</g>
+<!-- proc~dwnlit -->
+<g id="proc~~dswap~~CalledByGraph_node5" class="node">
+<title>proc~dwnlit</title>
+<g id="a_proc~~dswap~~CalledByGraph_node5"><a xlink:href="../proc/dwnlit.html" xlink:title="dwnlit">
+<polygon fill="#d9534f" stroke="#d9534f" points="684,-90.14 630,-90.14 630,-65.86 684,-65.86 684,-90.14"/>
+<text xml:space="preserve" text-anchor="middle" x="657" y="-74.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlit</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dswap -->
+<g id="proc~~dswap~~CalledByGraph_edge4" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M684.26,-80.66C714.37,-83.7 763.96,-88.71 798.21,-92.18"/>
+<polygon fill="#000000" stroke="#000000" points="797.82,-95.66 808.12,-93.18 798.52,-88.69 797.82,-95.66"/>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dh12 -->
+<g id="proc~~dswap~~CalledByGraph_edge11" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M667.42,-90.63C682.37,-110.68 711.72,-150.03 730.01,-174.56"/>
+<polygon fill="#000000" stroke="#000000" points="726.96,-176.33 735.75,-182.25 732.57,-172.14 726.96,-176.33"/>
+</g>
+<!-- proc~dwnlt3 -->
+<g id="proc~~dswap~~CalledByGraph_node7" class="node">
+<title>proc~dwnlt3</title>
+<g id="a_proc~~dswap~~CalledByGraph_node7"><a xlink:href="../proc/dwnlt3.html" xlink:title="dwnlt3">
+<polygon fill="#d9534f" stroke="#d9534f" points="774,-128.13 720,-128.13 720,-103.86 774,-103.86 774,-128.13"/>
+<text xml:space="preserve" text-anchor="middle" x="747" y="-112.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlt3</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlit&#45;&gt;proc~dwnlt3 -->
+<g id="proc~~dswap~~CalledByGraph_edge17" class="edge">
+<title>proc~dwnlit&#45;&gt;proc~dwnlt3</title>
+<path fill="none" stroke="#000000" d="M684.4,-89.4C692.23,-92.78 700.96,-96.55 709.32,-100.16"/>
+<polygon fill="#000000" stroke="#000000" points="707.66,-103.26 718.23,-104.01 710.43,-96.83 707.66,-103.26"/>
+</g>
+<!-- proc~dwnlsm -->
+<g id="proc~~dswap~~CalledByGraph_node6" class="node">
+<title>proc~dwnlsm</title>
+<g id="a_proc~~dswap~~CalledByGraph_node6"><a xlink:href="../proc/dwnlsm.html" xlink:title="dwnlsm">
+<polygon fill="#d9534f" stroke="#d9534f" points="594,-139.13 540,-139.13 540,-114.86 594,-114.86 594,-139.13"/>
+<text xml:space="preserve" text-anchor="middle" x="567" y="-123.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnlsm</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dswap -->
+<g id="proc~~dswap~~CalledByGraph_edge5" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M594.37,-133.8C634.23,-142.87 711.77,-155.72 774,-137 788.34,-132.69 802.41,-123.86 813.52,-115.5"/>
+<polygon fill="#000000" stroke="#000000" points="815.62,-118.31 821.26,-109.34 811.26,-112.83 815.62,-118.31"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dh12 -->
+<g id="proc~~dswap~~CalledByGraph_edge12" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M594.26,-137.18C624.63,-148.95 674.83,-168.41 709.1,-181.7"/>
+<polygon fill="#000000" stroke="#000000" points="707.63,-184.88 718.22,-185.23 710.16,-178.35 707.63,-184.88"/>
+</g>
+<!-- proc~dwnlsm&#45;&gt;proc~dwnlit -->
+<g id="proc~~dswap~~CalledByGraph_edge15" class="edge">
+<title>proc~dwnlsm&#45;&gt;proc~dwnlit</title>
+<path fill="none" stroke="#000000" d="M590.66,-114.38C600.62,-108.84 612.5,-102.22 623.38,-96.16"/>
+<polygon fill="#000000" stroke="#000000" points="625.06,-99.24 632.09,-91.31 621.65,-93.12 625.06,-99.24"/>
+</g>
+<!-- proc~dwnlt3&#45;&gt;proc~dswap -->
+<g id="proc~~dswap~~CalledByGraph_edge6" class="edge">
+<title>proc~dwnlt3&#45;&gt;proc~dswap</title>
+<path fill="none" stroke="#000000" d="M774.4,-110C781.97,-108.28 790.38,-106.37 798.48,-104.53"/>
+<polygon fill="#000000" stroke="#000000" points="799.16,-107.96 808.14,-102.33 797.61,-101.14 799.16,-107.96"/>
+</g>
+<!-- proc~dbndac -->
+<g id="proc~~dswap~~CalledByGraph_node8" class="node">
+<title>proc~dbndac</title>
+<g id="a_proc~~dswap~~CalledByGraph_node8"><a xlink:href="../proc/dbndac.html" xlink:title="dbndac">
+<polygon fill="#d9534f" stroke="#d9534f" points="234,-178.13 180,-178.13 180,-153.87 234,-153.87 234,-178.13"/>
+<text xml:space="preserve" text-anchor="middle" x="207" y="-162.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dbndac</text>
+</a>
+</g>
+</g>
+<!-- proc~dbndac&#45;&gt;proc~dh12 -->
+<g id="proc~~dswap~~CalledByGraph_edge7" class="edge">
+<title>proc~dbndac&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M234.17,-165.07C285.81,-163.47 404.49,-160.89 504,-167 576.61,-171.46 660.85,-183.01 708.34,-190.11"/>
+<polygon fill="#000000" stroke="#000000" points="707.68,-193.55 718.1,-191.59 708.73,-186.63 707.68,-193.55"/>
+</g>
+<!-- proc~dfcmn -->
+<g id="proc~~dswap~~CalledByGraph_node9" class="node">
+<title>proc~dfcmn</title>
+<g id="a_proc~~dswap~~CalledByGraph_node9"><a xlink:href="../proc/dfcmn.html" xlink:title="dfcmn">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-225.13 90,-225.13 90,-200.87 144,-200.87 144,-225.13"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-209.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfcmn</text>
+</a>
+</g>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dlsei -->
+<g id="proc~~dswap~~CalledByGraph_edge13" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dlsei</title>
+<path fill="none" stroke="#000000" d="M144.4,-214.2C151.89,-214.54 160.18,-214.92 168.2,-215.28"/>
+<polygon fill="#000000" stroke="#000000" points="167.96,-218.77 178.1,-215.73 168.27,-211.78 167.96,-218.77"/>
+</g>
+<!-- proc~dfcmn&#45;&gt;proc~dbndac -->
+<g id="proc~~dswap~~CalledByGraph_edge19" class="edge">
+<title>proc~dfcmn&#45;&gt;proc~dbndac</title>
+<path fill="none" stroke="#000000" d="M141.58,-200.4C151.05,-195.35 162.14,-189.42 172.43,-183.93"/>
+<polygon fill="#000000" stroke="#000000" points="173.85,-187.14 181.02,-179.34 170.55,-180.97 173.85,-187.14"/>
+</g>
+<!-- proc~dhfti&#45;&gt;proc~dh12 -->
+<g id="proc~~dswap~~CalledByGraph_edge8" class="edge">
+<title>proc~dhfti&#45;&gt;proc~dh12</title>
+<path fill="none" stroke="#000000" d="M504.43,-227.9C543.72,-224.61 619.8,-217.62 684,-208 691.87,-206.82 700.26,-205.35 708.24,-203.84"/>
+<polygon fill="#000000" stroke="#000000" points="708.9,-207.27 718.05,-201.92 707.56,-200.4 708.9,-207.27"/>
+</g>
+<!-- proc~dwnnls -->
+<g id="proc~~dswap~~CalledByGraph_node11" class="node">
+<title>proc~dwnnls</title>
+<g id="a_proc~~dswap~~CalledByGraph_node11"><a xlink:href="../proc/dwnnls.html" xlink:title="dwnnls">
+<polygon fill="#d9534f" stroke="#d9534f" points="504,-200.13 450,-200.13 450,-175.87 504,-175.87 504,-200.13"/>
+<text xml:space="preserve" text-anchor="middle" x="477" y="-184.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dwnnls</text>
+</a>
+</g>
+</g>
+<!-- proc~dwnnls&#45;&gt;proc~dwnlsm -->
+<g id="proc~~dswap~~CalledByGraph_edge16" class="edge">
+<title>proc~dwnnls&#45;&gt;proc~dwnlsm</title>
+<path fill="none" stroke="#000000" d="M495.81,-175.66C508.13,-167.11 524.76,-155.58 538.75,-145.89"/>
+<polygon fill="#000000" stroke="#000000" points="540.45,-148.97 546.67,-140.4 536.46,-143.22 540.45,-148.97"/>
+</g>
+<!-- proc~defcmn -->
+<g id="proc~~dswap~~CalledByGraph_node12" class="node">
+<title>proc~defcmn</title>
+<g id="a_proc~~dswap~~CalledByGraph_node12"><a xlink:href="../proc/defcmn.html" xlink:title="defcmn">
+<polygon fill="#d9534f" stroke="#d9534f" points="144,-178.13 90,-178.13 90,-153.87 144,-153.87 144,-178.13"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-162.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">defcmn</text>
+</a>
+</g>
+</g>
+<!-- proc~defcmn&#45;&gt;proc~dbndac -->
+<g id="proc~~dswap~~CalledByGraph_edge18" class="edge">
+<title>proc~defcmn&#45;&gt;proc~dbndac</title>
+<path fill="none" stroke="#000000" d="M144.4,-166C151.89,-166 160.18,-166 168.2,-166"/>
+<polygon fill="#000000" stroke="#000000" points="168.1,-169.5 178.1,-166 168.1,-162.5 168.1,-169.5"/>
+</g>
+<!-- proc~dfc -->
+<g id="proc~~dswap~~CalledByGraph_node13" class="node">
+<title>proc~dfc</title>
+<g id="a_proc~~dswap~~CalledByGraph_node13"><a xlink:href="../proc/dfc.html" xlink:title="dfc">
+<polygon fill="#d9534f" stroke="#d9534f" points="54,-225.13 0,-225.13 0,-200.87 54,-200.87 54,-225.13"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-209.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">dfc</text>
+</a>
+</g>
+</g>
+<!-- proc~dfc&#45;&gt;proc~dfcmn -->
+<g id="proc~~dswap~~CalledByGraph_edge20" class="edge">
+<title>proc~dfc&#45;&gt;proc~dfcmn</title>
+<path fill="none" stroke="#000000" d="M54.4,-213C61.89,-213 70.18,-213 78.2,-213"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-216.5 88.1,-213 78.1,-209.5 78.1,-216.5"/>
+</g>
+<!-- proc~dlpdp&#45;&gt;proc~dwnnls -->
+<g id="proc~~dswap~~CalledByGraph_edge22" class="edge">
+<title>proc~dlpdp&#45;&gt;proc~dwnnls</title>
+<path fill="none" stroke="#000000" d="M414.4,-188.7C421.89,-188.61 430.18,-188.52 438.2,-188.43"/>
+<polygon fill="#000000" stroke="#000000" points="438.14,-191.93 448.1,-188.32 438.06,-184.93 438.14,-191.93"/>
+</g>
+<!-- proc~defc -->
+<g id="proc~~dswap~~CalledByGraph_node15" class="node">
+<title>proc~defc</title>
+<g id="a_proc~~dswap~~CalledByGraph_node15"><a xlink:href="../proc/defc.html" xlink:title="defc">
+<polygon fill="#d9534f" stroke="#d9534f" points="54,-178.13 0,-178.13 0,-153.87 54,-153.87 54,-178.13"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-162.4" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">defc</text>
+</a>
+</g>
+</g>
+<!-- proc~defc&#45;&gt;proc~defcmn -->
+<g id="proc~~dswap~~CalledByGraph_edge23" class="edge">
+<title>proc~defc&#45;&gt;proc~defcmn</title>
+<path fill="none" stroke="#000000" d="M54.4,-166C61.89,-166 70.18,-166 78.2,-166"/>
+<polygon fill="#000000" stroke="#000000" points="78.1,-169.5 88.1,-166 78.1,-162.5 78.1,-169.5"/>
+</g>
+</g>
+</svg>
+</div>                <script>
+                  var panprocdswapCalledByGraph = svgPanZoom('#procdswapCalledByGraph',
+                    {zoomEnabled: true, controlIconsEnabled: true, fit: true, center: true,}
+                  );
+                </script>          <div>
+            <a type="button" class="graph-help" data-bs-toggle="modal" href="#CalledByGraph-help-text">Help</a>
+          </div>
+          <div class="modal fade" id="CalledByGraph-help-text" tabindex="-1" role="dialog">
+            <div class="modal-dialog modal-lg" role="document">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h4 class="modal-title" id="-graph-help-label">Graph Key</h4>
+                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+<p>Nodes of different colours represent the following: </p>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 14.1.2 (0)
+ -->
+<!-- Title: Graph Key Pages: 1 -->
+<svg width="641pt" height="28pt"
+ viewBox="0.00 0.00 641.00 28.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(0.873868 0.873868) rotate(0) translate(4 28.27)">
+<title>Graph Key</title>
+<polygon fill="white" stroke="none" points="-4,4 -4,-28.27 729.52,-28.27 729.52,4 -4,4"/>
+<!-- Subroutine -->
+<g id="node1" class="node">
+<title>Subroutine</title>
+<polygon fill="#d9534f" stroke="#d9534f" points="69.27,-24.27 0,-24.27 0,0 69.27,0 69.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="34.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Subroutine</text>
+</g>
+<!-- Function -->
+<g id="node2" class="node">
+<title>Function</title>
+<polygon fill="#d94e8f" stroke="#d94e8f" points="143.89,-24.27 87.38,-24.27 87.38,0 143.89,0 143.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="115.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Function</text>
+</g>
+<!-- Interface -->
+<g id="node3" class="node">
+<title>Interface</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="221.39,-24.27 161.88,-24.27 161.88,0 221.39,0 221.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="191.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Interface</text>
+</g>
+<!-- Type Bound Procedure -->
+<g id="node4" class="node">
+<title>Type Bound Procedure</title>
+<polygon fill="#a7506f" stroke="#a7506f" points="368.27,-24.27 239,-24.27 239,0 368.27,0 368.27,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="303.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Type Bound Procedure</text>
+</g>
+<!-- Unknown Procedure Type -->
+<g id="node5" class="node">
+<title>Unknown Procedure Type</title>
+<polygon fill="#777777" stroke="#777777" points="529.39,-24.27 385.88,-24.27 385.88,0 529.39,0 529.39,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="457.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Unknown Procedure Type</text>
+</g>
+<!-- Program -->
+<g id="node6" class="node">
+<title>Program</title>
+<polygon fill="#f0ad4e" stroke="#f0ad4e" points="603.89,-24.27 547.38,-24.27 547.38,0 603.89,0 603.89,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="575.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50" fill="white">Program</text>
+</g>
+<!-- This Page&#39;s Entity -->
+<g id="node7" class="node">
+<title>This Page&#39;s Entity</title>
+<polygon fill="none" stroke="black" points="725.52,-24.27 621.75,-24.27 621.75,0 725.52,0 725.52,-24.27"/>
+<text xml:space="preserve" text-anchor="middle" x="673.63" y="-8.53" font-family="Helvetica,sans-Serif" font-size="10.50">This Page&#39;s Entity</text>
+</g>
+</g>
+</svg>
+
+<p>Solid arrows point from a procedure to one which it calls. Dashed 
+arrows point from an interface to procedures which implement that interface.
+This could include the module procedures in a generic interface or the
+implementation in a submodule of an interface in a parent module.
+</p>
+ </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <br>
+
+
+    
+    
+
+    
+    
+
+
+
+    
+    <section>
+    <h2><span class="anchor" id="src"></span>Source Code</h2>
+    <div class="hl codehilite"><pre><span></span><span class="w">      </span><span class="k">subroutine </span><span class="n">dswap</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">incx</span><span class="p">,</span><span class="w"> </span><span class="n">dy</span><span class="p">,</span><span class="w"> </span><span class="n">incy</span><span class="p">)</span>
+<span class="w">         </span><span class="k">import</span>
+<span class="k">         implicit none</span>
+<span class="k">         </span><span class="kt">integer</span><span class="p">(</span><span class="n">ip</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">incx</span><span class="p">,</span><span class="w"> </span><span class="n">incy</span><span class="p">,</span><span class="w"> </span><span class="n">n</span>
+<span class="w">         </span><span class="kt">real</span><span class="p">(</span><span class="n">wp</span><span class="p">)</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">dx</span><span class="p">(</span><span class="o">*</span><span class="p">),</span><span class="w"> </span><span class="n">dy</span><span class="p">(</span><span class="o">*</span><span class="p">)</span>
+<span class="w">      </span><span class="k">end subroutine </span><span class="n">dswap</span>
+</pre></div>
+
+    </section>
+    <br>
+    
+    </div>
+  </div>
+
+      <hr>
+    </div> <!-- /container -->
+    <footer>
+      <div class="container">
+        <div class="row justify-content-between">
+          <div class="col">
+            <p>
+              bspline-fortran
+ was developed by Jacob Williams<br>              &copy; 2026 
+</p>
+          </div>
+          <div class="col">
+            <p class="text-end">
+              Documentation generated by
+              <a href="https://github.com/Fortran-FOSS-Programmers/ford">FORD</a>
+            </p>
+          </div>
+        </div>
+        <br>
+      </div> <!-- /container -->
+    </footer>
+  </body>
+</html>
