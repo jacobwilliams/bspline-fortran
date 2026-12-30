@@ -203,8 +203,6 @@ Preprocessor flag | Kind  | Number of bytes
 
 Preprocessor flag | Kind  | Number of bytes
 ----------------- | ----- | ---------------
-`INT8`  | `integer(kind=int8)`  | 1
-`INT16`  | `integer(kind=int16)`  | 2
 `INT32` | `integer(kind=int32)` | 4
 `INT64` | `integer(kind=int64)` | 8
 
@@ -233,22 +231,36 @@ bspline-fortran = { git="https://github.com/jacobwilliams/bspline-fortran.git", 
 ```
 
 ### CMake
-A basic CMake configuration file is also included. For example, to build a static library:
+A basic CMake configuration file is also included. To build the library:
 
 ```bash
  cmake -S. -Bbuild
  cmake --build build
 ```
 
-Or, to build a shared library, replace the first CMake command with:
+By default, both the static and shared libraries are built. To build only one of them, turn the other one off. For example, to build only the shared library, replace the first CMake command with:
 
 ```bash
- cmake -S. -Bbuild -DBUILD_SHARED_LIBS=ON ..
+ cmake -S. -Bbuild -DBSPLINE_BUILD_STATIC_LIBS=OFF
+```
+
+Or, to build only the static library:
+
+```bash
+ cmake -S. -Bbuild -DBSPLINE_BUILD_SHARED_LIBS=OFF
 ```
 
 For a debug build:
 ```bash
- cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=DEBUG ..
+ cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=DEBUG
+```
+
+To use the library in another CMake project, add it as a subdirectory and link to the `bspline-fortran-static` (or `bspline-fortran`, for the shared library) target:
+
+```cmake
+set(BSPLINE_BUILD_TESTING OFF CACHE BOOL "")
+add_subdirectory(bspline-fortran)
+target_link_libraries(my_program bspline-fortran-static)
 ```
 
 ## Dependencies

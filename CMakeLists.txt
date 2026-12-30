@@ -25,15 +25,13 @@ elseif(${BSPLINE_REAL_KIND} MATCHES "REAL128")
   add_definitions(-DREAL128)
 endif()
 SET(BSPLINE_INT_KIND "INT32" CACHE STRING "Integer kind parameter")
-SET_PROPERTY(CACHE BSPLINE_INT_KIND PROPERTY STRINGS INT8 INT16 INT32 INT64)
-if(${BSPLINE_INT_KIND} MATCHES "INT8")
-  add_definitions(-DINT8)
-elseif(${BSPLINE_INT_KIND} MATCHES "INT16")
-  add_definitions(-DINT16)
-elseif(${BSPLINE_INT_KIND} MATCHES "INT32")
+SET_PROPERTY(CACHE BSPLINE_INT_KIND PROPERTY STRINGS INT32 INT64)
+if(${BSPLINE_INT_KIND} MATCHES "INT32")
   add_definitions(-DINT32)
 elseif(${BSPLINE_INT_KIND} MATCHES "INT64")
   add_definitions(-DINT64)
+else()
+  message(FATAL_ERROR "Invalid BSPLINE_INT_KIND: ${BSPLINE_INT_KIND}. It must be INT32 or INT64.")
 endif()
 
 # Use MSVS folders to organize projects on windows
@@ -62,6 +60,13 @@ set(INSTALL_LIB_DIR "${INSTALL_MOD_DIR}")
 set(ABS_LIB_INSTALL_DIR "\${CMAKE_INSTALL_PREFIX}/${INSTALL_LIB_DIR}")
 set(MODULE_DIR "${CMAKE_BINARY_DIR}/lib")
 
+# if both libraries are built, they can't write their .mod files to the same place
+if(BSPLINE_BUILD_STATIC_LIBS)
+  set(SHARED_MODULE_DIR "${CMAKE_BINARY_DIR}")
+else()
+  set(SHARED_MODULE_DIR "${MODULE_DIR}")
+endif()
+
 if( "${CMAKE_SYSTEM_NAME}" MATCHES "Darwin" )
   set( ENABLE_DYLIBS_USE_RPATH TRUE CACHE BOOL
     "Enable @rpath install name for dylibs" )
@@ -85,7 +90,10 @@ if(BSPLINE_BUILD_SHARED_LIBS)
       PREFIX lib
     endif()
     LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib
-    Fortran_MODULE_DIRECTORY ${CMAKE_BINARY_DIR})
+    Fortran_MODULE_DIRECTORY ${SHARED_MODULE_DIR})
+
+  # so that targets linking to this one can find the .mod files:
+  target_include_directories(${LIB_NAME} PUBLIC $<BUILD_INTERFACE:${SHARED_MODULE_DIR}>)
 
   # install library:
   install( TARGETS ${LIB_NAME}
@@ -106,6 +114,9 @@ if(BSPLINE_BUILD_STATIC_LIBS)
     ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR}/lib
     Fortran_MODULE_DIRECTORY ${MODULE_DIR})
 
+  # so that targets linking to this one can find the .mod files:
+  target_include_directories(${LIB_NAME}-static PUBLIC $<BUILD_INTERFACE:${MODULE_DIR}>)
+
   # install library:
   install( TARGETS ${LIB_NAME}-static
   LIBRARY DESTINATION "${INSTALL_LIB_DIR}"
@@ -120,19 +131,24 @@ if(MSVC_IDE)
 endif()
 
 if(BSPLINE_BUILD_TESTING)
-  # Add ctest commands, to build all test programs (that do not depend on pyplot_module)
+  # Add ctest commands, to build all test programs (that do not depend on pyplot_module or polyroots_module)
   # Thus, tests can all be run with `make test`
   enable_testing()
   foreach(prog_name
           # bspline_extrap_test
           bspline_bcs_test
           bspline_control_points_test
+          bspline_defc_high_order_test
           bspline_defc_rows_test
           bspline_dfc_constraints_test
           bspline_parametric_curve_test
           bspline_multi_output_test
+          bspline_regression_test
+          # bspline_roots_polyroots_test
+          bspline_roots_test
           bspline_test_2
           bspline_test
+          dbint4_order_test
           # dbint4_test
           # knot_tests
           # speed_test
@@ -144,7 +160,6 @@ if(BSPLINE_BUILD_TESTING)
       add_executable(${prog_name} test/${prog_name}.f90)
       if(BSPLINE_BUILD_STATIC_LIBS)
         target_link_libraries(${prog_name} ${LIB_NAME}-static)
-        target_include_directories(${prog_name} PRIVATE ${MODULE_DIR})
       elseif(BSPLINE_BUILD_SHARED_LIBS)
         target_link_libraries(${prog_name} ${LIB_NAME})
       else()

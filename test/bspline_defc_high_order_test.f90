@@ -17,11 +17,14 @@
     implicit none
 
     integer(ip),parameter :: ndata = 200 !! number of data points
-    integer(ip),parameter :: nord  = 25  !! B-spline order (> old limit of 20)
+    logical,parameter :: single = epsilon(1.0_wp)>1.0e-10_wp !! if using single precision
+    integer(ip),parameter :: nord = merge(12_ip,25_ip,single) !! B-spline order (> old limit of 20).
+                                     !! (for single precision, basis functions of higher
+                                     !! orders are small enough to underflow in the fit)
     integer(ip),parameter :: nbkpt = 2*nord + 2 !! a few interior knots
     integer(ip),parameter :: n     = nbkpt - nord
     integer(ip),parameter :: nconst = 2
-    real(wp),parameter :: tol = 1.0e-7_wp
+    real(wp),parameter :: tol = max(1.0e-7_wp, 100.0_wp*epsilon(1.0_wp))
 
     real(wp),dimension(ndata) :: xdata, ydata, sddata
     real(wp),dimension(nbkpt) :: bkpt

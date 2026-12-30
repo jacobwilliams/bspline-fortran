@@ -27,7 +27,11 @@
 
     integer(ip),parameter :: n = 6  !! number of points in each dimension
     integer(ip),parameter :: k = 4  !! spline order in each dimension
-    real(wp),parameter :: tol = 1.0e-10_wp  !! tolerance for value checks
+    real(wp),parameter :: eps = epsilon(1.0_wp)  !! machine precision
+    ! (the terms with `eps` are only larger for single precision)
+    real(wp),parameter :: tol  = max(1.0e-10_wp, 5000.0_wp*eps)  !! tolerance for value checks
+    real(wp),parameter :: rtol = max(1.0e-12_wp, 100.0_wp*eps)   !! relative tolerance for integrals
+    real(wp),parameter :: qtol = max(1.0e-12_wp, 10.0_wp*eps)    !! tolerance input for the integrators
 
     real(wp),dimension(n) :: x  !! data points (same in each dimension)
     real(wp),dimension(n+k) :: t_clamped  !! clamped knot vector (ends at `x(n)`)
@@ -122,7 +126,7 @@
     call s%initialize(x,x**2,k,t_clamped,iflag)   ! t(5)=3 is an interior knot
     call check('integral to interior knot: initialize', iflag==0)
 
-    call s%fintegral(one,0_ip,1.0_wp,3.0_wp,1.0e-12_wp,f,iflag)
+    call s%fintegral(one,0_ip,1.0_wp,3.0_wp,qtol,f,iflag)
     call check('integral to interior knot: fintegral iflag', iflag==0)
     call check('integral to interior knot: fintegral value', abs(f-exact)<tol)
 
@@ -145,10 +149,10 @@
     call s%initialize(x,x**2,k,iflag)
     call check('integral past end: initialize', iflag==0)
 
-    call s%fintegral(one,0_ip,1.0_wp,10.0_wp,1.0e-12_wp,f,iflag)
+    call s%fintegral(one,0_ip,1.0_wp,10.0_wp,qtol,f,iflag)
     call check('integral past end: fintegral returns 1004', iflag==1004)
 
-    call s%fintegral(one,0_ip,10.0_wp,1.0_wp,1.0e-12_wp,f,iflag)
+    call s%fintegral(one,0_ip,10.0_wp,1.0_wp,qtol,f,iflag)
     call check('integral past end: fintegral reversed returns 1004', iflag==1004)
 
     call s%integral(1.0_wp,10.0_wp,f,iflag)
@@ -172,7 +176,7 @@
 
     call s%initialize(x,x**2,k,t_clamped,iflag)
     b = 3.0_wp + 4.0_wp*spacing(3.0_wp)
-    call s%fintegral(one,0_ip,1.0_wp,b,1.0e-12_wp,f,iflag)
+    call s%fintegral(one,0_ip,1.0_wp,b,qtol,f,iflag)
     call check('integral just above knot: iflag', iflag==0)
     call check('integral just above knot: value', abs(f-exact)<tol)
 
@@ -198,19 +202,19 @@
     a = 1.0_wp
     b = 1.0_wp + 4.0_wp*spacing(1.0_wp)
     exact = c*(b-a)
-    call s%fintegral(one,0_ip,a,b,1.0e-12_wp,f,iflag)
+    call s%fintegral(one,0_ip,a,b,qtol,f,iflag)
     call check('integral tiny interval: iflag', iflag==0)
-    call check('integral tiny interval: value', abs(f-exact)<=1.0e-12_wp*exact)
-    call s%fintegral(one,0_ip,b,a,1.0e-12_wp,f,iflag)
-    call check('integral tiny interval: reversed value', iflag==0 .and. abs(f+exact)<=1.0e-12_wp*exact)
+    call check('integral tiny interval: value', abs(f-exact)<=rtol*exact)
+    call s%fintegral(one,0_ip,b,a,qtol,f,iflag)
+    call check('integral tiny interval: reversed value', iflag==0 .and. abs(f+exact)<=rtol*exact)
 
     ! interval straddling the interior knot at 3
     a = 3.0_wp - 2.0_wp*spacing(3.0_wp)
     b = 3.0_wp + 2.0_wp*spacing(3.0_wp)
     exact = c*(b-a)
-    call s%fintegral(one,0_ip,a,b,1.0e-12_wp,f,iflag)
+    call s%fintegral(one,0_ip,a,b,qtol,f,iflag)
     call check('integral tiny interval across knot: iflag', iflag==0)
-    call check('integral tiny interval across knot: value', abs(f-exact)<=1.0e-12_wp*exact)
+    call check('integral tiny interval across knot: value', abs(f-exact)<=rtol*exact)
 
     end subroutine test_integral_tiny_interval
 
@@ -439,6 +443,7 @@
     real(wp) :: h         !! width of the knot interval
     real(wp) :: f         !! integral
     real(wp) :: x0        !! offset of the knots
+    real(wp) :: dt        !! spacing of the knots
     real(wp) :: exact     !! exact integral
     real(wp),dimension(3*4) :: w0  !! work array
     real(wp),dimension(15) :: tx      !! knots for the offset cubic
@@ -449,34 +454,35 @@
     ! s(x) = ((x-1)/h)**2 on [1,1+h] (k=3): the integral is h/3
     h = 64.0_wp*spacing(1.0_wp)
     call db1fqad(one,[1.0_wp,1.0_wp,1.0_wp,1.0_wp+h,1.0_wp+h,1.0_wp+h],[0.0_wp,0.0_wp,1.0_wp], &
-                 3_ip,3_ip,0_ip,1.0_wp,1.0_wp+h,1.0e-12_wp,f,iflag,w0)
+                 3_ip,3_ip,0_ip,1.0_wp,1.0_wp+h,qtol,f,iflag,w0)
     call check('narrow quadratic interval: iflag', iflag==0)
-    call check('narrow quadratic interval: value', abs(f-h/3.0_wp)<=1.0e-12_wp*h)
+    call check('narrow quadratic interval: value', abs(f-h/3.0_wp)<=rtol*h)
 
-    ! cubic spline with knots near 1e9, spaced 2**-12 apart (exactly
+    ! cubic spline with knots near 1e9, spaced 2048 ulps apart (exactly
     ! representable, and every knot interval is too narrow for dbsgq8).
     ! The integral over the whole domain is sum(c(i)*(t(i+k)-t(i))/k).
     x0 = 1.0e9_wp
+    dt = 2048.0_wp*spacing(x0)  ! 2**-12 for double precision
     tx(1:4) = x0
     do i = 5, 11
-        tx(i) = x0 + real(i-4,wp)*2.0_wp**(-12)
+        tx(i) = x0 + real(i-4,wp)*dt
     end do
-    tx(12:15) = x0 + 8.0_wp*2.0_wp**(-12)
+    tx(12:15) = x0 + 8.0_wp*dt
     bcoef = [(sin(real(i,wp)), i=1,11)]
     exact = 0.0_wp
     do i = 1, 11
         exact = exact + bcoef(i)*(tx(i+4)-tx(i))/4.0_wp
     end do
-    call db1fqad(one,tx,bcoef,11_ip,4_ip,0_ip,tx(4),tx(12),1.0e-12_wp,f,iflag,w0)
+    call db1fqad(one,tx,bcoef,11_ip,4_ip,0_ip,tx(4),tx(12),qtol,f,iflag,w0)
     call check('narrow cubic intervals: iflag', iflag==0)
-    call check('narrow cubic intervals: value', abs(f-exact)<=1.0e-12_wp*abs(exact))
+    call check('narrow cubic intervals: value', abs(f-exact)<=rtol*abs(exact))
 
     ! a one-ulp interval, where the midpoint is not representable:
     ! s(x) = (x-1)/h on [1,1+h], so the integral is h/2
     h = spacing(1.0_wp)
     call db1fqad(one,[1.0_wp,1.0_wp,1.0_wp+h,1.0_wp+h],[0.0_wp,1.0_wp], &
-                 2_ip,2_ip,0_ip,1.0_wp,1.0_wp+h,1.0e-12_wp,f,iflag,w0)
-    call check('one-ulp interval: value', iflag==0 .and. abs(f-0.5_wp*h)<=1.0e-12_wp*h)
+                 2_ip,2_ip,0_ip,1.0_wp,1.0_wp+h,qtol,f,iflag,w0)
+    call check('one-ulp interval: value', iflag==0 .and. abs(f-0.5_wp*h)<=rtol*h)
 
     end subroutine test_integral_narrow_knot_intervals
 
@@ -490,13 +496,14 @@
 
     subroutine test_db1ink_alt_uneven_spacing()
 
-    real(wp),dimension(3) :: xd = [0.0_wp, 1.0_wp, 1.0_wp+1.0e-7_wp]  !! data abscissae
+    real(wp),dimension(3) :: xd = [0.0_wp, 1.0_wp, 1.0_wp+max(1.0e-7_wp,1000.0_wp*eps)]  !! data abscissae
     real(wp),dimension(3) :: yd = [1.0_wp, 2.0_wp, 0.5_wp]  !! data
     real(wp),dimension(3+6) :: tx    !! knots
     real(wp),dimension(3+2) :: bcoef !! coefficients
     real(wp),dimension(3*4) :: w0    !! work array
     real(wp) :: f        !! spline value
     real(wp) :: err      !! maximum interpolation error
+    real(wp),parameter :: big = 0.55_wp*huge(1.0_wp) !! 1e308 for double precision
     integer(ip) :: iflag !! status flag
     integer(ip) :: inbvx !! initialization parameter for [[db1val]]
     integer(ip) :: i     !! counter
@@ -510,17 +517,17 @@
             call db1val(xd(i),0_ip,tx,5_ip,4_ip,bcoef,f,iflag,inbvx,w0)
             err = max(err, abs(f-yd(i)))
         end do
-        call check('alt mode, uneven spacing: interpolates', err<1.0e-8_wp)
+        call check('alt mode, uneven spacing: interpolates', err<max(1.0e-8_wp,1.0e4_wp*eps))
         inbvx = 1
         call db1val(xd(1),1_ip,tx,5_ip,4_ip,bcoef,f,iflag,inbvx,w0)
-        call check('alt mode, uneven spacing: left derivative', abs(f-0.3_wp)<1.0e-6_wp)
+        call check('alt mode, uneven spacing: left derivative', abs(f-0.3_wp)<max(1.0e-6_wp,1.0e4_wp*eps))
     end if
 
-    ! coefficients near the largest double: the column scaling must not
-    ! enlarge them (the solution is the constant 1e308)
-    call db1ink([0.0_wp,1.0_wp],2_ip,[1.0e308_wp,1.0e308_wp],4_ip,1_ip,1_ip,0.0_wp,0.0_wp,1_ip, &
+    ! coefficients near the largest real: the column scaling must not
+    ! enlarge them (the solution is the constant `big`)
+    call db1ink([0.0_wp,1.0_wp],2_ip,[big,big],4_ip,1_ip,1_ip,0.0_wp,0.0_wp,1_ip, &
                 tx(1:8),bcoef(1:4),iflag)
-    call check('alt mode, huge values', iflag==0 .and. all(abs(bcoef(1:4)/1.0e308_wp-1.0_wp)<1.0e-14_wp))
+    call check('alt mode, huge values', iflag==0 .and. all(abs(bcoef(1:4)/big-1.0_wp)<max(1.0e-14_wp,10.0_wp*eps)))
 
     end subroutine test_db1ink_alt_uneven_spacing
 !*****************************************************************************************
@@ -534,7 +541,10 @@
     subroutine test_far_extrapolation()
 
     integer(ip),parameter :: nx = 6  !! number of points
-    real(wp),dimension(4),parameter :: xe = [1.0e6_wp, -1.0e6_wp, 1.0e8_wp, -1.0e8_wp]
+    real(wp),parameter :: xfar = min(1.0e8_wp, 1.0e-4_wp/eps)  !! farthest point (1e8 for double precision)
+    real(wp),dimension(4),parameter :: xe = [0.01_wp, -0.01_wp, 1.0_wp, -1.0_wp]*xfar
+    real(wp),parameter :: ftol = max(1.0e-4_wp, 1.0e5_wp*eps)   !! tolerance for `x**2`
+    real(wp),parameter :: ltol = max(1.0e-14_wp, 10.0_wp*eps)   !! tolerance for the lines
     type(bspline_1d) :: s1, sm
     type(bspline_2d) :: s2
     real(wp),dimension(nx) :: xd        !! data abscissae
@@ -564,12 +574,12 @@
     ok2 = .true.
     do i = 1, size(xe)
         call s1%evaluate(xe(i),0_ip,f,iflag)
-        if (.not. (iflag==0 .and. abs(f/xe(i)**2-1.0_wp)<1.0e-4_wp)) ok1 = .false.
+        if (.not. (iflag==0 .and. abs(f/xe(i)**2-1.0_wp)<ftol)) ok1 = .false.
         call sm%evaluate(xe(i),0_ip,fv,iflag)
-        if (.not. (iflag==0 .and. abs(fv(1)/xe(i)**2-1.0_wp)<1.0e-4_wp &
-                            .and. abs(fv(2)/xe(i)**2+1.0_wp)<1.0e-4_wp)) okm = .false.
+        if (.not. (iflag==0 .and. abs(fv(1)/xe(i)**2-1.0_wp)<ftol &
+                            .and. abs(fv(2)/(1.0_wp-xe(i)**2)-1.0_wp)<ftol)) okm = .false.
         call s2%evaluate(xe(i),0.5_wp,0_ip,0_ip,f,iflag)
-        if (.not. (iflag==0 .and. abs(f/xe(i)**2-1.0_wp)<1.0e-4_wp)) ok2 = .false.
+        if (.not. (iflag==0 .and. abs(f/xe(i)**2-1.0_wp)<ftol)) ok2 = .false.
     end do
     call check('far extrapolation: 1D', ok1)
     call check('far extrapolation: 1D, multiple outputs', okm)
@@ -585,11 +595,11 @@
         xl = real(i,wp)*8.0_wp/epsilon(1.0_wp)
         inbvx = 1
         call db1val(xl,0_ip,tl,2_ip,2_ip,cm(:,1),f,iflag,inbvx,w0,.true.)
-        if (.not. (iflag==0 .and. abs(f/(2.0_wp*xl)-1.0_wp)<1.0e-14_wp)) ok1 = .false.
+        if (.not. (iflag==0 .and. abs(f/(2.0_wp*xl)-1.0_wp)<ltol)) ok1 = .false.
         inbvx = 1
         call db1val(xl,0_ip,tl,2_ip,2_ip,cm,fv,iflag,inbvx,.true.)
-        if (.not. (iflag==0 .and. abs(fv(1)/(2.0_wp*xl)-1.0_wp)<1.0e-14_wp &
-                            .and. abs(fv(2)/xl+1.0_wp)<1.0e-14_wp)) okm = .false.
+        if (.not. (iflag==0 .and. abs(fv(1)/(2.0_wp*xl)-1.0_wp)<ltol &
+                            .and. abs(fv(2)/xl+1.0_wp)<ltol)) okm = .false.
     end do
     call check('far extrapolation: line', ok1)
     call check('far extrapolation: line, multiple outputs', okm)

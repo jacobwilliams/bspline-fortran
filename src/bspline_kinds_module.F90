@@ -23,11 +23,7 @@
     integer,parameter,public :: wp = real64   !! Real working precision if not specified [8 bytes]
 #endif
 
-#ifdef INT8
-    integer,parameter,public :: ip = int8     !! Integer working precision [1 byte]
-#elif INT16
-    integer,parameter,public :: ip = int16    !! Integer working precision [2 bytes]
-#elif INT32
+#ifdef INT32
     integer,parameter,public :: ip = int32    !! Integer working precision [4 bytes]
 #elif INT64
     integer,parameter,public :: ip = int64    !! Integer working precision [8 bytes]

@@ -16,7 +16,11 @@
 
     implicit none
 
-    real(wp),parameter :: tol = 1.0e-8_wp  !! relative tolerance (all derivatives up to `k-1`)
+    logical,parameter :: single = epsilon(1.0_wp)>1.0e-10_wp !! if using single precision
+    integer(ip),parameter :: kmax = merge(6_ip,8_ip,single)  !! highest order to test (the high derivatives
+                                                             !! are not accurate for single precision)
+    real(wp),parameter :: tol = max(1.0e-8_wp, 5.0e5_wp*epsilon(1.0_wp)) !! relative tolerance (all derivatives
+                                                                         !! up to `k-1`)
 
     integer :: nfail  !! number of failed checks
     integer :: ncase  !! number of cases checked
@@ -35,7 +39,7 @@
     seed = 42
     call random_seed(put=seed)
 
-    do k = 3, 8
+    do k = 3, kmax
         allocate(c(k))
         call random_number(c)
         c = 2.0_wp*c - 1.0_wp

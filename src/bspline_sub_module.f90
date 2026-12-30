@@ -6736,8 +6736,8 @@
     real(wp) :: a,aa,ans,b,bb,q,ta,tb,err
 
     real(wp),parameter :: min_tol = max(epsilon(1.0_wp),1.0e-300_wp) !! minimum allowed `tol`
-    real(wp),parameter :: narrow = 2.0_wp**(-40) !! a subinterval narrower than this relative to `|x|`
-                                                 !! is integrated with a fixed Gauss rule
+    real(wp),parameter :: narrow = 4096.0_wp*epsilon(1.0_wp) !! a subinterval narrower than this relative to
+                                                             !! `|x|` is integrated with a fixed Gauss rule
 
     iflag = 0_ip
     quad = 0.0_wp
